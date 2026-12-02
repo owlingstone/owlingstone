@@ -75,6 +75,10 @@ impl Settings {
     pub fn board_on_hover(&self) -> bool {
         self.flag("board_on_hover", true)
     }
+    /// Badges next to the leaderboard portraits: tavern tier and main tribe of each player.
+    pub fn leaderboard_badges(&self) -> bool {
+        self.flag("leaderboard_badges", true)
+    }
     /// Odds over the game's choices (hero pick, Trinket offer, Discover).
     pub fn choice_odds(&self) -> bool {
         self.flag("choice_odds", true)

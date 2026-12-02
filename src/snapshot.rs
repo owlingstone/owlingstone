@@ -66,6 +66,8 @@ pub struct PlayerLine {
     pub me: bool,
     pub next: bool,
     pub fight: Option<PlayerFight>,
+    /// Tavern tier at the end of each turn (index 0 = turn 1), up to now.
+    pub tiers: Vec<i64>,
 }
 
 /// A hero offered at the start.
@@ -237,6 +239,13 @@ fn cards_of(ids: &[String]) -> Vec<Arc<Card>> {
     ids.iter().filter_map(|i| db.get(i).cloned()).collect()
 }
 
+/// Tavern tier at each turn from 1 to `turn`, from the changes seen ((turn, tier), oldest first).
+pub fn tiers_by_turn(changes: &[(i64, i64)], turn: i64) -> Vec<i64> {
+    (1..=turn.max(0))
+        .map(|t| changes.iter().take_while(|(at, _)| *at <= t).last().map(|(_, tier)| *tier).unwrap_or(1))
+        .collect()
+}
+
 /// The 8 players for the Lobby panel: hero, place, health, tier, triples, last fight against me.
 pub fn lobby_players(game: &Game) -> Vec<PlayerLine> {
     let db = cards::db();
@@ -258,6 +267,7 @@ pub fn lobby_players(game: &Game) -> Vec<PlayerLine> {
                 dead: health <= 0,
                 me: pid.is_some() && pid == me,
                 next: pid.is_some() && pid == next && pid != me,
+                tiers: pid.map(|p| tiers_by_turn(game.tier_history.get(&p).map(Vec::as_slice).unwrap_or(&[]), game.turn())).unwrap_or_default(),
                 fight: fight.map(|f| PlayerFight {
                     turn: f.turn,
                     result: f.result,
@@ -678,5 +688,17 @@ pub fn run_live(sink: Sink, stop: Arc<AtomicBool>) {
         }
         // 4 reads a second: a change (power, shop) shows quickly.
         std::thread::sleep(Duration::from_millis(250));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::tiers_by_turn;
+
+    #[test]
+    fn tier_each_turn_from_the_changes() {
+        assert_eq!(tiers_by_turn(&[(1, 1), (3, 2), (6, 3)], 7), [1, 1, 2, 2, 2, 3, 3]);
+        assert_eq!(tiers_by_turn(&[], 2), [1, 1]);
+        assert!(tiers_by_turn(&[(1, 1)], 0).is_empty());
     }
 }
