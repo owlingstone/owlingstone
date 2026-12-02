@@ -129,15 +129,42 @@ fn comps_tab(app: &mut App, ui: &mut egui::Ui, s: &Snapshot, hover: &mut Option<
         return;
     }
     let open = app.shown_comp();
+    // Start of a season: comps without numbers have a theory-crafted tier, shown only if I want it.
+    if s.advice.ranked.iter().any(|r| r.guessed) {
+        let mut theory = app.settings.theory_tiers();
+        let tip = "New season: no community numbers yet. Tick to see a theory-crafted tier for each comp \
+                   (from the first guides and card stats), marked \"guess\".";
+        if ui.checkbox(&mut theory, RichText::new("Theory tiers (guesses until real stats)").size(11.5)).on_hover_text(tip).changed() {
+            app.settings.set_flag("theory_tiers", theory);
+            app.save_settings();
+        }
+    }
+    let theory = app.settings.theory_tiers();
+    let order = |l: &str| ["S", "A", "B", "C", "D", "?"].iter().position(|x| *x == l).unwrap_or(5);
+    let mut ranked: Vec<RankedComp> = s
+        .advice
+        .ranked
+        .iter()
+        .cloned()
+        .map(|mut r| {
+            if r.guessed && !theory {
+                r.letter = "?";
+                r.guessed = false;
+            }
+            r
+        })
+        .collect();
+    ranked.sort_by_key(|r| order(r.letter)); // stable: keeps the snapshot's order inside a tier
     let mut current = "";
-    for r in &s.advice.ranked {
+    for r in &ranked {
         let Some(comp) = k.comp(&r.comp_id) else { continue };
         if r.letter != current {
             current = r.letter;
-            let n = s.advice.ranked.iter().filter(|x| x.letter == r.letter).count();
+            let n = ranked.iter().filter(|x| x.letter == r.letter).count();
             let key = format!("tier {}", r.letter.to_lowercase());
             let shown = !app.folded.contains(&key);
-            let text = format!("{} {} tier · {n} comp{}", if shown { "▾" } else { "▸" }, r.letter, if n > 1 { "s" } else { "" });
+            let guess = if ranked.iter().filter(|x| x.letter == r.letter).all(|x| x.guessed) { " (guess)" } else { "" };
+            let text = format!("{} {} tier{guess} · {n} comp{}", if shown { "▾" } else { "▸" }, r.letter, if n > 1 { "s" } else { "" });
             ui.add_space(3.0);
             if ui.add(egui::Label::new(RichText::new(text).font(draw::bold(12.0)).color(tier_list_color(r.letter))).sense(Sense::click())).clicked() {
                 if shown {
@@ -440,6 +467,8 @@ fn comp_card(app: &mut App, ui: &mut egui::Ui, comp: &Comp, r: &RankedComp, owne
                 }
                 if let Some(avg) = comp.stats.avg {
                     draw::pill(ui, &format!("{avg:.2}"), draw::place_color(Some(avg)), Color32::WHITE);
+                } else if r.guessed {
+                    draw::pill(ui, "guess", draw::BORDER, Color32::WHITE);
                 }
                 if !comp.difficulty.is_empty() {
                     draw::pill(ui, &comp.difficulty, draw::BORDER, Color32::WHITE);
@@ -462,7 +491,7 @@ fn comp_card(app: &mut App, ui: &mut egui::Ui, comp: &Comp, r: &RankedComp, owne
                     card_tile(app, c, own_state(c, owned, shop), "").show(ui, hover);
                 }
             }
-            comp_texts(ui, comp, &r.verdict);
+            comp_texts(ui, comp, &r.verdict, r.guessed);
         })
         .response;
     let resp = ui.interact(resp.rect, ui.scope_id().with(("comp", &comp.id)), Sense::click());
@@ -479,7 +508,7 @@ fn own_state(c: &Card, owned: &HashSet<&str>, shop: &HashSet<&str>) -> State {
     }
 }
 
-fn comp_texts(ui: &mut egui::Ui, comp: &Comp, verdict: &Verdict) {
+fn comp_texts(ui: &mut egui::Ui, comp: &Comp, verdict: &Verdict, guessed: bool) {
     let mut r = Rich::new();
     let mut first = true;
     let mut sep = |r: Rich| {
@@ -496,9 +525,17 @@ fn comp_texts(ui: &mut egui::Ui, comp: &Comp, verdict: &Verdict) {
     if !comp.how_to_play.is_empty() {
         r = sep(r).bc("How to play", draw::LIGHT_GOLD).br().t(&comp.how_to_play);
     }
+    if !comp.scaling.is_empty() {
+        r = sep(r).bc("How it scales", draw::LIGHT_GOLD).br().t(&comp.scaling);
+    }
     if let (Some(avg), Some(games)) = (comp.stats.avg, comp.stats.games) {
         if games > 0.0 {
             r = sep(r).gray(format!("Avg place {avg:.2} over {} games (community data)", thousands(games as i64)));
+        }
+    }
+    if guessed {
+        if let Some(g) = &comp.stats.guess {
+            r = sep(r).gray(format!("Tier {g} is a theory-crafted guess (new season, no community numbers yet): from the first guides and card stats."));
         }
     }
     for note in &verdict.notes {

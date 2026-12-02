@@ -143,7 +143,7 @@ fn cannot_level() {
 #[test]
 fn turn_plan_buys_rolls_and_sells() {
     let k = know();
-    let c = cards_named(&["Auto Reveille", "Glambot"]);
+    let c = cards_named(&["Hammer Hero", "Tad"]);
     let (core, fill) = (&c[0], &c[1]);
     let p = Plan {
         gold: 4,
@@ -214,10 +214,14 @@ fn economy_card_beats_vanilla_buy() {
 #[test]
 fn sell_used_battlecry_and_keep_gold_engines() {
     let k = know();
-    let c = cards_named(&["Southsea Busker", "Accord-o-Tron", "Wrath Weaver"]);
-    let board = vec![weak(&c[1].id, "Accord-o-Tron", 4), weak(&c[2].id, "Wrath Weaver", 5), weak(&c[0].id, "Southsea Busker", 6)];
+    let c = cards_named(&["Bilgewater Breakout", "Accord-o-Tron", "Wrath Weaver"]);
+    let board = vec![
+        weak(&c[1].id, "Accord-o-Tron", 4),
+        weak(&c[2].id, "Wrath Weaver", 5),
+        weak(&c[0].id, "Bilgewater Breakout", 6),
+    ];
     let (name, why) = sell_choice(&k, &board, &HashSet::new(), 6, 3).unwrap();
-    assert_eq!(name, "Southsea Busker");
+    assert_eq!(name, "Bilgewater Breakout");
     assert!(why.contains("Battlecry"));
     assert_eq!(sell_choice(&k, &board[..2], &HashSet::new(), 6, 3).unwrap().0, "Wrath Weaver");
 }
@@ -273,7 +277,7 @@ fn hero_curve_changes_level_advice() {
 #[test]
 fn millhouse_buys_with_2_gold_minions() {
     let k = know();
-    let c = cards_named(&["Wrath Weaver", "Glambot", "Annoy-o-Module"]);
+    let c = cards_named(&["Wrath Weaver", "Alleycat", "Annoy-o-Module"]);
     let p = Plan {
         gold: 6,
         budget: 6,
@@ -290,7 +294,7 @@ fn millhouse_buys_with_2_gold_minions() {
 #[test]
 fn hoggarr_likes_pirates() {
     let k = know();
-    let c = cards_named(&["Southsea Busker", "Wrath Weaver"]);
+    let c = cards_named(&["Bilgewater Breakout", "Wrath Weaver"]);
     let p = Plan {
         per_card: c.iter().map(|x| (x.id.clone(), even())).collect(),
         power_gain: c.iter().map(|x| (x.id.clone(), 4)).collect(),
@@ -304,10 +308,13 @@ fn hoggarr_likes_pirates() {
 
 #[test]
 fn board_synergy_tribe_and_mechanics() {
-    let pup = &cards_named(&["Wolf Pup"])[0];
-    assert_eq!(board_synergy(pup, &cards_named(&["Headhunter Gryphon"])).0, 0.0);
-    let gearfin = &cards_named(&["Gearfin"])[0];
-    let (pts, why) = board_synergy(gearfin, &cards_named(&["Vicious Mindslasher"]));
+    let pup = &cards_named(&["Sewer Rat"])[0];
+    assert_eq!(
+        board_synergy(pup, &cards_named(&["Headhunter Gryphon"])).0,
+        0.0
+    );
+    let gearfin = &cards_named(&["Shoalfin Mystic"])[0];
+    let (pts, why) = board_synergy(gearfin, &cards_named(&["Wandering Willbreaker"]));
     assert!(pts > 0.0 && why.contains("Tavern spell"), "{why}");
     assert_eq!(board_synergy(&cards_named(&["Wrath Weaver"])[0], &cards_named(&["Annoy-o-Module"])).0, 0.0);
 }
@@ -315,11 +322,11 @@ fn board_synergy_tribe_and_mechanics() {
 #[test]
 fn synergy_counts_in_buy_value() {
     let k = know();
-    let c = cards_named(&["Gearfin", "Wrath Weaver"]);
+    let c = cards_named(&["Shoalfin Mystic", "Wrath Weaver"]);
     let p = Plan {
         per_card: c.iter().map(|x| (x.id.clone(), even())).collect(),
         power_gain: c.iter().map(|x| (x.id.clone(), 4)).collect(),
-        team_ids: vec![cards_named(&["Vicious Mindslasher"])[0].id.clone()],
+        team_ids: vec![cards_named(&["Wandering Willbreaker"])[0].id.clone()],
         ..plan(&k)
     };
     let out = turn_plan(&k, &p, &[], &[], &[], &HashSet::new());
@@ -331,21 +338,43 @@ fn synergy_counts_in_buy_value() {
 fn hero_best_comps_and_lobby_order() {
     use crate::comps::{hero_best_comps, lobby_comps};
     use crate::rules::Ctx;
-    let k = know();
+    let mut k = know();
     for id in k.hero_comps.keys() {
         assert!(k.comp(id).is_some(), "{id}");
     }
+    // Season 15: no per-hero comp numbers yet; made-up ones to test the logic.
+    let table = |rows: &[(&str, f64)]| {
+        rows.iter()
+            .map(|(h, a)| (h.to_string(), (*a, 300.0)))
+            .collect()
+    };
+    k.hero_comps.insert(
+        "neutral-tea-set".into(),
+        table(&[("Vanndar Stormpike", 2.57)]),
+    );
+    k.hero_comps.insert(
+        "undead-catacomb".into(),
+        table(&[("Vanndar Stormpike", 2.9)]),
+    );
+    k.hero_comps.insert(
+        "mech-shield".into(),
+        table(&[
+            ("Vanndar Stormpike", 3.0),
+            ("Tras'tath, Soul Parasite", 2.8),
+        ]),
+    );
     let best = hero_best_comps(&k, "Vanndar Stormpike", None, 3);
     assert_eq!((best[0].0.id.as_str(), best[0].1), ("neutral-tea-set", 2.57));
     let lobby: Vec<String> = ["MECHANICAL", "BEAST", "DRAGON", "MURLOC", "PIRATE"].iter().map(|s| s.to_string()).collect();
     let mech = hero_best_comps(&k, "Vanndar Stormpike", Some(&lobby), 3);
+    assert_eq!(mech.len(), 2); // no Undead in this lobby
     assert!(mech.iter().all(|(c, _, _)| c.races.iter().all(|r| lobby.contains(r))));
     let plain: Vec<String> = lobby_comps(&k, &Ctx { races: Some(lobby.clone()), ..Default::default() }).iter().map(|c| c.id.clone()).collect();
     let with_hero: Vec<String> = lobby_comps(&k, &Ctx { races: Some(lobby), hero: Some("Tras'tath, Soul Parasite".into()), ..Default::default() })
         .iter()
         .map(|c| c.id.clone())
         .collect();
-    assert_eq!(with_hero[0], "dragon-shield");
+    assert_eq!(with_hero[0], "mech-shield");
     assert_ne!(plain, with_hero);
 }
 

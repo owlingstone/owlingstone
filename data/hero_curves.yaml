@@ -140,3 +140,10 @@ Kerrigan, Queen of Blades:
 Zephrys, the Great:
   power: never
   note: "use a Wish when you have a pair to complete a triple"
+
+# --- Season 15 (patch 37.2)
+Eternus:
+  curve: {3: 2, 5: 3, 7: 4, 9: 5, 12: 6}
+  note: "skips turn 1 for the Major Timewarp; bought cards stay locked until 45 gold is spent"
+Vanessa the Ringleader:
+  note: "Discover gets better with each minion bought this turn: use it after buying"

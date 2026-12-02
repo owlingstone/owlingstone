@@ -319,6 +319,7 @@ fn filler(attack: i64, health: i64, tier: i64) -> MinionSnap {
         reborn: false,
         stealth: false,
         cleave: false,
+        resilient: false,
         windfury: 0,
         data: (0, 0),
     }
@@ -483,6 +484,10 @@ fn sim_input(game: &Game, mine: Vec<MinionSnap>, theirs: Vec<MinionSnap>, my_tie
         first: None,
         deity: game.deity().and_then(|d| combat::deity_id(&d)).map(str::to_string),
         deity_stats: [deity(game.my_player_id()), deity(Some(opp))],
+        deity_need: game
+            .game_entity()
+            .and_then(|g| g.opt_int("BACON_GLOBAL_OLD_GOD_SUMMON_REQ"))
+            .filter(|n| *n > 0),
         counters,
         gem: [bonuses.gem, (1, 1)],
         spell: [bonuses.spell, (0, 0)],

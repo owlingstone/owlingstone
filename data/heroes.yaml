@@ -122,3 +122,7 @@ Artanis: {avg: 4.36, games: 4520}
 Professor Putricide: {avg: 4.36, games: 3620}
 Jim Raynor: {avg: 4.39, games: 4250}
 Fungalmancer Flurgl: {avg: 4.47, games: 4130}
+
+# New in Season 15 (patch 37.2): Firestone "last-patch" stats read on 2026-12-02 (first day, few games).
+Eternus: {avg: 3.91, games: 1755}
+Vanessa the Ringleader: {avg: 3.94, games: 1295}

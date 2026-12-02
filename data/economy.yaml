@@ -9,76 +9,74 @@
 #           sell  = pays when sold (sell it when you want the reward)
 #   note  : what the card gives (shown in the reason)
 # Exact HearthstoneJSON names. Complete / fix freely: reloaded when it changes.
+# Season 15 (patch 37.2): cards that left the pool removed, new economy cards added.
 
 # --- gold and rerolls, every turn
+Ambitious Cannoneer: {value: 2.5, kind: gold, when: board, note: "+1 max gold once it ends a turn at 7 Attack"}
+Crooked Banker: {value: 2.5, kind: gold, when: board, note: "Tavern 1 cheaper for 1 gold"}
+Hostile Haggler: {value: 2, kind: gold, when: board, note: "2 Tavern cards 1 cheaper each turn"}
+Shambling Shadowfiend: {value: 2, kind: gold, when: board, note: "discard 3 cards → 3 gold"}
+Graveyard Skulker: {value: 1.5, kind: gold, when: board, note: "destroy an Undead → 2 gold"}
+Future Fighter: {value: 1, kind: gold, when: board, note: "next Battlecry minion 1 cheaper each turn"}
+Ruthless Pursuer: {value: 1.5, kind: gold, when: sell, note: "free roll with two 1-gold Bounties when sold"}
 Accord-o-Tron: {value: 3, kind: gold, when: board, note: "+1 gold each turn"}
 Malchezaar, Prince of Dance: {value: 3, kind: gold, when: board, note: "2 free rolls each turn"}
-Snare Trapper: {value: 3, kind: gold, when: play, note: "+1 max gold for the game"}
-Enterprising Escapee: {value: 2.4, kind: gold, when: board, note: "Lockbox every 5 gold spent"}
 Sky Admiral Rogers: {value: 2, kind: gold, when: board, note: "Bounty every 9 gold spent"}
 Twisted Wrathguard: {value: 2, kind: gold, when: board, note: "Fodder after each sell"}
 Laboratory Assistant: {value: 1.5, kind: gold, when: play, note: "Fodder in your next 3 rolls"}
 Trapped Clapper: {value: 1, kind: gold, when: board, note: "Fodder in 3 rolls when it dies"}
-Refreshing Anomaly: {value: 1.5, kind: gold, when: play, note: "2 free rolls"}
-Sly Infiltrator: {value: 1.5, kind: gold, when: play, note: "2 free rolls or 3 Blood Gems"}
-Southsea Busker: {value: 1, kind: gold, when: play, note: "+1 gold next turn"}
 Tortollan Blue Shell: {value: 1.5, kind: gold, when: sell, note: "sells for 5 after a loss"}
 Treasure Parrot: {value: 1.5, kind: gold, when: board, note: "Golden Touch after 35 damage"}
 Ominous Seer: {value: 0.5, kind: gold, when: play, note: "next Tavern spell 1 cheaper"}
-Silent Deliverer: {value: 2, kind: cards, when: play, note: "a Golden Tier 4 minion"}
 
 # --- extra cards every turn (the best ones)
-Gearfin: {value: 3, kind: cards, when: board, note: "two 1-cost spells each turn"}
+Twilight Traverser: {value: 2.5, kind: cards, when: board, note: "a Chromadrake each turn"}
+Tsunami Surfer: {value: 2, kind: cards, when: board, note: "an Elemental Invocation each turn"}
+Bloodfin Scholar: {value: 2, kind: cards, when: board, note: "casts your left-most spell each turn"}
+Ignition Specialist: {value: 2, kind: cards, when: board, note: "2 spells each turn"}
+Gorloc Gardener: {value: 1.5, kind: cards, when: board, note: "a Tier 3 spell every 3 minions played"}
+Obsessive Artisan: {value: 1.5, kind: cards, when: board, note: "Discover a Tier 4 minion after 5 buys"}
 Highkeeper Ra: {value: 3, kind: cards, when: board, note: "Tier 6 minions"}
-Cataclysmic Harbinger: {value: 2.5, kind: cards, when: board, note: "copy of your last spell each turn"}
-Resourceful Robot: {value: 2.5, kind: cards, when: board, note: "a Volumizer each turn"}
-Victorious Geomant: {value: 2.5, kind: cards, when: board, note: "6 Blood Gems for 2 gold"}
-Fruit Vendor: {value: 2, kind: cards, when: board, note: "2 Bananas for 1 gold"}
-Clever Castaway: {value: 1.5, kind: cards, when: board, note: "Discover a spell for 2 gold"}
-Hired Mount: {value: 1.5, kind: cards, when: board, note: "a Chromadrake for 2 gold"}
 Abyssal Envoy: {value: 1, kind: cards, when: board, note: "discard → Tavern spell"}
 Mangled Bandit: {value: 1, kind: cards, when: board, note: "discard → 3 Blood Gems"}
 
 # --- cards won in combat (Rally, Avenge, Deathrattle): every fight
+Great Direwolf: {value: 1.5, kind: cards, when: board, note: "a Goldrinn's Blessing each fight"}
+Sickly Ooze: {value: 1.5, kind: cards, when: board, note: "a Growing Ooze each fight"}
+Nonchalant Napper: {value: 1.5, kind: cards, when: board, note: "a spell each time it is attacked"}
+Flying Monkey: {value: 1, kind: cards, when: board, note: "2 Bananas when it dies"}
+Timeless Mount: {value: 1, kind: cards, when: board, note: "an Echoing Roar each fight and on death"}
 Bigwig Bandit: {value: 2, kind: cards, when: board, note: "a Bounty each fight"}
-Bronze Timewalker: {value: 2, kind: cards, when: board, note: "a Chromadrake each fight"}
 Headhunter Gryphon: {value: 1.5, kind: cards, when: board, note: "a Beast each fight"}
-Bramble Tunneler: {value: 1.5, kind: cards, when: board, note: "a Choose One card each fight"}
-Drustfallen Butcher: {value: 1.5, kind: cards, when: board, note: "a Butchering each fight"}
-Lichling Hoarder: {value: 1.5, kind: cards, when: board, note: "a minion copy each fight"}
 Roadboar: {value: 1, kind: cards, when: board, note: "a Blood Gem each fight"}
 Deathly Striker: {value: 1, kind: cards, when: board, note: "an Undead each fight"}
-Unwilling Slacker: {value: 1, kind: cards, when: board, note: "a spell when it dies"}
 Locked-up Mutineer: {value: 1, kind: cards, when: board, note: "a Lockbox when it dies"}
 Rescue Bot: {value: 1, kind: cards, when: board, note: "a Repair Job when it dies"}
-Conveyor Construct: {value: 1, kind: cards, when: board, note: "a Volumizer when it dies"}
 Imp-lusionist: {value: 1, kind: cards, when: board, note: "a spell when it dies"}
 
 # --- a card when played, another when it dies
+Effusive Dancer: {value: 1.5, kind: cards, when: board, note: "Elemental Invocation now and on death"}
+Ominous Ooze: {value: 1.5, kind: cards, when: board, note: "Growing Ooze now and on death"}
 Gormling Gourmet: {value: 1.5, kind: cards, when: board, note: "Seafood Stew now and on death"}
-Leyline Surfacer: {value: 1.5, kind: cards, when: board, note: "a spell now and on death"}
-Razorfen Flapper: {value: 1.5, kind: cards, when: board, note: "a spell now and on death"}
 Firescale Hoarder: {value: 1.5, kind: cards, when: board, note: "Shiny Ring now and on death"}
-N'raqi Sapper: {value: 1.5, kind: cards, when: board, note: "a spell now and on death"}
-Nightmare Par-tea Guest: {value: 1.5, kind: cards, when: board, note: "Tea Set now and on death"}
 Draconic Warden: {value: 1.5, kind: cards, when: board, note: "Chromadrake now and on death"}
 Shipwrecked Rascal: {value: 1.5, kind: cards, when: board, note: "Bounty now and on death"}
 
 # --- a card when played
+Young Mukla: {value: 1, kind: cards, when: play, note: "2 Bananas"}
+Great Wolf Cub: {value: 1, kind: cards, when: play, note: "a Goldrinn's Blessing"}
+Patrolling Gargoyle: {value: 0.5, kind: cards, when: play, note: "an Unholy Ritual"}
 Bilgewater Breakout: {value: 1, kind: cards, when: play, note: "a Lockbox"}
 Fearless Foodie: {value: 1, kind: cards, when: play, note: "4 Blood Gems"}
 Tavern Tempest: {value: 1, kind: cards, when: play, note: "an Elemental"}
 Imposing Percussionist: {value: 1, kind: cards, when: play, note: "Discover a Demon"}
 Primalfin Lookout: {value: 1, kind: cards, when: play, note: "Discover a Murloc"}
 Rodeo Performer: {value: 1, kind: cards, when: play, note: "Discover a spell"}
-Firelands Fugitive: {value: 1, kind: cards, when: play, note: "Conflagration"}
 Razorfen Geomancer: {value: 0.5, kind: cards, when: play, note: "2 Blood Gems"}
-Crater Miner: {value: 0.5, kind: cards, when: play, note: "2 Blood Gems or Gem Day"}
-Fetid Corroder: {value: 0.5, kind: cards, when: play, note: "a spell"}
 Iron Groundskeeper: {value: 0.5, kind: cards, when: play, note: "2 Fortify"}
-Auto Accelerator: {value: 0.5, kind: cards, when: play, note: "a Volumizer"}
 Maw Caster: {value: 0.5, kind: cards, when: play, note: "Discover an Undead"}
 
 # --- a reward when sold
+Thunder Knight: {value: 1.5, kind: cards, when: sell, note: "Command the Elements when sold"}
 Patient Scout: {value: 1.5, kind: cards, when: sell, note: "Discover a minion when sold (grows each turn)"}
 Wandering Willbreaker: {value: 1, kind: cards, when: sell, note: "2 spells when sold"}

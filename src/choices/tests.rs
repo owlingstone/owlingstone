@@ -46,19 +46,88 @@ fn heroes_in_screen_order_best_marked() {
 #[test]
 fn discover_prefers_the_core_card_of_my_comp() {
     let k = know();
-    let lobby: Vec<String> = ["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"].iter().map(|s| s.to_string()).collect();
-    let ctx = Ctx { races: Some(lobby), ..Default::default() };
-    let board = vec![card("Spark Snapper"), card("Annoy-o-Module")];
+    let lobby: Vec<String> = ["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    let ctx = Ctx {
+        races: Some(lobby),
+        ..Default::default()
+    };
+    let board = vec![card("Hammer Hero"), card("Deflect-o-Bot")];
     let targets = advice::target_comps(&k, &board, &[], &ctx);
-    let options = vec![card("Wrath Weaver"), card("Auto Reveille"), card("Glambot")];
-    let c = for_discover(&k, Some("Triple Reward"), &options, &board, &[], &board, &targets, None, 6, 3).unwrap();
+    let options = vec![card("Wrath Weaver"), card("Defense Mechanism"), card("Tad")];
+    let c = for_discover(
+        &k,
+        Some("Triple Reward"),
+        &options,
+        &board,
+        &[],
+        &board,
+        &targets,
+        None,
+        6,
+        3,
+    )
+    .unwrap();
     assert_eq!(c.title, "Discover · Triple Reward");
     let gift = for_discover(&k, Some("Battlegrounds Dark Gift [DNT]"), &options, &board, &[], &board, &targets, None, 6, 3).unwrap();
     assert_eq!(gift.title, "Discover · Dark Gift");
     let best = c.options.iter().find(|o| o.best).unwrap();
-    assert_eq!(best.name, "Auto Reveille", "{}", describe(&c));
-    assert!(best.reasons.iter().any(|r| r.starts_with("core ")), "{:?}", best.reasons);
+    assert_eq!(best.name, "Defense Mechanism", "{}", describe(&c));
+    assert!(
+        best.reasons.iter().any(|r| r.starts_with("core ")),
+        "{:?}",
+        best.reasons
+    );
     assert!((c.options.iter().map(|o| o.chance).sum::<f64>() - 100.0).abs() < 1e-6);
+}
+
+#[test]
+fn timewarp_prefers_what_buyers_win_with() {
+    let mut k = know();
+    let db = cards::test_db();
+    let tw = |id: &str| db.get(id).unwrap_or_else(|| panic!("{id}")).clone();
+    let (good, bad) = (tw("BG37_Giant_805"), tw("BG37_Giant_899"));
+    let stat = |c: &Arc<Card>, avg: f64| crate::knowledge::TimewarpStat {
+        id: c.id.clone(),
+        name: c.name.clone(),
+        kind: "minor".into(),
+        cost: 2,
+        avg: Some(avg),
+        games: 2000.0,
+    };
+    k.timewarped.insert(good.id.clone(), stat(&good, 3.1));
+    k.timewarped.insert(bad.id.clone(), stat(&bad, 4.6));
+    let options = vec![bad.clone(), good.clone()];
+    let c = for_timewarp(&k, &options, &[], &[], &[], &[], None, 6, 3, Some(2)).unwrap();
+    assert_eq!(c.title, "Timewarped Tavern · 2 Chronum");
+    assert_eq!(c.kind, Kind::Timewarp);
+    // Screen order kept, the better card marked.
+    assert_eq!(c.options[1].name, good.name);
+    assert!(
+        c.options[1].best && c.options[1].chance > 60.0,
+        "{}",
+        describe(&c)
+    );
+    assert!(
+        c.options[1].score.starts_with("2 Chronum"),
+        "{}",
+        c.options[1].score
+    );
+    assert!(
+        c.options[1].reasons[0].starts_with("buyers avg 3.10"),
+        "{:?}",
+        c.options[1].reasons
+    );
+    assert!((c.options.iter().map(|o| o.chance).sum::<f64>() - 100.0).abs() < 1e-6);
+    // No Chronum known: plain title.
+    assert_eq!(
+        for_timewarp(&k, &options, &[], &[], &[], &[], None, 6, 3, None)
+            .unwrap()
+            .title,
+        "Timewarped Tavern"
+    );
 }
 
 fn lines(body: &[&str]) -> Vec<String> {

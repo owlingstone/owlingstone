@@ -12,7 +12,7 @@
 #   lobby_has: [PIRATE]            all these tribes are in the game
 #   lobby_has_any: [DEMON, DRAGON] at least one of these tribes
 #   lobby_lacks: [BEAST]           none of these tribes
-#   deity: "C'Thun"                or "Y'Shaarj"
+#   deity: "N'Zoth"                or "C'Thun", "Y'Shaarj"
 #   hero: "Sir Finley"             my hero
 #   hero_power: "Choose Your Champion"   one of my current hero powers (follows changes during the
 #                                  game; a list works too: ["A", "B"])
@@ -20,28 +20,24 @@
 # While the tribes are not sure yet, a condition on tribes does nothing.
 #
 # Already handled without a rule: tribes out of the pool (data/season.yaml) and Duos cards are never offered
-# in Solo, and a comp shows only if all its "races" are there (aberration-apm and undead-apm need PIRATE).
+# in Solo, and a comp shows only if all its "races" are there (dragon-murkeye needs MURLOC).
 
-# 1. Aberration APM only if Pirates are in the lobby (already true through races, kept as an example).
-- comp: aberration-apm
-  only_if: {lobby_has: [PIRATE]}
+# 1. Reverber Drake only with Murlocs in the lobby (already true through races, kept as an example).
+- comp: dragon-murkeye
+  only_if: {lobby_has: [MURLOC]}
 
-# 2. Aberration Deathrattle if the Deity is C'Thun, not Y'Shaarj.
-#    No stats by Deity found (2026-10-27): a personal preference, to check.
-- comp: aberration-deathrattle
-  prefer_if: {deity: "C'Thun"}
-- comp: aberration-deathrattle
-  avoid_if: {deity: "Y'Shaarj"}
+# 2. Aberration summons wake the Deity sooner with N'Zoth (3 Aberrations instead of 4, Season 15).
+#    No stats by Deity yet (2026-12-02): an educated guess, to check.
+- comp: aberration-summon
+  prefer_if: {deity: "N'Zoth"}
+  bonus: 1
+  note: "N'Zoth wakes after 3 Aberrations die"
 
 # ---------------------------------------------------------------------------------------------
-# Suggestions (see the review of comps and rules), uncomment if you agree:
+# Suggestions, uncomment if you agree:
 #
-# - comp: aberration-discard          # Discard 3.23 vs Deathrattle 3.56
+# - comp: [undead-catacomb, neutral-musician]   # rated S in the first Season 15 guides (bg-lab.jp)
 #   prefer_if: {}
 #   bonus: 2
-# - comp: [demon-self-damage, mech-glambot, pirate-bounty, dragon-kalecgos, beast-leviathan, elemental-tempest, quilboar-gems, murloc-scam]
-#   avoid_if: {}                      # the weaker variant of each tribe
-#   bonus: 2
-# - comp: [dragon-shield, neutral-tea-set]
-#   prefer_if: {}                     # best averages (3.16)
-#   bonus: 2
+# - comp: demon-batty                           # stronger with Pirate Bounties for spells
+#   prefer_if: {lobby_has: [PIRATE]}

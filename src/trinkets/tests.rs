@@ -42,13 +42,52 @@ fn ent(g: &mut Game, eid: i64, card_id: &str, tags: &[(&str, &str)]) {
 fn offer_read_from_log_state() {
     let _ = cards::test_db();
     let mut g = game();
-    let trinket = [("CONTROLLER", "2"), ("ZONE", "SETASIDE"), ("CARDTYPE", "BATTLEGROUND_TRINKET"), ("BACON_TRINKET", "1")];
-    ent(&mut g, 392, "BG30_Trinket_1st", &[("CONTROLLER", "2"), ("ZONE", "PLAY"), ("CARDTYPE", "BATTLEGROUND_TRINKET")]);
-    ent(&mut g, 3214, "BG30_MagicItem_411", &[trinket.as_slice(), &[("CREATOR", "392")]].concat()); // Hoggy Bank
-    ent(&mut g, 3215, "BG36_MagicItem_202", &[trinket.as_slice(), &[("CREATOR", "392"), ("COST", "2")]].concat()); // pivot
-    ent(&mut g, 5000, "BG32_MagicItem_366", &[trinket.as_slice(), &[("CREATOR", "0")]].concat()); // seen in combat
-    let offer: Vec<(String, i64)> = g.trinket_offer().iter().map(|(e, c)| (e.name(), *c)).collect();
-    assert_eq!(offer, [("Hoggy Bank".to_string(), 1), ("Warcry Totem".to_string(), 2)]);
+    let trinket = [
+        ("CONTROLLER", "2"),
+        ("ZONE", "SETASIDE"),
+        ("CARDTYPE", "BATTLEGROUND_TRINKET"),
+        ("BACON_TRINKET", "1"),
+    ];
+    ent(
+        &mut g,
+        392,
+        "BG30_Trinket_1st",
+        &[
+            ("CONTROLLER", "2"),
+            ("ZONE", "PLAY"),
+            ("CARDTYPE", "BATTLEGROUND_TRINKET"),
+        ],
+    );
+    ent(
+        &mut g,
+        3214,
+        "BG30_MagicItem_411",
+        &[trinket.as_slice(), &[("CREATOR", "392")]].concat(),
+    ); // Hoggy Bank
+    ent(
+        &mut g,
+        3215,
+        "BG36_MagicItem_202",
+        &[trinket.as_slice(), &[("CREATOR", "392"), ("COST", "2")]].concat(),
+    ); // pivot
+    ent(
+        &mut g,
+        5000,
+        "BG32_MagicItem_366",
+        &[trinket.as_slice(), &[("CREATOR", "0")]].concat(),
+    ); // seen in combat
+    let offer: Vec<(String, i64)> = g
+        .trinket_offer()
+        .iter()
+        .map(|(e, c)| (e.name(), *c))
+        .collect();
+    assert_eq!(
+        offer,
+        [
+            ("Hoggy Bank".to_string(), 0),
+            ("Warcry Totem".to_string(), 2)
+        ]
+    ); // card cost, then the COST tag
     assert!(g.my_trinkets().is_empty());
     g.set_card_id(392, "BG30_MagicItem_411");
     for eid in [3214, 3215] {
@@ -90,9 +129,13 @@ fn portrait_giving_a_core_card_wins() {
         difficulty: String::new(),
         when_to_commit: String::new(),
         how_to_play: String::new(),
+        scaling: String::new(),
         stats: Default::default(),
     };
-    let offer = vec![(trinket(&k, "Beatboxer Portrait", "greater"), 6), (trinket(&k, "Surveyor Portrait", "greater"), 3)];
+    let offer = vec![
+        (trinket(&k, "Beatboxer Portrait", "greater"), 6),
+        (trinket(&k, "Cyclist Portrait", "greater"), 3),
+    ];
     let picks = rank_offer(&k, &offer, &[], &[], &[], &[(&comp, 1.0)], &[], Some(12));
     assert_eq!(picks[0].card.name, "Beatboxer Portrait");
     assert!(picks[0].reasons.iter().any(|r| r.contains("core of Mech Test")));
@@ -117,7 +160,13 @@ fn hint_before_offer() {
     assert_eq!((h.kind, h.need), ("lesser", 2));
     assert_eq!(h.unlocked, ["QUILBOAR"]);
     assert!(h.close.contains(&"UNDEAD".to_string()), "{:?}", h.close);
-    assert!(h.lines.iter().any(|l| l.starts_with("+1 Undead unlocks: Eternal Portrait")), "{:?}", h.lines);
+    assert!(
+        h.lines
+            .iter()
+            .any(|l| l.starts_with("+1 Undead unlocks: ") && l.contains("Baleful Incense")),
+        "{:?}",
+        h.lines
+    );
     let h = next_offer_hint(&k, 8, &board, &[], None, &[]).unwrap();
     assert_eq!(h.kind, "greater");
     assert!(h.unlocked.is_empty() && h.close.contains(&"QUILBOAR".to_string()));
@@ -135,7 +184,7 @@ fn race_counts_amalgam_counts_everywhere() {
 fn trinket_table_is_current_pool() {
     let k = know();
     let db = cards::test_db();
-    assert!(k.trinkets.len() >= 250);
+    assert!(k.trinkets.len() >= 200); // Marin and Buttons still use them in Season 15
     assert!(k.trinkets.keys().all(|i| db.get(i).is_some()));
     let kinds: std::collections::BTreeSet<&str> = k.trinket_list.iter().map(|t| t.kind.as_str()).collect();
     assert_eq!(kinds.into_iter().collect::<Vec<_>>(), ["greater", "lesser"]);

@@ -19,6 +19,7 @@ pub const FILES: &[(&str, &str)] = &[
     ("hero_comps.yaml", include_str!("../data/hero_comps.yaml")),
     ("economy.yaml", include_str!("../data/economy.yaml")),
     ("trinkets.yaml", include_str!("../data/trinkets.yaml")),
+    ("timewarped.yaml", include_str!("../data/timewarped.yaml")),
     ("season.yaml", include_str!("../data/season.yaml")),
 ];
 

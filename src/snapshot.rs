@@ -115,6 +115,8 @@ pub struct RankedComp {
     pub avg: f64,
     pub verdict: Verdict,
     pub playing: bool,
+    /// The tier is theory-crafted (no numbers yet).
+    pub guessed: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -371,9 +373,34 @@ fn choice_advice(k: &Knowledge, game: &Game, s: &Snapshot, state: &mut State) ->
             let hand = cards_of(&s.hand);
             let ctx = ctx_of(s);
             let targets = advice::target_comps(k, &board, &hand, &ctx);
-            let owned = advice::non_golden(&board.iter().chain(&hand).cloned().collect::<Vec<_>>(), &s.golden);
-            let fights = if options.iter().any(|e| e.is_minion()) { planner::option_fights(game, &options, &mut state.caches) } else { None };
-            let source = c.source.and_then(|id| game.entity(id)).map(Entity::name);
+            let owned = advice::non_golden(
+                &board.iter().chain(&hand).cloned().collect::<Vec<_>>(),
+                &s.golden,
+            );
+            let fights = if options.iter().any(|e| e.is_minion()) {
+                planner::option_fights(game, &options, &mut state.caches)
+            } else {
+                None
+            };
+            let source_entity = c.source.and_then(|id| game.entity(id));
+            let timewarp = source_entity.is_some_and(|e| e.card_id == choices::TIMEWARP_SOURCE)
+                || options.iter().all(|e| e.truthy("BACON_TIMEWARPED"));
+            if timewarp {
+                let chronum = game.my_chronum();
+                return choices::for_timewarp(
+                    k,
+                    &cards,
+                    &board,
+                    &hand,
+                    &owned,
+                    &targets,
+                    fights.as_deref(),
+                    s.turn,
+                    s.tier.unwrap_or(1),
+                    chronum,
+                );
+            }
+            let source = source_entity.map(Entity::name);
             return choices::for_discover(
                 k,
                 source.as_deref(),
@@ -442,8 +469,15 @@ fn make_advice(k: &Knowledge, s: &Snapshot, plan: Option<Arc<Plan>>, state: &mut
                 offer: trinkets::rank_offer(k, &offer, &board, &hand, &shop, &targets, &powers, s.gold),
                 hint: None,
             })
+        } else if crate::season::get().trinkets {
+            trinkets::next_offer_hint(k, s.turn, &board, &hand, races, &targets).map(|h| {
+                TrinketAdvice {
+                    offer: vec![],
+                    hint: Some(h),
+                }
+            })
         } else {
-            trinkets::next_offer_hint(k, s.turn, &board, &hand, races, &targets).map(|h| TrinketAdvice { offer: vec![], hint: Some(h) })
+            None // no Trinket offers this season (a hero that gets Trinkets still sees its offer ranked)
         };
     }
 
@@ -506,7 +540,8 @@ fn tier_list(k: &Knowledge, s: &Snapshot, ctx: &Ctx, adv: &mut Advice) {
             let verdict = rules::judge(&c.id, &k.rules, ctx);
             let (letter, avg) = comps::comp_tier(k, c, s.hero.as_deref(), verdict.bonus);
             let order = ["S", "A", "B", "C", "D", "?"].iter().position(|l| *l == letter).unwrap_or(5);
-            (order, RankedComp { comp_id: c.id.clone(), letter, avg, verdict, playing: Some(c.id.as_str()) == playing })
+            let guessed = comps::comp_guessed(k, c, s.hero.as_deref());
+            (order, RankedComp { comp_id: c.id.clone(), letter, avg, verdict, playing: Some(c.id.as_str()) == playing, guessed })
         })
         .collect();
     ranked.sort_by(|a, b| {

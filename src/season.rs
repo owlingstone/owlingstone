@@ -14,6 +14,9 @@ pub struct Season {
     pub lobby_tribes: usize,
     #[serde(default)]
     pub rotated_out: Vec<String>,
+    /// Trinket offers on turns 6 and 9 (false since Season 15: the Timewarped Tavern took their place).
+    #[serde(default)]
+    pub trinkets: bool,
     /// Card id (normal version) -> real tavern tier, for tier changes made by a server-side hotfix.
     #[serde(default)]
     pub tier_fixes: HashMap<String, i64>,
@@ -32,7 +35,14 @@ fn five() -> usize {
 
 impl Default for Season {
     fn default() -> Self {
-        Season { lobby_tribes: 5, rotated_out: vec!["NAGA".into()], tier_fixes: HashMap::new(), text_fixes: HashMap::new(), art_since: String::new() }
+        Season {
+            lobby_tribes: 5,
+            rotated_out: vec!["NAGA".into()],
+            trinkets: false,
+            tier_fixes: HashMap::new(),
+            text_fixes: HashMap::new(),
+            art_since: String::new(),
+        }
     }
 }
 

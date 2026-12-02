@@ -1,18 +1,13 @@
 Copper Coil|G|2.43|60.5|153
 Assembler Portrait|G|3.14|31.1|7500
 Blessing Portrait|L|3.17|28.6|3850
-Sludge Portrait|G|3.17|62.0|1540
 Tiger Carving|G|3.19|44.3|2760
-Eternal Portrait|L|3.19|30.2|580
-Snarky Portrait|G|3.20|42.5|1490
-Eternal Portrait|G|3.33|24.8|446
 Weighted Gauntlet|G|3.34|23.2|2870
 Faerie Dragon Scale|G|3.37|25.7|898
 Gold Mallet|G|3.37|17.1|1080
 Beatboxer Portrait|G|3.39|81.7|2330
 Blood Golem Sticker|G|3.45|37.3|1910
 Soul Fermenter|G|3.46|46.4|863
-Escapee Portrait|G|3.48|21.8|886
 Hackerfin Portrait|G|3.48|39.5|631
 Myrmidon Sticker|G|3.49|18.8|2680
 Booty Bay Brew|L|3.49|20.0|615
@@ -27,7 +22,6 @@ Holy Mallet|L|3.55|16.8|546
 Bloodbound Earrings|G|3.56|39.7|2090
 Pocket Cyclone|L|3.57|35.8|1010
 Tableware Portrait|G|3.57|7.9|282
-Surveyor Portrait|G|3.58|54.9|2880
 Booty Bay Brew|G|3.58|26.1|731
 Dramaloc Sticker|G|3.58|31.8|386
 Baleful Incense|L|3.58|19.7|374
@@ -40,18 +34,14 @@ Bloodbound Earrings|L|3.62|40.8|1840
 Dragon's Eye|G|3.63|35.1|1250
 Insurrectionist's Blade|G|3.63|26.0|1450
 Chromatic Tear|G|3.64|36.2|1300
-Butcher's Sickle|G|3.64|40.3|758
 Reinforced Shield|G|3.64|20.5|397
 Great Boar Sticker|G|3.64|24.0|718
 Bleeding Heart|L|3.64|29.3|574
 Pocket Cyclone|G|3.65|43.7|877
-Sky Golem Portrait|G|3.66|8.3|701
 Poet Portrait|G|3.66|46.2|1640
 Boom's Monster Portrait|G|3.66|39.6|1120
 Multilayered Shield|G|3.67|9.9|371
-Volumizer Portrait|L|3.67|52.0|1640
 Rusty Trident|L|3.68|25.8|7810
-Volumizer Portrait|G|3.68|43.9|1300
 Hammer of Twilight|G|3.68|16.3|608
 Gold Mallet|L|3.69|19.1|480
 Aggem Sticker|G|3.70|16.0|170
@@ -61,7 +51,6 @@ Ornate Clock|L|3.70|20.7|1670
 Mecha-Jaraxxus Sticker|G|3.70|24.6|1730
 Plaguerunner Portrait|G|3.71|28.9|544
 Bronze Timepiece|G|3.71|22.1|777
-Beetle Band|G|3.71|13.7|452
 Jailer Sticker|L|3.72|39.1|747
 Willbreaker Sticker|L|3.72|23.8|2270
 Fancy Spellbook|G|3.72|13.2|2950
@@ -76,11 +65,9 @@ Tome of the Ancients|G|3.74|32.2|844
 Ophidian Staff|L|3.74|23.1|831
 Rewinder Portrait|L|3.74|32.0|949
 Staff of the Scourge|L|3.75|25.8|496
-Glass of Perspective|G|3.75|22.8|2280
 Chromatic Tear|L|3.75|18.2|1530
 Scraper Sticker|L|3.75|49.6|1390
 Designer Eyepatch|G|3.75|43.3|1110
-Trailblazer Sticker|G|3.76|53.4|2640
 Jailer Sticker|G|3.77|41.6|770
 Kiri's Double Eclipse|G|3.77|37.4|288
 Maldraxxus Dagger|G|3.77|34.2|7130
@@ -99,12 +86,10 @@ Ominous Stone|L|3.81|33.9|4760
 Water Wheel|L|3.81|22.2|622
 Consuming Claw|L|3.81|44.7|1350
 Rivendare Portrait|G|3.81|56.8|2029
-Mindslasher Portrait|L|3.81|23.9|975
 Wax Lance|G|3.81|25.2|5270
 Orb of the Unknown|G|3.81|16.1|2200
 Automaton Portrait|L|3.81|18.5|4810
 Jarred Frostling|G|3.82|21.3|427
-Lionfish Portrait|L|3.82|34.7|1230
 Warband Whistle|G|3.82|15.6|3110
 Wicked Tome|G|3.82|21.4|383
 Mama Bear Sticker|L|3.82|16.3|573
@@ -114,10 +99,8 @@ Trusty Crowbar|G|3.83|26.4|724
 Fang Anklet|G|3.83|18.6|649
 All-Purpose Kibble|G|3.84|17.6|619
 Nomi Sticker|G|3.84|46.8|898
-Converter Portrait|G|3.84|49.9|1260
 Spitescale Sushi Roll|G|3.84|23.2|2700
 Bassgill Portrait|G|3.85|27.0|450
-Glass of Perspective|L|3.85|31.9|3110
 Conch Portrait|L|3.85|37.5|767
 Chillmere Mosaic|G|3.85|15.7|2050
 Slamma Sticker|G|3.85|14.0|494
@@ -159,7 +142,6 @@ Reflective Pendant|L|3.92|28.4|5170
 Electrode Attractor|G|3.92|36.5|1010
 Azeroth Model Globe|L|3.92|35.7|3270
 Trip Vouchers|L|3.92|45.2|9100
-Beetle Band|L|3.93|18.3|647
 Felsteel Cleaver|G|3.93|18.7|892
 Soul Battery|L|3.93|43.2|876
 Morgl Portrait|G|3.94|15.7|1220
@@ -251,7 +233,6 @@ Herding Horn|L|4.20|24.1|233
 Magicfin Sticker|G|4.20|10.4|766
 Sacrificial Altar|L|4.22|21.2|1160
 Replica Cathedral|L|4.24|10.0|895
-Czarina Portrait|G|4.24|10.4|299
 Lovely Locket|L|4.28|13.0|1170
 Frigid Blossom|L|4.30|20.5|1790
 Alliance Keychain|L|4.35|7.5|7090

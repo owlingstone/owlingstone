@@ -117,6 +117,8 @@ pub struct App {
     /// A tier 7 card appeared in this game.
     pub seen_tier7: bool,
     pub keyword: Option<&'static str>,
+    /// Left panel: one tribe, all tiers (None = the tier list).
+    pub race_filter: Option<String>,
     /// Comp opened on the right: None = the one I play, Some(None) = none, Some(Some(id)) = that one.
     pub open_comp: Option<Option<String>>,
     /// PLAYER_ID clicked in the Lobby tab (None = my next opponent).
@@ -371,6 +373,7 @@ impl App {
             manual_tier: None,
             seen_tier7: false,
             keyword: None,
+            race_filter: None,
             open_comp: None,
             selected_player: None,
             folded: settings.folded(),

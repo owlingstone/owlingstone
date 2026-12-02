@@ -1,5 +1,5 @@
 //! Left of the game: minions of the lobby by tier, filtered by the game's tribes (like HDT's minion
-//! browser). Header (hero, tier, turn, health, gold), tribes, tier buttons 1-7, keyword filter, then the
+//! browser). Header (hero, tier, turn, health, gold), tribes, tier buttons 1-7, tribe filter (one tribe, all tiers) and keyword filter, then the
 //! cards by section. Row colours: gold = in the shop, green = on my board, blue = in my hand; ▶ = buy,
 //! ★ = card of the comp opened on the right.
 
@@ -191,10 +191,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hover: &mut Option<Hover>) {
                 let mut resp = col.add(b);
                 if t == 7 && !t7 {
                     resp = resp.on_hover_text(
-                        "Tier 7 not reachable yet: no Greedy Conniver (Pirates) in this lobby, and no Tier 7 card seen. Click to look anyway.",
+                        "Tier 7 not reachable yet: no Loti, Devilsaur Form (Beasts) in this lobby, and no Tier 7 card seen. Click to look anyway.",
                     );
                 }
                 if resp.clicked() {
+                    app.race_filter = None; // back to the tier list
                     // Clicking my own tier (or the chosen one again) = follow my tier again.
                     app.manual_tier = if Some(t) == s.tier || Some(t) == app.manual_tier { None } else { Some(t) };
                 }
@@ -205,15 +206,39 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hover: &mut Option<Hover>) {
         if app.keyword.is_some_and(|k| !keywords.contains(&k)) {
             app.keyword = None;
         }
-        egui::ComboBox::from_id_salt("keyword")
-            .width(ui.available_width() - 8.0)
-            .selected_text(app.keyword.unwrap_or("All keywords"))
-            .show_ui(ui, |ui| {
-                ui.selectable_value(&mut app.keyword, None, "All keywords");
-                for k in &keywords {
-                    ui.selectable_value(&mut app.keyword, Some(*k), *k);
-                }
-            });
+        // Tribe filter: one tribe of this lobby, every tier (with the keyword filter too).
+        let tribes: Vec<String> = match sure {
+            Some(r) => r.to_vec(),
+            None if !s.possible_races.is_empty() => s.possible_races.clone(),
+            None => s.races.clone().unwrap_or_default(),
+        };
+        if app.race_filter.as_ref().is_some_and(|r| sure.is_some() && !tribes.contains(r)) {
+            app.race_filter = None;
+        }
+        let half = (ui.available_width() - 16.0) / 2.0;
+        ui.horizontal(|ui| {
+            egui::ComboBox::from_id_salt("tribe")
+                .width(half)
+                .selected_text(app.race_filter.as_deref().map(pool::race_label).unwrap_or("All tribes"))
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut app.race_filter, None, "All tribes (by tier)");
+                    let mut sorted = tribes.clone();
+                    sorted.sort_by_key(|r| pool::race_label(r).to_string());
+                    for r in sorted {
+                        let label = format!("{} (all tiers)", pool::race_label(&r));
+                        ui.selectable_value(&mut app.race_filter, Some(r), label);
+                    }
+                });
+            egui::ComboBox::from_id_salt("keyword")
+                .width(half)
+                .selected_text(app.keyword.unwrap_or("All keywords"))
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut app.keyword, None, "All keywords");
+                    for k in &keywords {
+                        ui.selectable_value(&mut app.keyword, Some(*k), *k);
+                    }
+                });
+        });
         // Bottom rows first (the list takes what is left).
         egui::Panel::bottom("left-bottom").frame(egui::Frame::NONE).show(ui, |ui| bottom(app, ui));
         let star = app.shown_comp().and_then(|id| owlingstone::knowledge::get().comp(&id).map(|c| {
@@ -222,7 +247,14 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hover: &mut Option<Hover>) {
         let star = star.unwrap_or_default();
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 2.0;
-            for (section, list) in pool::tier_list(&db, shown, sure, &subsets, s.duos, app.keyword) {
+            let sections = match &app.race_filter {
+                Some(race) => pool::race_list(&db, race, sure, &subsets, s.duos, app.keyword),
+                None => pool::tier_list(&db, shown, sure, &subsets, s.duos, app.keyword),
+            };
+            if sections.is_empty() {
+                ui.label(RichText::new("No card of this tribe with this keyword in this lobby.").color(draw::GRAY));
+            }
+            for (section, list) in sections {
                 ui.add_space(4.0);
                 ui.label(RichText::new(format!("{}  ({})", pool::race_label(&section), list.len())).font(draw::bold(12.0)).color(draw::GOLD));
                 for c in &list {

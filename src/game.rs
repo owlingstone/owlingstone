@@ -651,6 +651,18 @@ impl Game {
         t > 0 && t % 2 == 0
     }
 
+    /// Chronum left while I am in the Timewarped Tavern (turns 6 and 9; it then shows as my resources).
+    pub fn my_chronum(&self) -> Option<i64> {
+        if !self
+            .game_entity()
+            .is_some_and(|g| g.truthy("BACON_ALT_TAVERN_IN_PROGRESS"))
+        {
+            return None;
+        }
+        let me = self.player_entity(self.local_player_id())?;
+        Some((me.int("RESOURCES") - me.int("RESOURCES_USED")).max(0))
+    }
+
     pub fn my_hero(&self) -> Option<&Entity> {
         let me = self.player_entity(self.local_player_id())?;
         let hero = self.entity(me.opt_int("HERO_ENTITY")?)?;

@@ -60,21 +60,36 @@ pub fn show(ui: &mut egui::Ui, c: &ChoiceAdvice) -> bool {
     let frame = egui::Frame::NONE.fill(draw::hex("15171c")).inner_margin(egui::Margin::same(4));
     egui::CentralPanel::default().frame(frame).show(ui, |ui| {
         ui.spacing_mut().item_spacing = vec2(4.0, 2.0);
-        ui.allocate_ui_with_layout(vec2(ui.available_width(), HEADER_H), Layout::left_to_right(Align::Center), |ui| {
-            ui.label(RichText::new(c.title.to_uppercase()).color(draw::GOLD).font(draw::bold(12.0)));
-            let note = match (c.sure, c.kind) {
-                (false, _) => "no data on these options: even odds",
-                (true, Kind::Discover) => "chance to be the best pick · educated guess",
-                (true, _) => "chance to be the best pick",
-            };
-            ui.label(RichText::new(note).color(draw::GRAY).font(draw::font(11.0)));
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let x = ui.add(egui::Button::new(RichText::new("×").color(draw::GRAY).font(draw::bold(14.0))).frame(false));
-                if x.on_hover_text("Hide for this choice").clicked() {
-                    closed = true;
-                }
-            });
-        });
+        ui.allocate_ui_with_layout(
+            vec2(ui.available_width(), HEADER_H),
+            Layout::left_to_right(Align::Center),
+            |ui| {
+                ui.label(
+                    RichText::new(c.title.to_uppercase())
+                        .color(draw::GOLD)
+                        .font(draw::bold(12.0)),
+                );
+                let note = match (c.sure, c.kind) {
+                    (false, _) => "no data on these options: even odds",
+                    (true, Kind::Discover | Kind::Timewarp) => {
+                        "chance to be the best pick · educated guess"
+                    }
+                    (true, _) => "chance to be the best pick",
+                };
+                ui.label(RichText::new(note).color(draw::GRAY).font(draw::font(11.0)));
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    let x = ui.add(
+                        egui::Button::new(
+                            RichText::new("×").color(draw::GRAY).font(draw::bold(14.0)),
+                        )
+                        .frame(false),
+                    );
+                    if x.on_hover_text("Hide for this choice").clicked() {
+                        closed = true;
+                    }
+                });
+            },
+        );
         let n = c.options.len().max(1) as f32;
         let col_w = (ui.available_width() - 4.0 * (n - 1.0)) / n;
         let col_h = ui.available_height();

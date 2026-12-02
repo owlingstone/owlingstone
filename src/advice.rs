@@ -39,10 +39,25 @@ pub fn target_comps<'k>(k: &'k Knowledge, board: &[Arc<Card>], hand: &[Arc<Card>
     if !playing.is_empty() {
         return playing.iter().enumerate().map(|(i, m)| (m.comp, if i == 0 { 1.0 } else { 0.5 })).collect();
     }
+    // Only a comp known to be better (stats or a rule I wrote) is a "best one": without numbers (start of a
+    // season) the file order says nothing, so every comp weighs the same.
+    let known = |c: &Comp| {
+        comps::comp_avg(k, c, ctx.hero.as_deref()) < 9.0
+            || crate::rules::judge(&c.id, &k.rules, ctx).bonus > 0.0
+    };
     comps::lobby_comps(k, ctx)
         .into_iter()
         .enumerate()
-        .map(|(i, c)| (c, if i < LOBBY_TOP { LOBBY_WEIGHTS.0 } else { LOBBY_WEIGHTS.1 }))
+        .map(|(i, c)| {
+            (
+                c,
+                if i < LOBBY_TOP && known(c) {
+                    LOBBY_WEIGHTS.0
+                } else {
+                    LOBBY_WEIGHTS.1
+                },
+            )
+        })
         .collect()
 }
 
@@ -155,14 +170,32 @@ mod tests {
     #[test]
     fn shop_advice_core_addon_triple_pair() {
         let k = know();
-        let apm = k.comp("mech-apm").unwrap();
-        let shop = cards_named(&["Auto Reveille", "Drone Duplicator", "Annoy-o-Module", "Wrath Weaver", "Glambot"]);
-        let owned = cards_named(&["Annoy-o-Module", "Annoy-o-Module", "Glambot"]);
-        let picks = shop_advice(&shop, &owned, &[(apm, 1.0)]);
+        let shield = k.comp("mech-shield").unwrap();
+        let shop = cards_named(&[
+            "Hammer Hero",
+            "Deflect-o-Bot",
+            "Annoy-o-Module",
+            "Tad",
+            "Wrath Weaver",
+        ]);
+        let owned = cards_named(&["Annoy-o-Module", "Annoy-o-Module", "Wrath Weaver"]);
+        let picks = shop_advice(&shop, &owned, &[(shield, 1.0)]);
         let names: Vec<&str> = picks.iter().map(|p| p.card.name.as_str()).collect();
-        assert_eq!(names, ["Auto Reveille", "Annoy-o-Module", "Drone Duplicator", "Glambot"]);
-        assert_eq!(picks[0].reasons, ["core Mech APM"]);
-        assert_eq!(picks[1].reasons, ["triple"]);
+        // Add-on + triple (1 + 3) beats core (3).
+        assert_eq!(
+            names,
+            [
+                "Annoy-o-Module",
+                "Hammer Hero",
+                "Deflect-o-Bot",
+                "Wrath Weaver"
+            ]
+        );
+        assert_eq!(
+            picks[0].reasons,
+            [format!("add-on {}", shield.name), "triple".into()]
+        );
+        assert_eq!(picks[1].reasons, [format!("core {}", shield.name)]);
         assert_eq!(picks[3].reasons, ["pair"]);
     }
 
@@ -177,12 +210,33 @@ mod tests {
     #[test]
     fn target_comps_lobby_then_playing() {
         let k = know();
-        let lobby: Vec<String> =
-            ["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"].iter().map(|s| s.to_string()).collect();
-        let ctx = Ctx { races: Some(lobby), ..Default::default() };
+        let lobby: Vec<String> = ["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        let ctx = Ctx {
+            races: Some(lobby),
+            ..Default::default()
+        };
+        // Season start, no comp stats: all the same weight.
         let early = target_comps(&k, &[], &[], &ctx);
-        assert_eq!(early[..4].iter().map(|(_, w)| *w).collect::<Vec<_>>(), [0.5, 0.5, 0.5, 0.25]);
-        let later = target_comps(&k, &cards_named(&["Auto Reveille", "Spark Snapper"]), &[], &ctx);
-        assert_eq!((later[0].0.id.as_str(), later[0].1), ("mech-apm", 1.0));
+        assert!(early.iter().all(|(_, w)| *w == 0.25));
+        let mut k2 = know();
+        for c in k2.comps.iter_mut() {
+            c.stats.avg = Some(if c.id.starts_with("mech") { 3.1 } else { 3.9 });
+        }
+        let early = target_comps(&k2, &[], &[], &ctx);
+        assert_eq!(
+            early[..4].iter().map(|(_, w)| *w).collect::<Vec<_>>(),
+            [0.5, 0.5, 0.5, 0.25]
+        );
+        assert!(early[..3].iter().all(|(c, _)| c.id.starts_with("mech")));
+        let later = target_comps(
+            &k,
+            &cards_named(&["Hammer Hero", "Defense Mechanism"]),
+            &[],
+            &ctx,
+        );
+        assert_eq!((later[0].0.id.as_str(), later[0].1), ("mech-shield", 1.0));
     }
 }

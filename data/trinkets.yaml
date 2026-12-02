@@ -1,10 +1,10 @@
 # Trinkets of the current pool: stats + card info. File made by tools/make_trinkets.py (don't edit by
 # hand: edit tools/bgbuddy_trinkets.txt then run the tool again).
 #
-# Stats source: https://bgbuddy.gg/trinkets (Firestone community data, Solo, all ranks, current patch,
-# read on 2026-11-07, season 14, patch 37.0.2: about 4 days of games, so most rows have under 5,000).
-# Costs include the 37.0.3 server hotfix (2026-11-17), which cards.json does not show: see COST_FIXES in the tool.
-# Trinkets bgbuddy shows no 37.0.2 games for keep their 36.6.x row (read on 2026-11-02).
+# Season 15 (patch 37.2, 2026-12-01): Trinket offers rotated out for the Timewarped Tavern. Only a few heroes
+# (Marin the Manager, Buttons) still get Trinkets; the pool lost the Trinkets of the minions that left.
+# Stats source: https://bgbuddy.gg/trinkets (Firestone community data, Solo, all ranks, read on 2026-11-07,
+# season 14, patch 37.0.2): no Season 15 numbers yet. Costs from the 37.2 card file.
 #   avg   = average place of the players who took it (lower = better)
 #   pick  = % of times it is picked when offered
 #   games = number of games (under 500 = not very reliable)
@@ -38,13 +38,6 @@
   games: 3850
   races:
   - MURLOC
-- id: BG36_MagicItem_430
-  name: Sludge Portrait
-  kind: greater
-  cost: 7
-  avg: 3.17
-  pick: 62.0
-  games: 1540
 - id: BG30_MagicItem_427t
   name: Tiger Carving
   kind: greater
@@ -54,36 +47,6 @@
   games: 2760
   races:
   - BEAST
-- id: BG30_MagicItem_301
-  name: Eternal Portrait
-  kind: lesser
-  cost: 6
-  avg: 3.19
-  pick: 30.2
-  games: 580
-  races:
-  - UNDEAD
-  gives: Eternal Knight
-- id: BG36_MagicItem_450
-  name: Snarky Portrait
-  kind: greater
-  cost: 5
-  avg: 3.2
-  pick: 42.5
-  games: 1490
-  races:
-  - BEAST
-  gives: Snarky Shark
-- id: BG36_MagicItem_216
-  name: Eternal Portrait
-  kind: greater
-  cost: 5
-  avg: 3.33
-  pick: 24.8
-  games: 446
-  races:
-  - UNDEAD
-  gives: Eternal Knight
 - id: BG36_MagicItem_414
   name: Weighted Gauntlet
   kind: greater
@@ -137,16 +100,6 @@
   games: 863
   races:
   - UNDEAD
-- id: BG36_MagicItem_363
-  name: Escapee Portrait
-  kind: greater
-  cost: 7
-  avg: 3.48
-  pick: 21.8
-  games: 886
-  races:
-  - PIRATE
-  gives: Enterprising Escapee
 - id: BG32_MagicItem_925
   name: Hackerfin Portrait
   kind: greater
@@ -275,16 +228,6 @@
   avg: 3.57
   pick: 7.9
   games: 282
-- id: BG30_MagicItem_943
-  name: Surveyor Portrait
-  kind: greater
-  cost: 1
-  avg: 3.58
-  pick: 54.9
-  games: 2880
-  races:
-  - QUILBOAR
-  gives: Hot-Air Surveyor
 - id: BG30_MagicItem_924t
   name: Booty Bay Brew
   kind: greater
@@ -393,15 +336,6 @@
   games: 1300
   races:
   - DRAGON
-- id: BG30_MagicItem_406
-  name: Butcher's Sickle
-  kind: greater
-  cost: 1
-  avg: 3.64
-  pick: 40.3
-  games: 758
-  races:
-  - UNDEAD
 - id: BG30_MagicItem_886
   name: Reinforced Shield
   kind: greater
@@ -438,16 +372,6 @@
   games: 877
   races:
   - ELEMENTAL
-- id: BG35_MagicItem_740
-  name: Sky Golem Portrait
-  kind: greater
-  cost: 0
-  avg: 3.66
-  pick: 8.3
-  games: 701
-  races:
-  - MECHANICAL
-  gives: Falling Sky Golem
 - id: BG32_MagicItem_364
   name: Poet Portrait
   kind: greater
@@ -475,15 +399,6 @@
   avg: 3.67
   pick: 9.9
   games: 371
-- id: BG36_MagicItem_423
-  name: Volumizer Portrait
-  kind: lesser
-  cost: 2
-  avg: 3.67
-  pick: 52.0
-  games: 1640
-  races:
-  - MECHANICAL
 - id: BG30_MagicItem_917
   name: Rusty Trident
   kind: lesser
@@ -493,15 +408,6 @@
   games: 7810
   races:
   - NAGA
-- id: BG36_MagicItem_423t
-  name: Volumizer Portrait
-  kind: greater
-  cost: 0
-  avg: 3.68
-  pick: 43.9
-  games: 1300
-  races:
-  - MECHANICAL
 - id: BG36_MagicItem_403t
   name: Hammer of Twilight
   kind: greater
@@ -581,15 +487,6 @@
   games: 777
   races:
   - DRAGON
-- id: BG32_MagicItem_860t
-  name: Beetle Band
-  kind: greater
-  cost: 4
-  avg: 3.71
-  pick: 13.7
-  games: 452
-  races:
-  - BEAST
 - id: BG35_MagicItem_306
   name: Jailer Sticker
   kind: lesser
@@ -715,15 +612,6 @@
   games: 496
   races:
   - UNDEAD
-- id: BG36_MagicItem_303t
-  name: Glass of Perspective
-  kind: greater
-  cost: 4
-  avg: 3.75
-  pick: 22.8
-  games: 2280
-  races:
-  - QUILBOAR
 - id: BG35_MagicItem_840
   name: Chromatic Tear
   kind: lesser
@@ -751,15 +639,6 @@
   games: 1110
   races:
   - PIRATE
-- id: BG36_MagicItem_308
-  name: Trailblazer Sticker
-  kind: greater
-  cost: 6
-  avg: 3.76
-  pick: 53.4
-  games: 2640
-  races:
-  - QUILBOAR
 - id: BG35_MagicItem_733
   name: Jailer Sticker
   kind: greater
@@ -905,14 +784,6 @@
   races:
   - BEAST
   gives: Titus Rivendare
-- id: BG36_MagicItem_402
-  name: Mindslasher Portrait
-  kind: lesser
-  cost: 2
-  avg: 3.81
-  pick: 23.9
-  games: 975
-  gives: Vicious Mindslasher
 - id: BG36_MagicItem_309
   name: Wax Lance
   kind: greater
@@ -947,16 +818,6 @@
   races:
   - ELEMENTAL
   gives: Flourishing Frostling
-- id: BG36_MagicItem_201
-  name: Lionfish Portrait
-  kind: lesser
-  cost: 1
-  avg: 3.82
-  pick: 34.7
-  games: 1230
-  races:
-  - BEAST
-  gives: Lurking Lionfish
 - id: BG35_MagicItem_930
   name: Warband Whistle
   kind: greater
@@ -1034,14 +895,6 @@
   games: 898
   races:
   - ELEMENTAL
-- id: BG36_MagicItem_600
-  name: Converter Portrait
-  kind: greater
-  cost: 6
-  avg: 3.84
-  pick: 49.9
-  games: 1260
-  gives: Faceless Converter
 - id: BG30_MagicItem_920
   name: Spitescale Sushi Roll
   kind: greater
@@ -1061,15 +914,6 @@
   races:
   - MURLOC
   gives: Bassgill
-- id: BG36_MagicItem_303
-  name: Glass of Perspective
-  kind: lesser
-  cost: 3
-  avg: 3.85
-  pick: 31.9
-  games: 3110
-  races:
-  - QUILBOAR
 - id: BG35_MagicItem_305
   name: Conch Portrait
   kind: lesser
@@ -1423,15 +1267,6 @@
   avg: 3.92
   pick: 45.2
   games: 9100
-- id: BG32_MagicItem_860
-  name: Beetle Band
-  kind: lesser
-  cost: 0
-  avg: 3.93
-  pick: 18.3
-  games: 647
-  races:
-  - BEAST
 - id: BG36_MagicItem_831
   name: Felsteel Cleaver
   kind: greater
@@ -2171,16 +2006,6 @@
   avg: 4.24
   pick: 10.0
   games: 895
-- id: BG32_MagicItem_283
-  name: Czarina Portrait
-  kind: greater
-  cost: 0
-  avg: 4.24
-  pick: 10.4
-  games: 299
-  races:
-  - MECHANICAL
-  gives: Charging Czarina
 - id: BG36_MagicItem_211
   name: Lovely Locket
   kind: lesser

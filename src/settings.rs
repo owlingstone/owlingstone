@@ -79,6 +79,10 @@ impl Settings {
     pub fn choice_odds(&self) -> bool {
         self.flag("choice_odds", true)
     }
+    /// Comps tab: show the theory-crafted tiers of comps without numbers yet (start of a season).
+    pub fn theory_tiers(&self) -> bool {
+        self.flag("theory_tiers", false)
+    }
     pub fn lobby_panel(&self) -> bool {
         self.flag("lobby_panel", true)
     }

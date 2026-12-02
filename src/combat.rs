@@ -10,7 +10,10 @@
 //! - Rules: the side with more minions attacks first; sides take turns attacking with their next minion
 //!   (left to right); the target is random among Taunts; damage = winner's tavern tier + tiers of the
 //!   minions left. Keywords: Taunt, Divine Shield, Windfury (and Mega-), Venomous, Poisonous, Reborn,
-//!   Stealth, damage to neighbours.
+//!   Stealth, Resilient (half damage when attacked, rounded up; Season 15), damage to neighbours.
+//! - Deity: wakes up after X friendly Aberrations died (4 for C'Thun and Y'Shaarj, 3 for N'Zoth, read from
+//!   the game: BACON_GLOBAL_OLD_GOD_SUMMON_REQ), where the last of them died. N'Zoth goes back to sleep
+//!   when it dies and wakes up again after X more.
 //! - Known card effects are in the tables at the end (Deathrattles, Rally, Avenge, "when a friendly
 //!   minion attacks"...). Board cards whose effect matters in combat but is not coded are listed in
 //!   `SimResult::unknown`: the odds are then less reliable (like BobsBuddy's warning).
@@ -31,6 +34,9 @@ const MAX_BOARD: usize = 7;
 /// Safety: a stuck fight (only 0-attack minions left) ends in a tie.
 const MAX_ATTACKS: u32 = 400;
 const BEETLE: &str = "BG28_603t";
+const NZOTH: &str = "BGFYM_009";
+/// 1/1 Tentacle (Underrot Spawn, Underrot Infestor).
+const TENTACLE: &str = "BGFYM_002t";
 /// The Last One Standing: +10/+10 per Rally, improving by as much each time (patch 37.0.2).
 const LAST_ONE_STEP: i64 = 10;
 /// Fights are split into chunks run in parallel; each chunk has its own random stream.
@@ -66,6 +72,9 @@ pub struct MinionSnap {
     pub stealth: bool,
     #[serde(default)]
     pub cleave: bool,
+    /// Resilient: takes half damage when attacked (rounded up).
+    #[serde(default)]
+    pub resilient: bool,
     /// 0 = none, 1 = Windfury, 3 = Mega-Windfury.
     #[serde(default)]
     pub windfury: u8,
@@ -92,6 +101,7 @@ impl MinionSnap {
             reborn: card.has_keyword("REBORN"),
             stealth: false,
             cleave: false,
+            resilient: has_resilient(card),
             windfury: if card.has_keyword("WINDFURY") { 1 } else { 0 },
             data: (0, 0),
         }
@@ -134,9 +144,25 @@ pub fn snapshot_minion(e: &Entity, db: &CardDb) -> MinionSnap {
         reborn: e.truthy("REBORN"),
         stealth: e.truthy("STEALTH"),
         cleave: e.truthy("CLEAVE"),
+        resilient: e.truthy("KEYWORD_RESILIENT") || e.truthy("4983"),
         windfury,
         data: (e.int("TAG_SCRIPT_DATA_NUM_1"), e.int("TAG_SCRIPT_DATA_NUM_2")),
     }
+}
+
+/// Cards born with Resilient (HearthstoneJSON has no mechanic for it yet, patch 37.2): Hardy Felhound,
+/// Imp-erial, Nonchalant Napper, Timewarped Bronze Gatekeeper, Timewarped Mosher.
+const RESILIENT: &[&str] = &[
+    "BG37_005",
+    "BG37_008",
+    "BG37_006",
+    "BG37_Giant_532",
+    "BG37_Giant_502",
+];
+
+fn has_resilient(card: &Card) -> bool {
+    card.has_keyword("KEYWORD_RESILIENT")
+        || RESILIENT.contains(&card.id.strip_suffix("_G").unwrap_or(&card.id))
 }
 
 // ------------------------------------------------------------------------------------------ tribes
@@ -176,6 +202,7 @@ struct M {
     reborn: bool,
     stealth: bool,
     cleave: bool,
+    resilient: bool,
     windfury: u8,
     side: usize,
     dead: bool,
@@ -210,6 +237,7 @@ impl M {
             reborn: d.reborn,
             stealth: d.stealth,
             cleave: d.cleave,
+            resilient: d.resilient,
             windfury: d.windfury,
             side,
             dead: false,
@@ -244,6 +272,8 @@ struct Ctx<'a> {
     deathrattle_pool: Vec<String>,
     deity_id: Option<String>,
     deity_stats: [(i64, i64); 2],
+    /// Friendly Aberrations that must die before the Deity wakes up.
+    deity_need: i64,
     knights: [i64; 2],
     undead: [i64; 2],
     gem: [(i64, i64); 2],
@@ -268,6 +298,10 @@ struct Fight<'a, 'r> {
     /// Y'Shaarj: the first dead Aberrations.
     dead_aberrations: [Vec<usize>; 2],
     deity_done: [bool; 2],
+    /// Where the last friendly Aberration died (the Deity wakes up there).
+    last_aberration_pos: [usize; 2],
+    /// Minions dead this fight, in order (Kangor's Apprentice).
+    died: [Vec<usize>; 2],
     /// Eternal Knights dead in this fight.
     knight_bonus: [i64; 2],
     /// Stalwart Kodo: 3 times per fight.
@@ -302,6 +336,8 @@ impl<'a, 'r> Fight<'a, 'r> {
             aberration_deaths: [0, 0],
             dead_aberrations: [Vec::new(), Vec::new()],
             deity_done: [false, false],
+            last_aberration_pos: [0, 0],
+            died: [Vec::new(), Vec::new()],
             knight_bonus: [0, 0],
             kodo_left: HashMap::new(),
             beetle: ctx.beetle,
@@ -333,6 +369,7 @@ impl<'a, 'r> Fight<'a, 'r> {
                 reborn: false,
                 stealth: false,
                 cleave: false,
+                resilient: false,
                 windfury: 0,
                 data: (0, 0),
             },
@@ -354,6 +391,7 @@ impl<'a, 'r> Fight<'a, 'r> {
 
     fn summon(&mut self, side: usize, mut m: M, pos: Option<usize>, aura: bool) -> Option<usize> {
         if self.sides[side].len() >= MAX_BOARD {
+            self.on_excess_summon(side, &m);
             return None;
         }
         if aura && m.has_race("UNDEAD") {
@@ -469,10 +507,15 @@ impl<'a, 'r> Fight<'a, 'r> {
                     .collect();
             }
         }
+        self.on_attacked(enemy, target);
         let hit_back = self.ms[target].atk;
         let mut excess = 0;
         for v in victims {
-            let e = self.damage(v, self.ms[att].atk, Some(att));
+            let mut amount = self.ms[att].atk;
+            if v == target && self.ms[v].resilient {
+                amount = (amount + 1) / 2; // Resilient: half damage when attacked, rounded up
+            }
+            let e = self.damage(v, amount, Some(att));
             if v == target {
                 excess = e;
             }
@@ -570,6 +613,51 @@ impl<'a, 'r> Fight<'a, 'r> {
         if self.ms[i].base == "BG34_405" {
             self.ms[i].taunt = false; // Relentless Deflector
         }
+        let side = self.ms[i].side;
+        for o in self.alive(side) {
+            let g = self.ms[o].g();
+            match self.ms[o].base.as_str() {
+                "BG37_019" => {
+                    // Hammer Hero: +1/+1 to all (the game shows the improved amount in its counter)
+                    let n = self.ms[o].counter.max(1) * g;
+                    self.buff_all(side, n, n, None);
+                }
+                "BG37_181" if o != i => self.ms[o].ds = true, // Timewarped Mecherel
+                _ => {}
+            }
+        }
+    }
+
+    /// "Whenever this is attacked" (before the damage).
+    fn on_attacked(&mut self, side: usize, target: usize) {
+        if self.ms[target].base == "BG37_182" {
+            // Defense Mechanism: Divine Shield to a different friendly minion (golden: 2)
+            for _ in 0..self.ms[target].g() {
+                if let Some(o) = self.pick(side, Some(target), |x| !x.ds) {
+                    self.ms[o].ds = true;
+                }
+            }
+        }
+    }
+
+    /// A minion summoned with no room on the board ("excess minion").
+    fn on_excess_summon(&mut self, side: usize, m: &M) {
+        let undead = m.has_race("UNDEAD");
+        for o in self.alive(side) {
+            let g = self.ms[o].g();
+            match self.ms[o].base.as_str() {
+                "BG30_129" => self.buff_all(side, 2 * g, 2 * g, None), // Catacomb Crasher
+                "BG37_039" => {
+                    // Saronite Colossus: the highest-Health minion
+                    let top = self.alive(side).into_iter().max_by_key(|&x| self.ms[x].hp);
+                    if let Some(t) = top {
+                        self.buff(t, 10 * g, 10 * g);
+                    }
+                }
+                "BG30_124" if undead => self.buff(o, 6 * g, 6 * g), // Thundering Abomination
+                _ => {}
+            }
+        }
     }
 
     fn on_summon(&mut self, side: usize, m: usize) {
@@ -585,7 +673,26 @@ impl<'a, 'r> Fight<'a, 'r> {
                 }
                 "BG35_602" if self.ms[m].has_race("BEAST") => {
                     // Lurking Leviathan
-                    self.ms[m].atk += 3 * og;
+                    self.ms[m].atk += 2 * og;
+                }
+                "BG37_050"
+                    if self.ms[m].has_race("ABERRATION")
+                        && !self.ms[m].base.starts_with("BGFYM") =>
+                {
+                    // Erupting Eyestalk: itself and the Deity
+                    self.buff(o, 2 * og, og);
+                    self.buff_deity(side, 2 * og, og);
+                }
+                "BG37_049" if self.ms[m].has_race("ABERRATION") => {
+                    // Tainted Tormentor (+3 Attack, improved by discards: the game's counter)
+                    let a = self.ms[o].counter.max(3) * og;
+                    self.ms[m].atk += a;
+                }
+                "BG30_124" if self.ms[m].has_race("UNDEAD") => self.buff(o, 2 * og, 2 * og), // Thundering Abomination
+                "BGS_071" if self.ms[m].has_race("MECHANICAL") => {
+                    // Deflect-o-Bot
+                    self.buff(o, 2 * og, 0);
+                    self.ms[o].ds = true;
                 }
                 "BG34_322" => {
                     // Stalwart Kodo: double its maximum stats (golden: triple), 3 times per fight.
@@ -628,6 +735,18 @@ impl<'a, 'r> Fight<'a, 'r> {
             if self.ms[o].base == "BG36_211" && self.ms[att].has_race("BEAST") {
                 self.cage_gnawer(side, g); // Cage Gnawer
             }
+            if self.ms[o].base == "BG33_884" && rally_of(&self.ms[att].base).is_some() {
+                // Bloodsnout Warlord: 3 Blood Gems on all my minions
+                let gem = self.gem[side];
+                self.buff_all(side, 3 * g * gem.0, 3 * g * gem.1, None);
+            }
+            if self.ms[o].base == "BG37_Giant_303" && self.ms[att].has_race("BEAST") {
+                self.buff_all(side, g, g, Some("BEAST")); // Timewarped Cage Gnawer: Goldrinn's Blessing
+            }
+        }
+        if self.ms[att].base == "BG33_884" && rally_of(&self.ms[att].base).is_some() {
+            let (g, gem) = (self.ms[att].g(), self.gem[side]);
+            self.buff_all(side, 3 * g * gem.0, 3 * g * gem.1, None);
         }
         if self.ms[att].base == "BG36_211" && self.ms[att].has_race("BEAST") {
             let g = self.ms[att].g();
@@ -703,6 +822,7 @@ impl<'a, 'r> Fight<'a, 'r> {
 
     fn on_death(&mut self, side: usize, m: usize, pos: usize) {
         self.deaths[side] += 1;
+        self.died[side].push(m);
         let base = self.ms[m].base.clone();
         let mg = self.ms[m].g();
         // Leeroy: destroys its killer
@@ -711,11 +831,21 @@ impl<'a, 'r> Fight<'a, 'r> {
                 self.ms[k].hp = 0;
             }
         }
-        // Rot Hide Gnoll, Eternal Knight
+        // Rot Hide Gnoll, Eternal Knight, Shackled Shade
+        let had_deathrattle = deathrattle_of(&base).is_some()
+            || self
+                .ctx
+                .db
+                .get(&base)
+                .is_some_and(|c| c.has_keyword("DEATHRATTLE"));
         for o in self.alive(side) {
             let g = self.ms[o].g();
             if self.ms[o].base == "BG25_013" {
                 self.buff(o, g, 0);
+            }
+            if self.ms[o].base == "BG37_876" && had_deathrattle {
+                self.undead[side] += 2 * g;
+                self.buff_all(side, 2 * g, 0, Some("UNDEAD"));
             }
             if base == "BG25_008" && self.ms[o].base == "BG25_008" {
                 self.buff(o, 4 * g, 2 * g);
@@ -789,14 +919,26 @@ impl<'a, 'r> Fight<'a, 'r> {
                 }
             }
         }
-        // Deity: after 4 friendly Aberrations died, it wakes up
+        // Deity: after X friendly Aberrations died, it wakes up where the last one died
         if self.ms[m].has_race("ABERRATION") && !base.starts_with("BGFYM") {
             self.dead_aberrations[side].push(m);
             self.aberration_deaths[side] += 1;
-            if self.aberration_deaths[side] >= 4 && !self.deity_done[side] && self.ctx.deity_id.is_some() {
+            self.last_aberration_pos[side] = pos;
+            if self.aberration_deaths[side] >= self.ctx.deity_need
+                && !self.deity_done[side]
+                && self.ctx.deity_id.is_some()
+            {
                 self.deity_done[side] = true;
                 self.awaken_deity(side);
             }
+        }
+        if base == NZOTH {
+            // N'Zoth: goes back to sleep, wakes up again after X more Aberrations (keeps its stats)
+            self.deity_done[side] = false;
+            self.aberration_deaths[side] = 0;
+            let (a, h) = (self.ms[m].atk, self.ms[m].max_hp);
+            let (a0, h0) = self.ctx.deity_stats[side];
+            self.deity_bonus[side] = (a - a0, h - h0);
         }
         if base == "BGFYM_011" {
             // Y'Shaarj
@@ -824,7 +966,10 @@ impl<'a, 'r> Fight<'a, 'r> {
         let (atk, hp) = self.ctx.deity_stats[side];
         let (atk, hp) = (atk + self.deity_bonus[side].0, hp + self.deity_bonus[side].1);
         let t = self.token(&deity_id, side).stats(atk, hp);
-        let Some(d) = self.summon(side, t, Some(0), true) else { return };
+        let at = self.last_aberration_pos[side];
+        let Some(d) = self.summon(side, t, Some(at), true) else {
+            return;
+        };
         if deity_id == "BGFYM_000" {
             // C'Thun: shares its stats
             let others: Vec<usize> = self.alive(side).into_iter().filter(|&m| m != d).collect();
@@ -864,14 +1009,58 @@ impl<'a, 'r> Fight<'a, 'r> {
                 }
             }
             Dr::Tentacles => {
+                // Underrot Spawn (Season 15): a 1/1 Tentacle (golden: two), +1 Attack to all (golden +2)
                 for _ in 0..g {
-                    let mut t = self.token("", side).stats(0, 2);
-                    t.taunt = true;
-                    t.races = race_bit("ABERRATION");
+                    let t = self.token(TENTACLE, side);
                     self.summon(side, t, Some(pos), true);
                 }
                 for o in self.alive(side) {
                     self.buff(o, g, 0);
+                }
+            }
+            Dr::Infestor => {
+                // Underrot Infestor: two 1/1 Tentacles (golden: four) with its Attack
+                let a = self.ms[m].atk;
+                for _ in 0..2 * g {
+                    let t = self.token(TENTACLE, side).stats(a, 1);
+                    self.summon(side, t, Some(pos), true);
+                }
+            }
+            Dr::Monkey => {
+                // U'cha: a 2/2 Monkey (golden 4/4), improved by spells (the game's counter)
+                let n = self.ms[m].counter.max(2) * g;
+                let t = self.token("BG37_330t", side).stats(n, n);
+                self.summon(side, t, Some(pos), true);
+            }
+            Dr::Upheaver => {
+                // Land Upheaver: Elementals +2/+2 (improved: the game's counter), golden twice
+                let n = self.ms[m].counter.max(2);
+                for _ in 0..g {
+                    self.buff_all(side, n, n, Some("ELEMENTAL"));
+                }
+            }
+            Dr::Sergeant => {
+                // Timewarped Sergeant: other minions +3 Health (improves: the game's counter)
+                let n = self.ms[m].counter.max(3) * g;
+                for o in self.alive(side) {
+                    self.buff(o, 0, n);
+                }
+            }
+            Dr::DeityMax => {
+                // Timewarped Spawn of N'Zoth: its maximum stats to the Deity (golden: double)
+                let (a, h) = (self.ms[m].atk, self.ms[m].max_hp);
+                self.buff_deity(side, a * g, h * g);
+            }
+            Dr::Kangor => {
+                // Kangor's Apprentice: plain copies of the first 2 Mechs that died (golden 4)
+                let mechs: Vec<String> = self
+                    .dead_mechs(side)
+                    .into_iter()
+                    .take((2 * g) as usize)
+                    .collect();
+                for cid in mechs {
+                    let t = self.token(&cid, side);
+                    self.summon(side, t, Some(pos), true);
                 }
             }
             Dr::BuffRandom(a, h, race) => {
@@ -925,6 +1114,15 @@ impl<'a, 'r> Fight<'a, 'r> {
         }
     }
 
+    /// Card ids of my Mechs that died this fight, in order.
+    fn dead_mechs(&self, side: usize) -> Vec<String> {
+        self.died[side]
+            .iter()
+            .filter(|&&i| self.ms[i].has_race("MECHANICAL"))
+            .map(|&i| self.ms[i].card_id.clone())
+            .collect()
+    }
+
     fn beetles(&mut self, side: usize, n: i64, pos: usize) {
         let (a, h) = self.beetle[side];
         for _ in 0..n {
@@ -973,8 +1171,15 @@ impl<'a, 'r> Fight<'a, 'r> {
                 self.buff(m, a, 0);
             }
             Rally::Sindorei => {
-                self.ms[target].reborn = false;
-                self.ms[target].taunt = false;
+                // Removes all Bonus Keywords (Season 15)
+                let t = &mut self.ms[target];
+                t.reborn = false;
+                t.taunt = false;
+                t.ds = false;
+                t.windfury = 0;
+                t.venom = false;
+                t.stealth = false;
+                t.resilient = false;
             }
             Rally::Bile => {
                 if let Some(o) = self.pick(side, Some(m), |x| x.has_race("MURLOC") && !x.venom) {
@@ -1049,6 +1254,20 @@ impl<'a, 'r> Fight<'a, 'r> {
                 self.ms[m].ds = true;
                 self.ms[m].taunt = true;
             }
+            Avenge::Preacher => self.buff_deity(side, 7, 7),
+            Avenge::Warden => {
+                // Merciless Warden: its Attack to the highest-Health enemy minion
+                let enemies = self.alive(1 - side);
+                if let Some(top) = enemies.iter().map(|&e| self.ms[e].hp).max() {
+                    let best: Vec<usize> = enemies
+                        .into_iter()
+                        .filter(|&e| self.ms[e].hp == top)
+                        .collect();
+                    let t = self.rng.choice(&best);
+                    let a = self.ms[m].atk;
+                    self.damage(t, a, Some(m));
+                }
+            }
             Avenge::Tycoon => {
                 let bonus = self.ctx.knights[side] + self.knight_bonus[side];
                 let t = self.token("BG25_008", side).stats(4 + 4 * bonus, 2 + 2 * bonus);
@@ -1071,6 +1290,12 @@ enum Dr {
     /// card, how many, golden card (None: twice as many when golden).
     Summon(&'static str, i64, Option<&'static str>),
     Tentacles,
+    Infestor,
+    Monkey,
+    Upheaver,
+    Sergeant,
+    DeityMax,
+    Kangor,
     BuffRandom(i64, i64, &'static str),
     BuffAll(i64, i64, Option<&'static str>),
     Lobster,
@@ -1089,22 +1314,32 @@ fn deathrattle_of(base: &str) -> Option<Dr> {
         "BG36_209" => Dr::Beetles,                                             // Ravaging Scorpid
         "BG31_809" => Dr::Skitterer,                                           // Turquoise Skitterer
         "BG29_611" => Dr::Summon("BG_BOT_312t", 1, Some("TB_BaconUps_032t")), // Cord Puller
-        "BG28_300" => Dr::Summon("BG_ICC_026t", 2, None),                      // Harmless Bonehead
-        "BG30_125" => Dr::Summon("BG_ICC_026t", 3, None),                      // Cadaver Caretaker
-        "BG25_010" => Dr::Summon("BG25_010t", 1, None),                        // Handless Forsaken
-        "BG35_604" => Dr::Summon("BG19_010", 2, Some("BG19_010_G")),           // Sewer Lord
-        "BG19_010" => Dr::Summon("BG19_010t", 1, Some("BG19_010_Gt")),         // Sewer Rat
-        "BG36_116" => Dr::Tentacles,                                           // Underrot Spawn
-        "BG25_022" => Dr::BuffRandom(1, 2, "UNDEAD"),                          // Scarlet Skull
-        "BG36_202" => Dr::Lobster,                                             // Tasty Lobster
-        "BG28_309" => Dr::Mummifier,                                           // Mummifier
-        "BGS_008" => Dr::Ghastcoiler,                                          // Ghastcoiler
-        "BGS_018" => Dr::BuffAll(7, 7, Some("BEAST")),                         // Goldrinn
-        "BG33_828" => Dr::BuffAll(8, 8, None),                                 // Ship Master Eudora
-        "BG34_690" => Dr::Plaguerunner,                                        // Plaguerunner
-        "BGS_040" => Dr::Nadina,                                               // Nadina the Red
-        "BG25_009" => Dr::Knight,                                              // Eternal Summoner
-        "BG36_113" => Dr::DeityBuff(2, 1),                                     // Drifting Sacrifice
+        "BG28_300" => Dr::Summon("BG_ICC_026t", 2, None), // Harmless Bonehead
+        "BG30_125" => Dr::Summon("BG_ICC_026t", 3, None), // Cadaver Caretaker
+        "BG25_010" => Dr::Summon("BG25_010t", 1, None), // Handless Forsaken
+        "BG35_604" => Dr::Summon("BG19_010", 2, Some("BG19_010_G")), // Sewer Lord
+        "BG19_010" => Dr::Summon("BG19_010t", 1, Some("BG19_010_Gt")), // Sewer Rat
+        "BG36_116" => Dr::Tentacles, // Underrot Spawn
+        "BG25_022" => Dr::BuffRandom(1, 2, "UNDEAD"), // Scarlet Skull
+        "BG36_202" => Dr::Lobster,   // Tasty Lobster
+        "BG28_309" => Dr::Mummifier, // Mummifier
+        "BGS_008" => Dr::Ghastcoiler, // Ghastcoiler
+        "BGS_018" => Dr::BuffAll(5, 5, Some("BEAST")), // Goldrinn (37.2: +5/+5)
+        "BG34_Giant_362" => Dr::BuffAll(2, 2, Some("BEAST")), // Timewarped Goldrinn
+        "BG26_800" => Dr::Summon("BG26_800t", 2, None), // Manasaber
+        "BG37_051" => Dr::Infestor,  // Underrot Infestor
+        "BG37_330" => Dr::Monkey,    // U'cha the Mighty
+        "BG37_014" => Dr::Upheaver,  // Land Upheaver
+        "BG37_Giant_820" => Dr::Sergeant, // Timewarped Sergeant
+        "BG37_Giant_531" => Dr::DeityMax, // Timewarped Spawn of N'Zoth
+        "BG37_Giant_528" => Dr::DeityBuff(4, 4), // Timewarped Converter (without its discard bonus)
+        "BG37_Giant_900" => Dr::Summon("BG_UNG_999t2t1", 2, None), // Timewarped Amalgadon
+        "BGS_012" => Dr::Kangor,     // Kangor's Apprentice
+        "BG33_828" => Dr::BuffAll(8, 8, None), // Ship Master Eudora
+        "BG34_690" => Dr::Plaguerunner, // Plaguerunner
+        "BGS_040" => Dr::Nadina,     // Nadina the Red
+        "BG25_009" => Dr::Knight,    // Eternal Summoner
+        "BG36_113" => Dr::DeityBuff(2, 1), // Drifting Sacrifice
         "BG36_318" => Dr::DeityBuff(2, 1), // Faceless Converter (without its spell bonus)
         _ => return None,
     })
@@ -1162,21 +1397,58 @@ fn rally_of(base: &str) -> Option<Rally> {
 enum Avenge {
     Deflector,
     Tycoon,
+    Preacher,
+    Warden,
 }
 
 fn avenge_of(base: &str) -> Option<(i64, Avenge)> {
     match base {
         "BG34_405" => Some((3, Avenge::Deflector)), // Relentless Deflector
         "BG34_403" => Some((5, Avenge::Tycoon)),    // Eternal Tycoon
+        "BG37_054" => Some((3, Avenge::Preacher)),  // Vindictive Preacher
+        "BG37_510" => Some((4, Avenge::Warden)),    // Merciless Warden
         _ => None,
     }
 }
 
 /// Effects coded elsewhere in `Fight` (not reported as unknown).
 const HANDLED_ELSEWHERE: &[&str] = &[
-    "BG35_814", "BG34_405", "BG26_802", "BG35_602", "BG34_322", "BG29_816", "BG33_430", "BG36_211", "BGS_126", "BG36_102",
-    "BG36_209", "BG36_208", "BG23_318", "BG25_013", "BG25_008", "BG25_354", "BG36_514", "BG36_515", "BG33_155", "BG26_817",
-    "BGFYM_011", "BGFYM_000", "BG35_342",
+    "BG35_814",
+    "BG34_405",
+    "BG26_802",
+    "BG35_602",
+    "BG34_322",
+    "BG29_816",
+    "BG33_430",
+    "BG36_211",
+    "BGS_126",
+    "BG36_102",
+    "BG36_209",
+    "BG36_208",
+    "BG23_318",
+    "BG25_013",
+    "BG25_008",
+    "BG25_354",
+    "BG36_514",
+    "BG36_515",
+    "BG33_155",
+    "BG26_817",
+    "BGFYM_011",
+    "BGFYM_000",
+    "BG35_342",
+    "BG37_019",
+    "BG37_181",
+    "BG37_182",
+    "BG30_129",
+    "BG37_039",
+    "BG30_124",
+    "BG37_050",
+    "BG37_049",
+    "BGS_071",
+    "BG33_884",
+    "BG37_Giant_303",
+    "BG37_876",
+    "BGFYM_009",
 ];
 /// "In combat" effects that don't change the fight's result (hand, Tavern, hero after the fight).
 const NO_COMBAT_EFFECT: &[&str] =
@@ -1265,6 +1537,8 @@ pub struct SimInput {
     pub deity: Option<String>,
     /// Deity (attack, health) for me, for them.
     pub deity_stats: [(i64, i64); 2],
+    /// Friendly Aberrations that must die to wake the Deity (None = the Deity's own number).
+    pub deity_need: Option<i64>,
     /// Game counters of each side (beetle, knights, undead: see Game::player_counters).
     pub counters: [Counters; 2],
     /// What one Blood Gem gives, each side.
@@ -1287,6 +1561,7 @@ impl Default for SimInput {
             first: None,
             deity: None,
             deity_stats: [(1, 1), (1, 1)],
+            deity_need: None,
             counters: [Counters::default(), Counters::default()],
             gem: [(1, 1), (1, 1)],
             spell: [(0, 0), (0, 0)],
@@ -1375,6 +1650,10 @@ pub fn simulate_with(db: &CardDb, input: &SimInput, runs: u32, seconds: f64, see
         deathrattle_pool: deathrattle_pool(db),
         deity_id: input.deity.clone(),
         deity_stats: input.deity_stats,
+        deity_need: input
+            .deity_need
+            .filter(|n| *n > 0)
+            .unwrap_or_else(|| deity_need(input.deity.as_deref())),
         knights: [input.counters[0].knights, input.counters[1].knights],
         undead: [input.counters[0].undead, input.counters[1].undead],
         gem: input.gem,
@@ -1520,7 +1799,16 @@ pub fn deity_id(name: &str) -> Option<&'static str> {
     match name {
         "C'Thun" => Some("BGFYM_000"),
         "Y'Shaarj" => Some("BGFYM_011"),
+        "N'Zoth" => Some("BGFYM_009"),
         _ => None,
+    }
+}
+
+/// Friendly Aberrations that must die to wake a Deity (Season 15: each Deity has its own number).
+pub fn deity_need(deity: Option<&str>) -> i64 {
+    match deity {
+        Some(NZOTH) => 3,
+        _ => 4,
     }
 }
 
@@ -1539,7 +1827,14 @@ pub fn fight_input(game: &crate::game::Game, f: &crate::game::Fight) -> Option<S
         their_health: f.opponent.and_then(|o| game.player_health(o)),
         first: fr.first,
         deity: game.deity().and_then(|d| deity_id(&d)).map(str::to_string),
-        deity_stats: [fr.deity_stats.0.unwrap_or((1, 1)), fr.deity_stats.1.unwrap_or((1, 1))],
+        deity_stats: [
+            fr.deity_stats.0.unwrap_or((1, 1)),
+            fr.deity_stats.1.unwrap_or((1, 1)),
+        ],
+        deity_need: game
+            .game_entity()
+            .and_then(|g| g.opt_int("BACON_GLOBAL_OLD_GOD_SUMMON_REQ"))
+            .filter(|n| *n > 0),
         counters: [fr.counters.0.clone(), fr.counters.1.clone()],
         gem: [fr.gem, (1, 1)],
         spell: [fr.spell, (0, 0)],
