@@ -1,7 +1,7 @@
 # Cards of the Timewarped Tavern (turn 6 = minor, turn 9 = major; paid with Chronum), with their stats.
 # File made by tools/make_timewarped.py (don't edit by hand: edit tools/timewarp_pool.txt, run the tool again).
 #
-# Stats source: Firestone public card stats (all ranks), read on 2026-12-02: Firestone data updated 2026-12-02.
+# Stats source: Firestone public card stats (all ranks), games of the last 7 days, read on 2026-12-03: Firestone data updated 2026-12-03.
 #   avg   = average place of the players who bought it (lower = better)
 #   games = how many times it was bought (under 300 = not very reliable)
 #   cost  = price in Chronum
@@ -9,572 +9,572 @@
   name: Timewarped Necromancer
   kind: minor
   cost: 1
-  avg: 2.95
-  games: 153
-- id: BG37_Giant_523
-  name: Timewarped Duke
-  kind: minor
-  cost: 1
-  avg: 3.12
-  games: 49
-- id: BG37_Giant_816
-  name: Timewarped Scrapsmith
-  kind: minor
-  cost: 1
-  avg: 3.35
-  games: 285
+  avg: 2.98
+  games: 1071
 - id: BG37_Giant_524
   name: Timewarped Rot
   kind: minor
   cost: 2
-  avg: 3.39
-  games: 343
-- id: BG37_Giant_805
-  name: Timewarped Mycologist
+  avg: 3.07
+  games: 2105
+- id: BG37_Giant_523
+  name: Timewarped Duke
   kind: minor
-  cost: 2
-  avg: 3.43
-  games: 566
+  cost: 1
+  avg: 3.27
+  games: 376
 - id: BG37_Giant_307
   name: Timewarped Traverser
   kind: minor
   cost: 1
-  avg: 3.46
-  games: 638
+  avg: 3.29
+  games: 4059
+- id: BG37_Giant_805
+  name: Timewarped Mycologist
+  kind: minor
+  cost: 2
+  avg: 3.38
+  games: 4126
 - id: BG37_Giant_521
   name: Timewarped Soldier
   kind: minor
   cost: 1
-  avg: 3.51
-  games: 167
+  avg: 3.4
+  games: 1130
+- id: BG37_Giant_816
+  name: Timewarped Scrapsmith
+  kind: minor
+  cost: 1
+  avg: 3.42
+  games: 1763
 - id: BG37_Giant_522
   name: Timewarped Willbreaker
   kind: minor
   cost: 1
-  avg: 3.52
-  games: 256
-- id: BG37_Giant_836
-  name: Timewarped Avalanche Caller
-  kind: minor
-  cost: 1
-  avg: 3.64
-  games: 233
-- id: BG34_Giant_302
-  name: Timewarped Copter
+  avg: 3.49
+  games: 1834
+- id: BG34_Treasure_301
+  name: Timewarped Beanstalk
   kind: minor
   cost: 2
-  avg: 3.65
-  games: 1514
-- id: BG37_Giant_301
-  name: Timewarped Fruit Vendor
+  avg: 3.59
+  games: 102
+- id: BG34_Giant_017
+  name: Timewarped Scourfin
   kind: minor
   cost: 1
-  avg: 3.66
-  games: 195
-- id: BG34_Giant_591
-  name: Timewarped Acolyte
+  avg: 3.59
+  games: 334
+- id: BG37_Giant_230
+  name: Timewarped Breakout
   kind: minor
   cost: 1
-  avg: 3.67
-  games: 375
-- id: BG34_Giant_071
-  name: Timewarped Bassgill
-  kind: minor
-  cost: 1
-  avg: 3.71
-  games: 118
-- id: BG34_Giant_598
-  name: Timewarped Mothership
-  kind: minor
-  cost: 1
-  avg: 3.71
-  games: 132
+  avg: 3.6
+  games: 2628
 - id: BG34_HeroPowerSpell_003
   name: Power of Al'Akir
   kind: minor
   cost: 1
-  avg: 3.72
-  games: 639
-- id: BG34_Treasure_900
-  name: Timewarped Evolving Tavern
-  kind: minor
-  cost: 1
-  avg: 3.74
-  games: 1281
-- id: BG37_HeroPowerSpell_004
-  name: Power of Murozond
+  avg: 3.62
+  games: 2539
+- id: BG34_Giant_302
+  name: Timewarped Copter
   kind: minor
   cost: 2
-  avg: 3.75
-  games: 466
-- id: BG34_Giant_590
-  name: Timewarped Festergut
-  kind: minor
-  cost: 2
-  avg: 3.75
-  games: 1527
+  avg: 3.64
+  games: 2092
 - id: BG34_Giant_300
   name: Timewarped Rewinder
   kind: minor
   cost: 1
-  avg: 3.75
-  games: 153
-- id: BG34_Giant_039
-  name: Timewarped Winner
+  avg: 3.65
+  games: 592
+- id: BG34_HeroPowerSpell_006
+  name: Power of George
+  kind: minor
+  cost: 1
+  avg: 3.66
+  games: 2691
+- id: BG34_Giant_598
+  name: Timewarped Mothership
+  kind: minor
+  cost: 1
+  avg: 3.67
+  games: 483
+- id: BG37_Giant_815
+  name: Timewarped Prophet of the Boar
+  kind: minor
+  cost: 1
+  avg: 3.67
+  games: 1030
+- id: BG37_Giant_301
+  name: Timewarped Fruit Vendor
+  kind: minor
+  cost: 1
+  avg: 3.68
+  games: 1361
+- id: BG34_HeroPowerSpell_008
+  name: Power of Shudderwock
+  kind: minor
+  cost: 1
+  avg: 3.69
+  games: 3042
+- id: BG34_Giant_071
+  name: Timewarped Bassgill
+  kind: minor
+  cost: 1
+  avg: 3.69
+  games: 323
+- id: BG34_Treasure_609
+  name: Timewarped Lasso
+  kind: minor
+  cost: 1
+  avg: 3.7
+  games: 4178
+- id: BG37_HeroPowerSpell_004
+  name: Power of Murozond
+  kind: minor
+  cost: 2
+  avg: 3.71
+  games: 3201
+- id: BG37_HeroPowerSpell_001
+  name: Power of Clocksworth
+  kind: minor
+  cost: 1
+  avg: 3.72
+  games: 2491
+- id: BG34_HeroPowerSpell_009
+  name: Power of Teron
+  kind: minor
+  cost: 1
+  avg: 3.72
+  games: 3278
+- id: BG34_Treasure_900
+  name: Timewarped Evolving Tavern
+  kind: minor
+  cost: 1
+  avg: 3.73
+  games: 5911
+- id: BG34_HeroPowerSpell_015
+  name: Power of Guff
+  kind: minor
+  cost: 1
+  avg: 3.74
+  games: 3230
+- id: BG34_Giant_671
+  name: Timewarped Zerus
+  kind: minor
+  cost: 1
+  avg: 3.74
+  games: 1223
+- id: BG37_Giant_880
+  name: Timewarped Piggy Bank
   kind: minor
   cost: 1
   avg: 3.75
-  games: 375
-- id: BG34_Giant_360
-  name: Timewarped Shadowdancer
+  games: 4356
+- id: BG37_Giant_836
+  name: Timewarped Avalanche Caller
   kind: minor
   cost: 1
   avg: 3.76
-  games: 441
+  games: 1532
+- id: BG34_Giant_590
+  name: Timewarped Festergut
+  kind: minor
+  cost: 2
+  avg: 3.76
+  games: 3254
 - id: BG34_Treasure_607
   name: Timewarped Trainee
   kind: minor
   cost: 1
   avg: 3.76
-  games: 773
-- id: BG34_Giant_209
-  name: Timewarped Sensei
-  kind: minor
-  cost: 2
-  avg: 3.77
-  games: 249
-- id: BG34_HeroPowerSpell_010
-  name: Power of the Lich King
+  games: 3416
+- id: BG34_Giant_591
+  name: Timewarped Acolyte
   kind: minor
   cost: 1
   avg: 3.78
-  games: 777
-- id: BG34_Giant_679
-  name: Timewarped Chimera
-  kind: minor
-  cost: 1
-  avg: 3.78
-  games: 253
-- id: BG34_HeroPowerSpell_006
-  name: Power of George
-  kind: minor
-  cost: 1
-  avg: 3.79
-  games: 512
-- id: BG34_HeroPowerSpell_009
-  name: Power of Teron
-  kind: minor
-  cost: 1
-  avg: 3.8
-  games: 742
-- id: BG34_HeroPowerSpell_008
-  name: Power of Shudderwock
-  kind: minor
-  cost: 1
-  avg: 3.81
-  games: 824
-- id: BG34_Giant_589
-  name: Timewarped Sailor
-  kind: minor
-  cost: 1
-  avg: 3.84
-  games: 261
-- id: BG34_Giant_041
-  name: Timewarped Greenskeeper
-  kind: minor
-  cost: 1
-  avg: 3.85
-  games: 448
-- id: BG34_Giant_593
-  name: Timewarped Henchman
-  kind: minor
-  cost: 1
-  avg: 3.85
-  games: 285
-- id: BG34_Giant_671
-  name: Timewarped Zerus
-  kind: minor
-  cost: 1
-  avg: 3.85
-  games: 348
-- id: BG34_Giant_584
-  name: Timewarped Kil'rek
-  kind: minor
-  cost: 1
-  avg: 3.87
-  games: 426
-- id: BG34_Giant_585
-  name: Timewarped Vaelastrasz
-  kind: minor
-  cost: 1
-  avg: 3.88
-  games: 582
-- id: BG34_Giant_017
-  name: Timewarped Scourfin
-  kind: minor
-  cost: 1
-  avg: 3.89
-  games: 181
-- id: BG37_HeroPowerSpell_000
-  name: Power of Snake Eyes
-  kind: minor
-  cost: 1
-  avg: 3.9
-  games: 455
-- id: BG34_Treasure_301
-  name: Timewarped Beanstalk
-  kind: minor
-  cost: 2
-  avg: 3.9
-  games: 10
-- id: BG34_Giant_067
-  name: Timewarped Sellemental
-  kind: minor
-  cost: 2
-  avg: 3.9
-  games: 1413
-- id: BG37_HeroPowerSpell_003
-  name: Power of Buttons
-  kind: minor
-  cost: 2
-  avg: 3.91
-  games: 478
-- id: BG37_Giant_230
-  name: Timewarped Breakout
-  kind: minor
-  cost: 1
-  avg: 3.91
-  games: 379
-- id: BG34_Treasure_609
-  name: Timewarped Lasso
-  kind: minor
-  cost: 1
-  avg: 3.91
-  games: 885
-- id: BG37_HeroPowerSpell_001
-  name: Power of Clocksworth
-  kind: minor
-  cost: 1
-  avg: 3.92
-  games: 359
-- id: BG34_HeroPowerSpell_017
-  name: Power of Sylvanas
-  kind: minor
-  cost: 1
-  avg: 3.92
-  games: 422
-- id: BG34_Giant_306
-  name: Timewarped Jazzer
-  kind: minor
-  cost: 2
-  avg: 3.92
-  games: 823
-- id: BG34_Giant_064
-  name: Timewarped Whelp Smuggler
-  kind: minor
-  cost: 2
-  avg: 3.92
-  games: 836
+  games: 1176
 - id: BG34_Giant_007
   name: Timewarped Annoy-o-Tron
   kind: minor
   cost: 1
-  avg: 3.93
-  games: 207
-- id: BG34_Giant_074t
-  name: Timewarped Nellie's Ship
-  kind: minor
-  cost: 1
-  avg: 3.93
-  games: 304
-- id: BG37_Giant_815
-  name: Timewarped Prophet of the Boar
-  kind: minor
-  cost: 1
-  avg: 3.93
-  games: 195
-- id: BG37_516
-  name: Timewarped Cutlassier
-  kind: minor
-  cost: 2
-  avg: 3.95
-  games: 434
-- id: BG37_Giant_910
-  name: Timewarped Holmes
-  kind: minor
-  cost: 1
-  avg: 3.95
-  games: 177
-- id: BG34_Giant_602
-  name: Timewarped Lei
-  kind: minor
-  cost: 2
-  avg: 3.95
-  games: 3631
-- id: BG34_Giant_066
-  name: Timewarped Lubber
-  kind: minor
-  cost: 1
-  avg: 3.95
-  games: 186
-- id: BG37_Giant_880
-  name: Timewarped Piggy Bank
-  kind: minor
-  cost: 1
-  avg: 3.96
-  games: 641
-- id: BG37_Giant_304
-  name: Timewarped Assistant
-  kind: minor
-  cost: 1
-  avg: 3.97
-  games: 200
-- id: BG34_Giant_204
-  name: Timewarped Pillager
-  kind: minor
-  cost: 2
-  avg: 3.97
-  games: 2236
-- id: BG34_Giant_586
-  name: Timewarped Snow Elemental
-  kind: minor
-  cost: 1
-  avg: 3.98
-  games: 274
-- id: BG34_Giant_009
-  name: Timewarped Alleycat
-  kind: minor
-  cost: 1
-  avg: 3.99
-  games: 209
-- id: BG34_Giant_208
-  name: Timewarped Pagle
-  kind: minor
-  cost: 2
-  avg: 3.99
-  games: 3096
-- id: BG37_Giant_896
-  name: Timewarped Reflector
-  kind: minor
-  cost: 1
-  avg: 3.99
-  games: 152
-- id: BG34_HeroPowerSpell_012
-  name: Power of Zephrys
-  kind: minor
-  cost: 1
-  avg: 4.0
-  games: 770
-- id: BG34_Treasure_917
-  name: Timewarped New Recruit
-  kind: minor
-  cost: 1
-  avg: 4.0
-  games: 919
-- id: BG34_HeroPowerSpell_005
-  name: Power of Elise
-  kind: minor
-  cost: 1
-  avg: 4.01
-  games: 475
-- id: BG37_Giant_911
-  name: Timewarped Amalgam of the Deep
-  kind: minor
-  cost: 2
-  avg: 4.01
-  games: 1248
-- id: BG34_Giant_072
-  name: Timewarped Skipper
-  kind: minor
-  cost: 2
-  avg: 4.01
-  games: 1187
-- id: BG34_Giant_038
-  name: Timewarped Elise
-  kind: minor
-  cost: 2
-  avg: 4.02
-  games: 4168
-- id: BG37_Giant_525
-  name: Timewarped Tumor
-  kind: minor
-  cost: 2
-  avg: 4.02
-  games: 190
-- id: BG34_Giant_081
-  name: Timewarped Deathswarmer
-  kind: minor
-  cost: 1
-  avg: 4.03
-  games: 178
-- id: BG34_Giant_594
-  name: Timewarped Botani
-  kind: minor
-  cost: 1
-  avg: 4.04
-  games: 438
-- id: BG34_Giant_202
-  name: Timewarped Saurolisk
-  kind: minor
-  cost: 1
-  avg: 4.05
-  games: 91
-- id: BG34_Giant_604
-  name: Timewarped Tipper
-  kind: minor
-  cost: 1
-  avg: 4.05
-  games: 553
-- id: BG34_HeroPowerSpell_015
-  name: Power of Guff
-  kind: minor
-  cost: 1
-  avg: 4.06
-  games: 566
-- id: BG37_Giant_835
-  name: Timewarped Outpourer
-  kind: minor
-  cost: 2
-  avg: 4.06
-  games: 391
-- id: BG34_Treasure_300
-  name: Timewarped Investment
-  kind: minor
-  cost: 1
-  avg: 4.08
-  games: 937
-- id: BG34_Giant_605
-  name: Timewarped Traveler
-  kind: minor
-  cost: 1
-  avg: 4.1
-  games: 312
-- id: BG34_Giant_069
-  name: Timewarped Piper
-  kind: minor
-  cost: 2
-  avg: 4.11
-  games: 713
-- id: BG37_Giant_806
-  name: Timewarped Contortionist
-  kind: minor
-  cost: 2
-  avg: 4.12
-  games: 509
-- id: BG34_Giant_580
-  name: Timewarped Ragnaros
-  kind: minor
-  cost: 1
-  avg: 4.16
-  games: 252
-- id: BG37_Giant_895
-  name: Timewarped Sr. Scout
-  kind: minor
-  cost: 2
-  avg: 4.16
-  games: 1046
+  avg: 3.79
+  games: 634
 - id: BG34_Giant_583
   name: Timewarped Devourer
   kind: minor
   cost: 1
-  avg: 4.17
-  games: 224
-- id: BG34_Giant_581
-  name: Timewarped Hyena
+  avg: 3.79
+  games: 834
+- id: BG34_Giant_066
+  name: Timewarped Lubber
   kind: minor
   cost: 1
-  avg: 4.18
-  games: 140
-- id: BG34_Giant_001
-  name: Timewarped Busker
+  avg: 3.79
+  games: 735
+- id: BG34_Treasure_917
+  name: Timewarped New Recruit
   kind: minor
   cost: 1
-  avg: 4.2
-  games: 342
-- id: BG37_170
-  name: Timewarped Muscle-o-Tron
+  avg: 3.79
+  games: 4015
+- id: BG34_HeroPowerSpell_010
+  name: Power of the Lich King
   kind: minor
   cost: 1
-  avg: 4.2
-  games: 93
-- id: BG37_Giant_306
-  name: Timewarped Reverber Drake
+  avg: 3.8
+  games: 3282
+- id: BG37_Giant_911
+  name: Timewarped Amalgam of the Deep
   kind: minor
   cost: 2
-  avg: 4.2
-  games: 986
-- id: BG37_Giant_170
-  name: Timewarped Recyclebot
+  avg: 3.8
+  games: 7868
+- id: BG37_516
+  name: Timewarped Cutlassier
   kind: minor
   cost: 2
-  avg: 4.21
-  games: 171
-- id: BG37_Giant_300
-  name: Timewarped Rylak
+  avg: 3.8
+  games: 2615
+- id: BG34_Giant_039
+  name: Timewarped Winner
   kind: minor
   cost: 1
-  avg: 4.21
-  games: 320
-- id: BG37_HeroPowerSpell_005
-  name: Power of Zerek
-  kind: minor
-  cost: 2
-  avg: 4.24
-  games: 238
-- id: BG37_Giant_891
-  name: Timewarped Clan Trainer
-  kind: minor
-  cost: 2
-  avg: 4.28
-  games: 561
-- id: BG34_Giant_082
-  name: Timewarped Recycler
-  kind: minor
-  cost: 2
-  avg: 4.28
-  games: 1492
-- id: BG34_Giant_201
-  name: Timewarped Boar
+  avg: 3.81
+  games: 1209
+- id: BG34_Giant_081
+  name: Timewarped Deathswarmer
   kind: minor
   cost: 1
-  avg: 4.31
-  games: 262
-- id: BG34_Giant_305
-  name: Timewarped Geomancer
-  kind: minor
-  cost: 2
-  avg: 4.4
-  games: 490
-- id: BG37_Giant_305
-  name: Timewarped Picky Eater
-  kind: minor
-  cost: 2
-  avg: 4.42
-  games: 177
-- id: BG37_Giant_825
-  name: Timewarped Graverobber
+  avg: 3.82
+  games: 754
+- id: BG37_Giant_896
+  name: Timewarped Reflector
   kind: minor
   cost: 1
-  avg: 4.55
-  games: 198
-- id: BG37_Giant_302
-  name: Timewarped Cub
+  avg: 3.82
+  games: 1052
+- id: BG34_Giant_589
+  name: Timewarped Sailor
+  kind: minor
+  cost: 1
+  avg: 3.83
+  games: 1060
+- id: BG34_HeroPowerSpell_005
+  name: Power of Elise
+  kind: minor
+  cost: 1
+  avg: 3.84
+  games: 2081
+- id: BG34_Giant_679
+  name: Timewarped Chimera
+  kind: minor
+  cost: 1
+  avg: 3.84
+  games: 718
+- id: BG34_Giant_072
+  name: Timewarped Skipper
   kind: minor
   cost: 2
-  avg: 4.56
-  games: 420
+  avg: 3.84
+  games: 1688
+- id: BG37_HeroPowerSpell_003
+  name: Power of Buttons
+  kind: minor
+  cost: 2
+  avg: 3.85
+  games: 3355
+- id: BG37_Giant_835
+  name: Timewarped Outpourer
+  kind: minor
+  cost: 2
+  avg: 3.85
+  games: 2094
 - id: BG34_Treasure_606
   name: Timewarped Big Winner!
   kind: minor
   cost: 2
-  avg: 4.57
-  games: 21
+  avg: 3.86
+  games: 108
+- id: BG34_Giant_360
+  name: Timewarped Shadowdancer
+  kind: minor
+  cost: 1
+  avg: 3.86
+  games: 1316
+- id: BG37_HeroPowerSpell_000
+  name: Power of Snake Eyes
+  kind: minor
+  cost: 1
+  avg: 3.87
+  games: 3400
+- id: BG34_Giant_593
+  name: Timewarped Henchman
+  kind: minor
+  cost: 1
+  avg: 3.88
+  games: 914
+- id: BG37_Giant_910
+  name: Timewarped Holmes
+  kind: minor
+  cost: 1
+  avg: 3.88
+  games: 1530
+- id: BG34_Giant_209
+  name: Timewarped Sensei
+  kind: minor
+  cost: 2
+  avg: 3.88
+  games: 1065
+- id: BG34_HeroPowerSpell_012
+  name: Power of Zephrys
+  kind: minor
+  cost: 1
+  avg: 3.89
+  games: 3168
+- id: BG34_Giant_594
+  name: Timewarped Botani
+  kind: minor
+  cost: 1
+  avg: 3.89
+  games: 1575
+- id: BG37_Giant_525
+  name: Timewarped Tumor
+  kind: minor
+  cost: 2
+  avg: 3.89
+  games: 1079
+- id: BG34_Giant_585
+  name: Timewarped Vaelastrasz
+  kind: minor
+  cost: 1
+  avg: 3.89
+  games: 1985
+- id: BG37_Giant_304
+  name: Timewarped Assistant
+  kind: minor
+  cost: 1
+  avg: 3.91
+  games: 1118
+- id: BG34_Giant_067
+  name: Timewarped Sellemental
+  kind: minor
+  cost: 2
+  avg: 3.91
+  games: 2052
+- id: BG34_Giant_604
+  name: Timewarped Tipper
+  kind: minor
+  cost: 1
+  avg: 3.91
+  games: 2270
+- id: BG37_Giant_891
+  name: Timewarped Clan Trainer
+  kind: minor
+  cost: 2
+  avg: 3.92
+  games: 3647
+- id: BG34_Giant_041
+  name: Timewarped Greenskeeper
+  kind: minor
+  cost: 1
+  avg: 3.92
+  games: 1526
+- id: BG34_Giant_074t
+  name: Timewarped Nellie's Ship
+  kind: minor
+  cost: 1
+  avg: 3.92
+  games: 926
+- id: BG34_Treasure_300
+  name: Timewarped Investment
+  kind: minor
+  cost: 1
+  avg: 3.93
+  games: 6174
+- id: BG34_Giant_064
+  name: Timewarped Whelp Smuggler
+  kind: minor
+  cost: 2
+  avg: 3.94
+  games: 1459
+- id: BG34_Giant_009
+  name: Timewarped Alleycat
+  kind: minor
+  cost: 1
+  avg: 3.95
+  games: 650
+- id: BG34_HeroPowerSpell_017
+  name: Power of Sylvanas
+  kind: minor
+  cost: 1
+  avg: 3.97
+  games: 206
+- id: BG37_Giant_306
+  name: Timewarped Reverber Drake
+  kind: minor
+  cost: 2
+  avg: 3.97
+  games: 5366
+- id: BG34_Giant_584
+  name: Timewarped Kil'rek
+  kind: minor
+  cost: 1
+  avg: 3.98
+  games: 1398
+- id: BG34_Giant_580
+  name: Timewarped Ragnaros
+  kind: minor
+  cost: 1
+  avg: 3.98
+  games: 843
+- id: BG37_Giant_895
+  name: Timewarped Sr. Scout
+  kind: minor
+  cost: 2
+  avg: 3.98
+  games: 6684
+- id: BG34_Giant_586
+  name: Timewarped Snow Elemental
+  kind: minor
+  cost: 1
+  avg: 4.0
+  games: 862
+- id: BG34_Giant_001
+  name: Timewarped Busker
+  kind: minor
+  cost: 1
+  avg: 4.02
+  games: 1321
+- id: BG34_Giant_602
+  name: Timewarped Lei
+  kind: minor
+  cost: 2
+  avg: 4.02
+  games: 3394
+- id: BG37_Giant_300
+  name: Timewarped Rylak
+  kind: minor
+  cost: 1
+  avg: 4.02
+  games: 2006
+- id: BG37_170
+  name: Timewarped Muscle-o-Tron
+  kind: minor
+  cost: 1
+  avg: 4.03
+  games: 573
+- id: BG34_Giant_208
+  name: Timewarped Pagle
+  kind: minor
+  cost: 2
+  avg: 4.03
+  games: 3984
+- id: BG34_Giant_306
+  name: Timewarped Jazzer
+  kind: minor
+  cost: 2
+  avg: 4.04
+  games: 1753
+- id: BG34_Giant_204
+  name: Timewarped Pillager
+  kind: minor
+  cost: 2
+  avg: 4.05
+  games: 4034
+- id: BG34_Giant_038
+  name: Timewarped Elise
+  kind: minor
+  cost: 2
+  avg: 4.06
+  games: 4847
+- id: BG34_Giant_605
+  name: Timewarped Traveler
+  kind: minor
+  cost: 1
+  avg: 4.06
+  games: 1132
+- id: BG34_Giant_581
+  name: Timewarped Hyena
+  kind: minor
+  cost: 1
+  avg: 4.1
+  games: 343
+- id: BG37_HeroPowerSpell_005
+  name: Power of Zerek
+  kind: minor
+  cost: 2
+  avg: 4.16
+  games: 1536
+- id: BG34_Giant_069
+  name: Timewarped Piper
+  kind: minor
+  cost: 2
+  avg: 4.16
+  games: 1412
+- id: BG34_Giant_082
+  name: Timewarped Recycler
+  kind: minor
+  cost: 2
+  avg: 4.16
+  games: 2692
+- id: BG34_Giant_305
+  name: Timewarped Geomancer
+  kind: minor
+  cost: 2
+  avg: 4.17
+  games: 1042
+- id: BG37_Giant_170
+  name: Timewarped Recyclebot
+  kind: minor
+  cost: 2
+  avg: 4.17
+  games: 965
+- id: BG37_Giant_806
+  name: Timewarped Contortionist
+  kind: minor
+  cost: 2
+  avg: 4.2
+  games: 2975
+- id: BG34_Giant_202
+  name: Timewarped Saurolisk
+  kind: minor
+  cost: 1
+  avg: 4.24
+  games: 275
+- id: BG34_Giant_201
+  name: Timewarped Boar
+  kind: minor
+  cost: 1
+  avg: 4.32
+  games: 642
+- id: BG37_Giant_305
+  name: Timewarped Picky Eater
+  kind: minor
+  cost: 2
+  avg: 4.33
+  games: 1046
+- id: BG37_Giant_825
+  name: Timewarped Graverobber
+  kind: minor
+  cost: 1
+  avg: 4.36
+  games: 1379
 - id: BG37_Giant_899
   name: Timewarped Morchie
   kind: minor
   cost: 2
-  avg: 4.67
-  games: 751
+  avg: 4.37
+  games: 4731
+- id: BG37_Giant_302
+  name: Timewarped Cub
+  kind: minor
+  cost: 2
+  avg: 4.43
+  games: 2783
 - id: BG34_Treasure_610
   name: Timewarped Scroll
   kind: minor
@@ -583,649 +583,651 @@
   name: Timewarped Telescope
   kind: minor
   cost: 2
-- id: BG37_Giant_893
-  name: Timewarped Murozond
-  kind: major
-  cost: 3
-  avg: 1
-  games: 1
 - id: BG37_Giant_526
   name: Timewarped K'Thir
   kind: major
   cost: 2
-  avg: 2.86
-  games: 277
+  avg: 2.64
+  games: 1826
+- id: BG37_Giant_893
+  name: Timewarped Murozond
+  kind: major
+  cost: 3
+  avg: 2.9
+  games: 21
 - id: BG37_Giant_528
   name: Timewarped Converter
   kind: major
   cost: 1
-  avg: 2.95
-  games: 199
-- id: BG34_Treasure_625
-  name: Timewarped Secrecy
+  avg: 2.97
+  games: 1259
+- id: BG34_PreMadeChamp_022
+  name: Timewarped Prismscale
   kind: major
-  cost: 3
-  avg: 3.07
-  games: 15
+  cost: 1
+  avg: 2.99
+  games: 1685
+- id: BG37_Giant_529
+  name: Timewarped Voidpriest
+  kind: major
+  cost: 1
+  avg: 3.04
+  games: 1171
+- id: BG34_PreMadeChamp_078
+  name: Timewarped Bandit
+  kind: major
+  cost: 1
+  avg: 3.06
+  games: 721
 - id: BG34_Giant_362
   name: Timewarped Goldrinn
   kind: major
   cost: 1
   avg: 3.08
-  games: 80
-- id: BG34_Giant_684
-  name: Timewarped Mythrax
-  kind: major
-  cost: 1
-  avg: 3.12
-  games: 72
-- id: BG34_PreMadeChamp_022
-  name: Timewarped Prismscale
-  kind: major
-  cost: 1
-  avg: 3.16
-  games: 378
-- id: BG37_Giant_830
-  name: Timewarped Thunder Knight
-  kind: major
-  cost: 1
-  avg: 3.18
-  games: 345
-- id: BG37_Giant_533
-  name: Timewarped Clunker
-  kind: major
-  cost: 1
-  avg: 3.2
-  games: 216
-- id: BG37_Giant_529
-  name: Timewarped Voidpriest
-  kind: major
-  cost: 1
-  avg: 3.22
-  games: 147
-- id: BG34_Giant_597
-  name: Timewarped Immortal
-  kind: major
-  cost: 1
-  avg: 3.23
-  games: 326
-- id: BG37_Giant_886
-  name: Timewarped Rite of Atrocity
-  kind: major
-  cost: 1
-  avg: 3.25
-  games: 111
-- id: BG37_Giant_801
-  name: Timewarped Slinger
-  kind: major
-  cost: 2
-  avg: 3.32
-  games: 90
-- id: BG37_Giant_531
-  name: Timewarped Spawn of N'Zoth
-  kind: major
-  cost: 2
-  avg: 3.32
-  games: 220
-- id: BG37_Giant_534
-  name: Timewarped Eye of Go'rath
-  kind: major
-  cost: 2
-  avg: 3.33
-  games: 125
+  games: 453
 - id: BG37_Giant_889
   name: Timewarped Story
   kind: major
   cost: 1
-  avg: 3.37
-  games: 426
-- id: BG34_Giant_120
-  name: Timewarped Interpreter
-  kind: major
-  cost: 2
-  avg: 3.38
-  games: 550
-- id: BG34_Giant_035
-  name: Timewarped Glowscale
+  avg: 3.13
+  games: 2584
+- id: BG37_Giant_830
+  name: Timewarped Thunder Knight
   kind: major
   cost: 1
-  avg: 3.4
-  games: 149
+  avg: 3.14
+  games: 2206
+- id: BG37_Giant_886
+  name: Timewarped Rite of Atrocity
+  kind: major
+  cost: 1
+  avg: 3.22
+  games: 659
 - id: BG37_515
   name: Timewarped Replicator
   kind: major
   cost: 1
-  avg: 3.44
-  games: 137
-- id: BG34_Giant_110
-  name: Timewarped Sea Glass
+  avg: 3.24
+  games: 813
+- id: BG37_Giant_533
+  name: Timewarped Clunker
   kind: major
   cost: 1
-  avg: 3.47
-  games: 184
-- id: BG37_Giant_232
-  name: Timewarped Deliverer
+  avg: 3.27
+  games: 1336
+- id: BG34_Giant_597
+  name: Timewarped Immortal
   kind: major
   cost: 1
-  avg: 3.48
-  games: 335
-- id: BG37_Giant_885
-  name: Timewarped Fuel
-  kind: major
-  cost: 1
-  avg: 3.48
-  games: 2176
-- id: BG37_Giant_532
-  name: Timewarped Bronze Gatekeeper
-  kind: major
-  cost: 1
-  avg: 3.49
-  games: 153
-- id: BG37_Giant_171
-  name: Timewarped Sanctifier
-  kind: major
-  cost: 2
-  avg: 3.51
-  games: 301
+  avg: 3.29
+  games: 1040
 - id: BG34_Giant_331
   name: Timewarped Warghoul
   kind: major
   cost: 1
-  avg: 3.51
-  games: 184
-- id: BG34_Treasure_905
-  name: Timewarped Rat in a Cage
+  avg: 3.29
+  games: 1120
+- id: BG37_Giant_531
+  name: Timewarped Spawn of N'Zoth
   kind: major
-  cost: 1
-  avg: 3.52
-  games: 779
-- id: BG34_Giant_342
-  name: Timewarped Hag
+  cost: 2
+  avg: 3.3
+  games: 1293
+- id: BG37_Giant_801
+  name: Timewarped Slinger
   kind: major
-  cost: 1
-  avg: 3.56
-  games: 105
-- id: BG37_Giant_810
-  name: Timewarped Flat Tusk
-  kind: major
-  cost: 1
-  avg: 3.58
-  games: 200
-- id: BG34_Treasure_940
-  name: Timewarped Chef's Choice
-  kind: major
-  cost: 1
-  avg: 3.59
-  games: 2860
-- id: BG34_Giant_677
-  name: Timewarped Wargear
-  kind: major
-  cost: 1
-  avg: 3.59
-  games: 175
-- id: BG34_PreMadeChamp_078
-  name: Timewarped Bandit
-  kind: major
-  cost: 1
-  avg: 3.61
-  games: 307
-- id: BG34_Giant_006
-  name: Timewarped Molten Rock
-  kind: major
-  cost: 1
-  avg: 3.61
-  games: 105
-- id: BG34_Giant_328
-  name: Timewarped Tide Razor
-  kind: major
-  cost: 1
-  avg: 3.61
-  games: 165
+  cost: 2
+  avg: 3.31
+  games: 674
 - id: BG34_Giant_618
   name: Timewarped Caretaker
   kind: major
   cost: 1
-  avg: 3.62
-  games: 346
-- id: BG34_Giant_318
-  name: Timewarped Murk-Eye
+  avg: 3.34
+  games: 1223
+- id: BG37_Giant_885
+  name: Timewarped Fuel
   kind: major
   cost: 1
-  avg: 3.62
-  games: 172
-- id: BG34_Treasure_934
-  name: Timewarped Armor Stash
+  avg: 3.35
+  games: 14216
+- id: BG34_Giant_110
+  name: Timewarped Sea Glass
   kind: major
   cost: 1
-  avg: 3.64
-  games: 1767
-- id: BG34_Giant_314
-  name: Timewarped Poet
+  avg: 3.35
+  games: 756
+- id: BG34_Giant_035
+  name: Timewarped Glowscale
   kind: major
   cost: 1
-  avg: 3.65
-  games: 10184
-- id: BG37_Giant_535
-  name: Timewarped Sweet Tooth
+  avg: 3.36
+  games: 1046
+- id: BG34_Treasure_905
+  name: Timewarped Rat in a Cage
   kind: major
   cost: 1
-  avg: 3.67
-  games: 231
-- id: BG34_Treasure_919
-  name: Timewarped Ritual
+  avg: 3.37
+  games: 3218
+- id: BG34_Treasure_625
+  name: Timewarped Secrecy
+  kind: major
+  cost: 3
+  avg: 3.38
+  games: 78
+- id: BG37_Giant_232
+  name: Timewarped Deliverer
+  kind: major
+  cost: 1
+  avg: 3.41
+  games: 2307
+- id: BG34_Treasure_940
+  name: Timewarped Chef's Choice
+  kind: major
+  cost: 1
+  avg: 3.44
+  games: 12014
+- id: BG37_Giant_171
+  name: Timewarped Sanctifier
   kind: major
   cost: 2
-  avg: 3.68
-  games: 711
-- id: BG34_Giant_595
-  name: Timewarped Tamuzo
-  kind: major
-  cost: 1
-  avg: 3.68
-  games: 111
-- id: BG37_Giant_503
-  name: Timewarped Terrorguard
-  kind: major
-  cost: 1
-  avg: 3.69
-  games: 241
-- id: BG34_PreMadeChamp_011
-  name: Timewarped Overfiend
-  kind: major
-  cost: 1
-  avg: 3.7
-  games: 150
-- id: BG34_Giant_042
-  name: Timewarped Chameleon
-  kind: major
-  cost: 2
-  avg: 3.71
-  games: 2808
-- id: BG37_Giant_172
-  name: Timewarped Bubblebot
-  kind: major
-  cost: 2
-  avg: 3.72
-  games: 268
-- id: BG34_Treasure_912
-  name: Timewarped B.A.N.A.N.A.S.
-  kind: major
-  cost: 2
-  avg: 3.73
-  games: 164
-- id: BG37_Giant_897
-  name: Timewarped Tickatus
-  kind: major
-  cost: 1
-  avg: 3.74
-  games: 347
-- id: BG37_Giant_902
-  name: Timewarped Tour Group
-  kind: major
-  cost: 1
-  avg: 3.74
-  games: 159
-- id: BG34_Treasure_955
-  name: Timewarped Goldenizer
-  kind: major
-  cost: 2
-  avg: 3.75
-  games: 538
-- id: BG37_181
-  name: Timewarped Mecherel
-  kind: major
-  cost: 1
-  avg: 3.76
-  games: 135
-- id: BG34_Giant_320
-  name: Timewarped Mystic
-  kind: major
-  cost: 1
-  avg: 3.76
-  games: 62
-- id: BG34_PreMadeChamp_031
-  name: Timewarped Stormcloud
-  kind: major
-  cost: 1
-  avg: 3.76
-  games: 203
-- id: BG37_Giant_900
-  name: Timewarped Amalgadon
-  kind: major
-  cost: 2
-  avg: 3.77
-  games: 192
-- id: BG34_Treasure_933
-  name: Timewarped Evolution
-  kind: major
-  cost: 1
-  avg: 3.77
-  games: 1553
-- id: BG37_176
-  name: Timewarped Hardlight
-  kind: major
-  cost: 1
-  avg: 3.77
-  games: 167
-- id: BG34_Giant_321
-  name: Timewarped Mrrrglr
-  kind: major
-  cost: 2
-  avg: 3.77
-  games: 306
-- id: BG34_Giant_311
-  name: Timewarped Shivarra
-  kind: major
-  cost: 2
-  avg: 3.78
-  games: 823
-- id: BG34_Treasure_937
-  name: Timewarped Corpse
-  kind: major
-  cost: 1
-  avg: 3.79
-  games: 1348
-- id: BG34_PreMadeChamp_083
-  name: Timewarped Anub'arak
-  kind: major
-  cost: 2
-  avg: 3.8
-  games: 304
-- id: BG37_Giant_812
-  name: Timewarped Gem Smuggler
-  kind: major
-  cost: 2
-  avg: 3.8
-  games: 331
-- id: BG37_Giant_826
-  name: Timewarped Mirror Mage
-  kind: major
-  cost: 1
-  avg: 3.8
-  games: 378
-- id: BG34_Treasure_903
-  name: Timewarped On the House
-  kind: major
-  cost: 2
-  avg: 3.8
-  games: 418
-- id: BG37_Giant_231
-  name: Timewarped Concierge
-  kind: major
-  cost: 1
-  avg: 3.81
-  games: 180
-- id: BG34_Giant_102
-  name: Timewarped Bonker
-  kind: major
-  cost: 2
-  avg: 3.82
-  games: 818
-- id: BG34_Giant_333
-  name: Timewarped Scout
-  kind: major
-  cost: 1
-  avg: 3.84
-  games: 700
-- id: BG37_Giant_401
-  name: Timewarped Engineer
-  kind: major
-  cost: 2
-  avg: 3.85
-  games: 537
-- id: BG37_Giant_892
-  name: Timewarped Wallow
-  kind: major
-  cost: 2
-  avg: 3.85
-  games: 813
-- id: BG34_Giant_680
-  name: Timewarped Collector
-  kind: major
-  cost: 1
-  avg: 3.87
-  games: 197
-- id: BG34_Giant_801
-  name: Timewarped Astrogill
-  kind: major
-  cost: 1
-  avg: 3.89
-  games: 35
-- id: BG34_PreMadeChamp_067
-  name: Timewarped Plunderer
-  kind: major
-  cost: 1
-  avg: 3.9
-  games: 432
-- id: BG34_Treasure_966
-  name: Timewarped Thief
-  kind: major
-  cost: 1
-  avg: 3.91
-  games: 452
-- id: BG34_Treasure_953
-  name: Timewarped Revelation
-  kind: major
-  cost: 1
-  avg: 3.92
-  games: 1667
-- id: BG34_Treasure_932
-  name: Timewarped Strike Oil
-  kind: major
-  cost: 2
-  avg: 3.92
-  games: 540
-- id: BG34_Giant_313
-  name: Timewarped Kil'jaeden
-  kind: major
-  cost: 2
-  avg: 3.93
-  games: 689
-- id: BG34_PreMadeChamp_076
-  name: Timewarped Bloodbinder
-  kind: major
-  cost: 1
-  avg: 3.94
-  games: 247
+  avg: 3.44
+  games: 1697
 - id: BG34_Giant_644
   name: Timewarped Gemsplitter
   kind: major
   cost: 1
-  avg: 3.94
-  games: 188
-- id: BG34_PreMadeChamp_200
-  name: Timewarped Centurion
-  kind: major
-  cost: 2
-  avg: 3.96
-  games: 1565
-- id: BG34_Giant_206
-  name: Timewarped Murky
+  avg: 3.46
+  games: 434
+- id: BG37_Giant_535
+  name: Timewarped Sweet Tooth
   kind: major
   cost: 1
-  avg: 3.96
-  games: 73
+  avg: 3.47
+  games: 1532
+- id: BG37_Giant_810
+  name: Timewarped Flat Tusk
+  kind: major
+  cost: 1
+  avg: 3.48
+  games: 1263
+- id: BG34_Giant_684
+  name: Timewarped Mythrax
+  kind: major
+  cost: 1
+  avg: 3.48
+  games: 250
+- id: BG34_Treasure_919
+  name: Timewarped Ritual
+  kind: major
+  cost: 2
+  avg: 3.48
+  games: 2953
+- id: BG34_Treasure_912
+  name: Timewarped B.A.N.A.N.A.S.
+  kind: major
+  cost: 2
+  avg: 3.49
+  games: 750
+- id: BG37_Giant_503
+  name: Timewarped Terrorguard
+  kind: major
+  cost: 1
+  avg: 3.49
+  games: 1649
+- id: BG37_Giant_534
+  name: Timewarped Eye of Go'rath
+  kind: major
+  cost: 2
+  avg: 3.5
+  games: 780
+- id: BG34_Giant_042
+  name: Timewarped Chameleon
+  kind: major
+  cost: 2
+  avg: 3.51
+  games: 2767
+- id: BG34_Treasure_955
+  name: Timewarped Goldenizer
+  kind: major
+  cost: 2
+  avg: 3.51
+  games: 2660
+- id: BG37_Giant_826
+  name: Timewarped Mirror Mage
+  kind: major
+  cost: 1
+  avg: 3.51
+  games: 2764
+- id: BG34_Giant_102
+  name: Timewarped Bonker
+  kind: major
+  cost: 2
+  avg: 3.53
+  games: 1196
 - id: BG34_Giant_608
   name: Timewarped Lil' Quilboar
   kind: major
   cost: 1
-  avg: 3.98
-  games: 634
-- id: BG37_Giant_400
-  name: Timewarped Mount
-  kind: major
-  cost: 2
-  avg: 3.99
-  games: 725
-- id: BG34_PreMadeChamp_013
-  name: Timewarped Imp-filtrator
-  kind: major
-  cost: 2
-  avg: 4.0
-  games: 555
-- id: BG34_Giant_032
-  name: Timewarped Nomi
-  kind: major
-  cost: 2
-  avg: 4.01
-  games: 396
-- id: BG34_PreMadeChamp_004
-  name: Timewarped Jungle King
-  kind: major
-  cost: 2
-  avg: 4.02
-  games: 275
-- id: BG37_Giant_823
-  name: Timewarped Sabercat
+  avg: 3.53
+  games: 880
+- id: BG37_Giant_902
+  name: Timewarped Tour Group
   kind: major
   cost: 1
-  avg: 4.03
-  games: 171
-- id: BG37_Giant_901
-  name: Timewarped Ball of Minions
+  avg: 3.53
+  games: 1037
+- id: BG34_PreMadeChamp_031
+  name: Timewarped Stormcloud
+  kind: major
+  cost: 1
+  avg: 3.54
+  games: 609
+- id: BG34_Giant_321
+  name: Timewarped Mrrrglr
   kind: major
   cost: 2
-  avg: 4.04
-  games: 400
+  avg: 3.55
+  games: 472
+- id: BG34_Giant_318
+  name: Timewarped Murk-Eye
+  kind: major
+  cost: 1
+  avg: 3.56
+  games: 597
+- id: BG34_Giant_680
+  name: Timewarped Collector
+  kind: major
+  cost: 1
+  avg: 3.57
+  games: 847
+- id: BG34_Treasure_934
+  name: Timewarped Armor Stash
+  kind: major
+  cost: 1
+  avg: 3.58
+  games: 7850
+- id: BG34_PreMadeChamp_011
+  name: Timewarped Overfiend
+  kind: major
+  cost: 1
+  avg: 3.58
+  games: 605
+- id: BG34_Giant_677
+  name: Timewarped Wargear
+  kind: major
+  cost: 1
+  avg: 3.61
+  games: 303
+- id: BG34_Giant_595
+  name: Timewarped Tamuzo
+  kind: major
+  cost: 1
+  avg: 3.62
+  games: 425
+- id: BG37_Giant_897
+  name: Timewarped Tickatus
+  kind: major
+  cost: 1
+  avg: 3.62
+  games: 2379
+- id: BG34_Giant_206
+  name: Timewarped Murky
+  kind: major
+  cost: 1
+  avg: 3.63
+  games: 233
+- id: BG34_Giant_314
+  name: Timewarped Poet
+  kind: major
+  cost: 1
+  avg: 3.63
+  games: 5245
+- id: BG34_Giant_328
+  name: Timewarped Tide Razor
+  kind: major
+  cost: 1
+  avg: 3.63
+  games: 558
+- id: BG34_Giant_596
+  name: Timewarped Archimonde
+  kind: major
+  cost: 1
+  avg: 3.64
+  games: 861
+- id: BG37_181
+  name: Timewarped Mecherel
+  kind: major
+  cost: 1
+  avg: 3.64
+  games: 811
+- id: BG34_Treasure_903
+  name: Timewarped On the House
+  kind: major
+  cost: 2
+  avg: 3.64
+  games: 2050
+- id: BG34_Treasure_966
+  name: Timewarped Thief
+  kind: major
+  cost: 1
+  avg: 3.64
+  games: 1940
+- id: BG37_Giant_231
+  name: Timewarped Concierge
+  kind: major
+  cost: 1
+  avg: 3.66
+  games: 1194
+- id: BG37_Giant_401
+  name: Timewarped Engineer
+  kind: major
+  cost: 2
+  avg: 3.66
+  games: 3359
+- id: BG34_Giant_120
+  name: Timewarped Interpreter
+  kind: major
+  cost: 2
+  avg: 3.66
+  games: 573
+- id: BG34_Treasure_937
+  name: Timewarped Corpse
+  kind: major
+  cost: 1
+  avg: 3.67
+  games: 6033
+- id: BG37_Giant_812
+  name: Timewarped Gem Smuggler
+  kind: major
+  cost: 2
+  avg: 3.67
+  games: 1748
+- id: BG34_PreMadeChamp_067
+  name: Timewarped Plunderer
+  kind: major
+  cost: 1
+  avg: 3.67
+  games: 1310
+- id: BG34_Giant_333
+  name: Timewarped Scout
+  kind: major
+  cost: 1
+  avg: 3.68
+  games: 2053
+- id: BG34_PreMadeChamp_076
+  name: Timewarped Bloodbinder
+  kind: major
+  cost: 1
+  avg: 3.69
+  games: 653
+- id: BG34_Treasure_933
+  name: Timewarped Evolution
+  kind: major
+  cost: 1
+  avg: 3.69
+  games: 6405
+- id: BG34_Giant_320
+  name: Timewarped Mystic
+  kind: major
+  cost: 1
+  avg: 3.69
+  games: 315
+- id: BG37_Giant_820
+  name: Timewarped Sergeant
+  kind: major
+  cost: 1
+  avg: 3.69
+  games: 1664
+- id: BG34_Giant_801
+  name: Timewarped Astrogill
+  kind: major
+  cost: 1
+  avg: 3.7
+  games: 187
 - id: BG34_Giant_676
   name: Timewarped Trumpeter
   kind: major
   cost: 1
+  avg: 3.7
+  games: 622
+- id: BG34_Giant_006
+  name: Timewarped Molten Rock
+  kind: major
+  cost: 1
+  avg: 3.71
+  games: 389
+- id: BG34_Giant_342
+  name: Timewarped Hag
+  kind: major
+  cost: 1
+  avg: 3.72
+  games: 451
+- id: BG37_Giant_532
+  name: Timewarped Bronze Gatekeeper
+  kind: major
+  cost: 1
+  avg: 3.73
+  games: 853
+- id: BG34_Giant_205
+  name: Timewarped Nalaa
+  kind: major
+  cost: 2
+  avg: 3.74
+  games: 1128
+- id: BG37_176
+  name: Timewarped Hardlight
+  kind: major
+  cost: 1
+  avg: 3.75
+  games: 1092
+- id: BG34_Treasure_953
+  name: Timewarped Revelation
+  kind: major
+  cost: 1
+  avg: 3.75
+  games: 6906
+- id: BG37_Giant_892
+  name: Timewarped Wallow
+  kind: major
+  cost: 2
+  avg: 3.75
+  games: 5090
+- id: BG34_Giant_319
+  name: Timewarped Painter
+  kind: major
+  cost: 2
+  avg: 3.77
+  games: 736
+- id: BG34_Treasure_932
+  name: Timewarped Strike Oil
+  kind: major
+  cost: 2
+  avg: 3.77
+  games: 2315
+- id: BG37_Giant_901
+  name: Timewarped Ball of Minions
+  kind: major
+  cost: 2
+  avg: 3.79
+  games: 2643
+- id: BG34_PreMadeChamp_200
+  name: Timewarped Centurion
+  kind: major
+  cost: 2
+  avg: 3.81
+  games: 2052
+- id: BG34_Giant_311
+  name: Timewarped Shivarra
+  kind: major
+  cost: 2
+  avg: 3.82
+  games: 1251
+- id: BG34_Giant_324
+  name: Timewarped Summoner
+  kind: major
+  cost: 1
+  avg: 3.82
+  games: 1143
+- id: BG34_Giant_327
+  name: Timewarped Peggy
+  kind: major
+  cost: 2
+  avg: 3.83
+  games: 852
+- id: BG37_Giant_172
+  name: Timewarped Bubblebot
+  kind: major
+  cost: 2
+  avg: 3.86
+  games: 1448
+- id: BG37_Giant_500
+  name: Timewarped Huhuran
+  kind: major
+  cost: 1
+  avg: 3.87
+  games: 1954
+- id: BG34_PreMadeChamp_004
+  name: Timewarped Jungle King
+  kind: major
+  cost: 2
+  avg: 3.89
+  games: 551
+- id: BG37_Giant_400
+  name: Timewarped Mount
+  kind: major
+  cost: 2
+  avg: 3.89
+  games: 4038
+- id: BG37_Giant_303
+  name: Timewarped Cage Gnawer
+  kind: major
+  cost: 2
+  avg: 3.91
+  games: 2277
+- id: BG34_Giant_032
+  name: Timewarped Nomi
+  kind: major
+  cost: 2
+  avg: 3.91
+  games: 940
+- id: BG37_Giant_887
+  name: Timewarped Wisdomball
+  kind: major
+  cost: 2
+  avg: 3.93
+  games: 2847
+- id: BG37_Giant_900
+  name: Timewarped Amalgadon
+  kind: major
+  cost: 2
+  avg: 3.95
+  games: 1057
+- id: BG34_PreMadeChamp_013
+  name: Timewarped Imp-filtrator
+  kind: major
+  cost: 2
+  avg: 3.96
+  games: 854
+- id: BG37_Giant_823
+  name: Timewarped Sabercat
+  kind: major
+  cost: 1
+  avg: 3.96
+  games: 1147
+- id: BG34_PreMadeChamp_083
+  name: Timewarped Anub'arak
+  kind: major
+  cost: 2
+  avg: 3.99
+  games: 596
+- id: BG34_Giant_313
+  name: Timewarped Kil'jaeden
+  kind: major
+  cost: 2
+  avg: 3.99
+  games: 1090
+- id: BG34_PreMadeChamp_065
+  name: Timewarped Raider
+  kind: major
+  cost: 2
+  avg: 3.99
+  games: 971
+- id: BG37_Giant_811
+  name: Timewarped Endurer
+  kind: major
+  cost: 2
+  avg: 4.03
+  games: 954
+- id: BG37_Giant_822
+  name: Timewarped Nightmare
+  kind: major
+  cost: 2
+  avg: 4.04
+  games: 1699
+- id: BG34_Giant_609
+  name: Timewarped Ghoul-acabra
+  kind: major
+  cost: 2
   avg: 4.06
-  games: 128
+  games: 1446
+- id: BG34_PreMadeChamp_049
+  name: Timewarped Squallfin
+  kind: major
+  cost: 2
+  avg: 4.07
+  games: 363
 - id: BG34_Giant_777
   name: Timewarped Behemoth
   kind: major
   cost: 2
   avg: 4.09
-  games: 429
-- id: BG34_Giant_205
-  name: Timewarped Nalaa
-  kind: major
-  cost: 2
-  avg: 4.09
-  games: 995
-- id: BG37_Giant_887
-  name: Timewarped Wisdomball
-  kind: major
-  cost: 2
-  avg: 4.12
-  games: 450
-- id: BG34_Giant_596
-  name: Timewarped Archimonde
-  kind: major
-  cost: 1
-  avg: 4.13
-  games: 158
-- id: BG34_Giant_370
-  name: Timewarped Hawkstrider
-  kind: major
-  cost: 2
-  avg: 4.13
-  games: 827
-- id: BG34_PreMadeChamp_049
-  name: Timewarped Squallfin
-  kind: major
-  cost: 2
-  avg: 4.13
-  games: 247
-- id: BG34_Giant_609
-  name: Timewarped Ghoul-acabra
-  kind: major
-  cost: 2
-  avg: 4.14
-  games: 710
-- id: BG37_Giant_820
-  name: Timewarped Sergeant
-  kind: major
-  cost: 1
-  avg: 4.14
-  games: 222
+  games: 816
 - id: BG34_PreMadeChamp_032
   name: Timewarped Substrate
   kind: major
   cost: 2
-  avg: 4.14
-  games: 704
-- id: BG37_Giant_303
-  name: Timewarped Cage Gnawer
+  avg: 4.11
+  games: 514
+- id: BG34_Giant_370
+  name: Timewarped Hawkstrider
   kind: major
   cost: 2
-  avg: 4.15
-  games: 342
-- id: BG34_Giant_319
-  name: Timewarped Painter
-  kind: major
-  cost: 2
-  avg: 4.15
-  games: 419
-- id: BG34_PreMadeChamp_065
-  name: Timewarped Raider
-  kind: major
-  cost: 2
-  avg: 4.15
-  games: 358
-- id: BG34_Giant_324
-  name: Timewarped Summoner
-  kind: major
-  cost: 1
-  avg: 4.16
-  games: 317
-- id: BG37_Giant_822
-  name: Timewarped Nightmare
-  kind: major
-  cost: 2
-  avg: 4.18
-  games: 260
-- id: BG37_Giant_811
-  name: Timewarped Endurer
-  kind: major
-  cost: 2
-  avg: 4.2
-  games: 156
-- id: BG37_Giant_500
-  name: Timewarped Huhuran
-  kind: major
-  cost: 1
-  avg: 4.24
-  games: 277
-- id: BG34_Giant_327
-  name: Timewarped Peggy
-  kind: major
-  cost: 2
-  avg: 4.25
-  games: 373
-- id: BG37_Giant_402
-  name: Timewarped Future Fighter
-  kind: major
-  cost: 2
-  avg: 4.31
-  games: 170
+  avg: 4.19
+  games: 1032
 - id: BG37_Giant_502
   name: Timewarped Mosher
   kind: major
   cost: 2
-  avg: 4.36
-  games: 232
+  avg: 4.19
+  games: 1360
+- id: BG37_Giant_894
+  name: Timewarped Phalanx
+  kind: major
+  cost: 1
+  avg: 4.22
+  games: 101
+- id: BG37_Giant_402
+  name: Timewarped Future Fighter
+  kind: major
+  cost: 2
+  avg: 4.23
+  games: 960
 - id: BG37_Giant_831
   name: Timewarped Nether Construct
   kind: major
   cost: 2
-  avg: 4.37
-  games: 202
+  avg: 4.3
+  games: 1073
 - id: BG37_Giant_233
   name: Timewarped Looter
   kind: major
   cost: 2
   avg: 4.53
   games: 15
-- id: BG37_Giant_894
-  name: Timewarped Phalanx
-  kind: major
-  cost: 1
-  avg: 4.54
-  games: 13
 - id: BG34_Treasure_902
   name: Timewarped Master Thief
   kind: major
   cost: 3
+  avg: 5
+  games: 3

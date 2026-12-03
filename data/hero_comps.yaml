@@ -5,6 +5,7 @@
 # Used to prefer the comps where my hero does best (planner / advice), and to show, when picking a
 # hero, the comps where each offered hero is the best. Read again at each patch.
 #
-# Empty since patch 37.2 (Season 15, 2026-12-01): the comps all changed and no public source has
-# per-hero comp numbers for the new season yet (bgbuddy.gg down, Firestone comp stats stale).
+# Empty since patch 37.2 (Season 15, 2026-12-01): the comps all changed. Checked 2026-12-03: Firestone's
+# comp stats have Season 15 numbers per comp, but per hero only small samples (about 35 games per hero and
+# comp at most), too few to rank heroes; bgbuddy.gg is down and HSReplay keeps them behind its paywall.
 {}

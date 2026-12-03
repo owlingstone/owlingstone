@@ -5,8 +5,11 @@ Usage:  python tools/make_timewarped.py [path of cards.json] [path of Firestone 
 - tools/timewarp_pool.txt lists this season's Timewarped cards ([minor] = turn 6, [major] = turn 9), from the
   patch notes. Edit it when a patch changes the pool.
 - cards.json (HearthstoneJSON) gives the id and the Chronum cost of each card.
-- The stats come from Firestone's public card stats (all ranks, games since the last patch Firestone knows):
-  https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/last-patch/overview-from-hourly.gz.json
+- The stats come from Firestone's public card stats (all ranks, games of the last 7 days):
+  https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/past-seven/overview-from-hourly.gz.json
+  Timewarped cards only exist this season, so these are all Season 15 games. "past-seven" rather than
+  "last-patch" because Firestone's last patch can lag behind (its 37.2 games were filed under 37.0.3) and
+  keep only part of the season; switch to "last-patch" once the season is older than a week.
   Without a stats file the tool downloads it. avg = average place of the players who bought the card.
 """
 import gzip
@@ -23,13 +26,13 @@ CARDS = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "cards.json"
 STATS = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 POOL = ROOT / "tools" / "timewarp_pool.txt"
 OUT = ROOT / "data" / "timewarped.yaml"
-URL = "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/last-patch/overview-from-hourly.gz.json"
+URL = "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/past-seven/overview-from-hourly.gz.json"
 
 HEADER = """\
 # Cards of the Timewarped Tavern (turn 6 = minor, turn 9 = major; paid with Chronum), with their stats.
 # File made by tools/make_timewarped.py (don't edit by hand: edit tools/timewarp_pool.txt, run the tool again).
 #
-# Stats source: Firestone public card stats (all ranks), read on {day}: {note}
+# Stats source: Firestone public card stats (all ranks), games of the last 7 days, read on {day}: {note}
 #   avg   = average place of the players who bought it (lower = better)
 #   games = how many times it was bought (under 300 = not very reliable)
 #   cost  = price in Chronum
