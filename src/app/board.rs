@@ -7,7 +7,7 @@
 //! - A small thread reads the cursor 20 times a second and wakes the window only when the place under it
 //!   changes, so the overlay costs nothing while the mouse is elsewhere.
 //! - The board window sits right of the game's own tooltip for the portrait (hero powers included), at the
-//!   right of the play area, 4 cards per row.
+//!   right of the play area, 4 cards per row. The hero's Buddy (when it has one) comes last, framed in teal.
 
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
@@ -232,9 +232,28 @@ pub fn player_at(s: &Snapshot, place: i64) -> Option<&PlayerLine> {
     s.players.iter().find(|p| p.place == Some(place) && !p.me)
 }
 
-/// Number of cards the window is sized for (one at least, for the "not fought yet" line).
+/// Number of cards the window is sized for: the last board, then the hero's Buddy (one at least, for the
+/// "not fought yet" line).
 pub fn card_count(p: &PlayerLine) -> usize {
-    p.fight.as_ref().map(|f| f.board.len()).unwrap_or(0).max(1)
+    let board = p.fight.as_ref().map(|f| f.board.len()).unwrap_or(0);
+    (board + usize::from(cards::db().buddy(&p.hero_id).is_some())).max(1)
+}
+
+const BUDDY: Color32 = Color32::from_rgb(0x3f, 0xc1, 0xb0);
+
+/// One card picture (or its name in a frame when pictures are off or not loaded yet).
+fn card_picture(painter: &egui::Painter, rect: Rect, card_id: &str, name: &str, images: &mut super::images::Images, art: bool) {
+    match if art { images.card(card_id) } else { None } {
+        Some(t) => {
+            painter.image(t.id(), rect, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        }
+        None => {
+            let inner = rect.shrink(3.0);
+            painter.rect(inner, CornerRadius::same(6), draw::CARD_BG, Stroke::new(1.0, draw::BORDER), StrokeKind::Inside);
+            let galley = painter.layout(name.to_string(), draw::bold(11.0), draw::TEXT, inner.width() - 8.0);
+            painter.galley(pos2(inner.left() + 4.0, inner.center().y - galley.size().y / 2.0), galley, draw::TEXT);
+        }
+    }
 }
 
 fn gem(painter: &egui::Painter, c: egui::Pos2, r: f32, text: &str, fill: Color32, size: f32) {
@@ -296,6 +315,20 @@ pub fn show(ui: &mut egui::Ui, p: &PlayerLine, card_w: f32, images: &mut super::
         if !p.dead {
             head = head.gray(format!("  ·  {} health", p.health));
         }
+        let db = cards::db();
+        let top = full.top() + HEADER_H + STRIP_H;
+        let card_h = card_w * CARD_ASPECT;
+        let slot = |i: usize| Rect::from_min_size(pos2(full.left() + (i % PER_ROW) as f32 * card_w, top + (i / PER_ROW) as f32 * card_h), vec2(card_w, card_h));
+        let shown = p.fight.as_ref().map(|f| f.board.len()).unwrap_or(0);
+        if let Some(buddy) = db.buddy(&p.hero_id) {
+            let rect = slot(shown);
+            let painter = ui.painter().clone();
+            card_picture(&painter, rect, &buddy.id, &buddy.name, images, art);
+            painter.rect_stroke(rect.shrink(2.0), CornerRadius::same(8), Stroke::new(2.0, BUDDY), StrokeKind::Inside);
+            let tag = Rect::from_center_size(pos2(rect.center().x, rect.top() + 9.0), vec2(46.0, 16.0));
+            painter.rect_filled(tag, CornerRadius::same(4), BUDDY);
+            painter.text(tag.center(), Align2::CENTER_CENTER, "Buddy", draw::bold(10.0), Color32::BLACK);
+        }
         let Some(fight) = &p.fight else {
             head.br().gray("Not fought yet: board unknown.").show(ui);
             return;
@@ -309,28 +342,12 @@ pub fn show(ui: &mut egui::Ui, p: &PlayerLine, card_w: f32, images: &mut super::
             ui.label(egui::RichText::new("(empty board)").color(draw::GRAY));
             return;
         }
-        let db = cards::db();
-        let top = ui.max_rect().top() + HEADER_H + STRIP_H;
-        let left = ui.max_rect().left();
         let painter = ui.painter().clone();
-        let card_h = card_w * CARD_ASPECT;
         for (i, m) in fight.board.iter().enumerate() {
-            let (col, row) = ((i % PER_ROW) as f32, (i / PER_ROW) as f32);
-            let rect = Rect::from_min_size(pos2(left + col * card_w, top + row * card_h), vec2(card_w, card_h));
+            let rect = slot(i);
             let card = db.base(&m.card_id);
-            let tex = if art { images.card(&m.card_id) } else { None };
-            match &tex {
-                Some(t) => {
-                    painter.image(t.id(), rect, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-                }
-                None => {
-                    let inner = rect.shrink(3.0);
-                    painter.rect(inner, CornerRadius::same(6), draw::CARD_BG, Stroke::new(1.0, draw::BORDER), StrokeKind::Inside);
-                    let name = card.map(|c| c.name.clone()).unwrap_or_else(|| m.card_id.clone());
-                    let galley = painter.layout(name, draw::bold(11.0), draw::TEXT, inner.width() - 8.0);
-                    painter.galley(pos2(inner.left() + 4.0, inner.center().y - galley.size().y / 2.0), galley, draw::TEXT);
-                }
-            }
+            let name = card.map(|c| c.name.clone()).unwrap_or_else(|| m.card_id.clone());
+            card_picture(&painter, rect, &m.card_id, &name, images, art);
             if m.golden {
                 painter.rect_stroke(rect.shrink(2.0), CornerRadius::same(8), Stroke::new(2.5, draw::LIGHT_GOLD), StrokeKind::Inside);
             }

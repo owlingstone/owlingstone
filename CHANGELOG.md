@@ -2,6 +2,9 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.3.3
+- Board on hover: the hero's Buddy now shows too, last in the window with a teal "Buddy" tag, even before you have fought that player. Heroes added after Buddies left the game have none, so nothing shows for them.
+
 ## 2.3.2
 - Real Season 15 numbers. Comps: 16 of the new comps now have their average place from two days of community games (Firestone), so the tier list and the buy advice use them, no guess needed. Best so far: Aberration Growing Ooze (2.87), Elemental Bonus Keywords (2.90), Undead Catacomb Crasher (2.97) and Dragon End of Turn (3.05). Goldrinn's Blessing Beasts are the weakest (4.48). The other comps keep their theory tier ("Theory tiers" setting) until the community data covers them.
 - Comp cards follow the community's Season 15 comp guides: for example Mech Divine Shield is now built around Surging Sanctifier and Light Generator, Demon shop buffs around Batty Terrorguard and Devilish Distractor. Two new comps: Beast Deathrattles (Goldrinn) and Dragon Evoker with Pirate Bounties. The Nether Drake comp is merged into Dragon End of Turn.

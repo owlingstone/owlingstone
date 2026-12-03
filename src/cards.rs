@@ -58,6 +58,8 @@ pub struct Card {
     pub is_duos_only: bool,
     /// Game keywords it has or mentions (DEATHRATTLE, BACON_RALLY...).
     pub keywords: Vec<String>,
+    /// For a hero: its Buddy card (numeric id), when HearthstoneJSON gives it.
+    pub buddy_dbf: Option<i64>,
 }
 
 impl Card {
@@ -101,6 +103,8 @@ struct RawCard {
     referenced: Vec<String>,
     #[serde(rename = "battlegroundsNormalDbfId")]
     normal_dbf: Option<i64>,
+    #[serde(rename = "battlegroundsBuddyDbfId")]
+    buddy_dbf: Option<i64>,
 }
 
 pub struct CardDb {
@@ -148,6 +152,7 @@ impl CardDb {
                 is_pool_spell: c.pool_spell,
                 is_duos_only: c.duos_only,
                 keywords,
+                buddy_dbf: c.buddy_dbf,
             });
             if let Some(n) = c.normal_dbf {
                 normal_dbf.push((card.id.clone(), n));
@@ -161,6 +166,14 @@ impl CardDb {
             .filter_map(|(id, n)| by_dbf.get(&n).map(|c| (id, c.id.clone())))
             .collect();
         Ok(CardDb { by_id, by_dbf, normal_of, source: source.to_string() })
+    }
+
+    /// The Buddy of a hero (any skin of it), if the hero has one. Buddies are "<hero id>_Buddy" (the
+    /// built-in card list has no buddy field); the heroes added since Buddies left the game have none.
+    pub fn buddy(&self, hero_id: &str) -> Option<&Arc<Card>> {
+        let base = hero_id.split("_SKIN_").next().unwrap_or(hero_id);
+        let hero = self.by_id.get(base).filter(|h| h.is_hero)?;
+        hero.buddy_dbf.and_then(|d| self.by_dbf.get(&d)).or_else(|| self.by_id.get(&format!("{base}_Buddy")))
     }
 
     /// The card with this id. An unknown id that looks like a real card id starts a refresh.
@@ -377,6 +390,15 @@ mod tests {
         assert_ne!(db.base(&golden.id).unwrap().id, golden.id);
         // rotated tribes (Naga) are out of the Solo pool
         assert!(db.pool_minions(false).iter().all(|c| !(c.races == ["NAGA"])));
+    }
+
+    #[test]
+    fn heroes_and_their_skins_find_their_buddy() {
+        let db = fallback();
+        assert_eq!(db.buddy("BG20_HERO_100").map(|c| c.name.as_str()), Some("Icesnarl the Mighty"));
+        assert_eq!(db.buddy("BG20_HERO_100_SKIN_B").map(|c| c.name.as_str()), Some("Icesnarl the Mighty"));
+        assert!(db.buddy("BG20_HERO_100_Buddy").is_none()); // not a hero
+        assert!(db.buddy("BG34_HERO_000").is_none()); // no Buddy
     }
 
     #[test]
