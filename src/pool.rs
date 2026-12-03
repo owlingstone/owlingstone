@@ -53,6 +53,13 @@ pub fn race_label(key: &str) -> &str {
         "NEUTRAL" => "Other",
         "SPELL" => "Spells",
         "VARIES" => "Tier changes each game",
+        "TIER 1" => "Tier 1",
+        "TIER 2" => "Tier 2",
+        "TIER 3" => "Tier 3",
+        "TIER 4" => "Tier 4",
+        "TIER 5" => "Tier 5",
+        "TIER 6" => "Tier 6",
+        "TIER 7" => "Tier 7",
         other => other,
     }
 }
@@ -199,8 +206,14 @@ pub fn available_keywords(db: &CardDb, races: Option<&[String]>, subsets: &Subse
 
 /// Is tier 7 worth showing? Yes before the tribes are known, if a tier 7 card was seen already (shop,
 /// board, hand: heroes, trinkets or quests give them), or if a minion possible in this lobby discovers a
-/// tier 7 (Greedy Conniver, so Pirates).
-pub fn tier7_reachable(db: &CardDb, races: Option<&[String]>, subsets: &Subsets, duos: bool, seen_tier7: bool) -> bool {
+/// tier 7 (Season 15: Loti, Devilsaur Form, so Beasts).
+pub fn tier7_reachable(
+    db: &CardDb,
+    races: Option<&[String]>,
+    subsets: &Subsets,
+    duos: bool,
+    seen_tier7: bool,
+) -> bool {
     if races.is_none() || seen_tier7 {
         return true;
     }
@@ -272,6 +285,33 @@ pub fn tier_list(
     result
 }
 
+/// Every minion of one tribe in this lobby, all tiers (Amalgams too, they count as every tribe), with
+/// the keyword filter: (section "TIER n", cards sorted by name). Empty when the tribe isn't in the game.
+pub fn race_list(
+    db: &CardDb,
+    race: &str,
+    races: Option<&[String]>,
+    subsets: &Subsets,
+    duos: bool,
+    keyword: Option<&str>,
+) -> Vec<(String, Vec<Arc<Card>>)> {
+    if races.is_some_and(|r| !r.iter().any(|x| x == race)) {
+        return vec![];
+    }
+    (1..=7)
+        .filter_map(|t| {
+            let mut cards: Vec<Arc<Card>> = tier_list(db, t, races, subsets, duos, keyword)
+                .into_iter()
+                .filter(|(section, _)| section == race || section == "ALL")
+                .flat_map(|(_, c)| c)
+                .collect();
+            cards.sort_by(|a, b| a.name.cmp(&b.name));
+            cards.dedup_by(|a, b| a.id == b.id);
+            (!cards.is_empty()).then(|| (format!("TIER {t}"), cards))
+        })
+        .collect()
+}
+
 /// Minions of this lobby from tier 1 to `tier` (for the chances of finding a card when rolling).
 pub fn pool_up_to(db: &CardDb, tier: i64, races: Option<&[String]>, subsets: &Subsets, duos: bool) -> Vec<Arc<Card>> {
     let mut found: BTreeMap<String, Arc<Card>> = BTreeMap::new();
@@ -326,20 +366,45 @@ mod tests {
         assert!(sections.iter().all(|(k, _)| k != "SPELL"));
         for tier in [1, 4] {
             let sections = tier_list(&db, tier, Some(&lobby), &none, false, None);
-            let varies = &sections.iter().find(|(k, _)| k == "VARIES").unwrap().1;
-            assert_eq!(varies.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), ["Dark Paradox"]);
+            // Dark Paradox (tier varies) left the pool in Season 15: shown apart only when it is there.
+            if let Some((_, varies)) = sections.iter().find(|(k, _)| k == "VARIES") {
+                assert_eq!(
+                    varies.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(),
+                    ["Dark Paradox"]
+                );
+            }
             assert_eq!(sections.last().unwrap().0, "SPELL");
         }
+    }
+
+    #[test]
+    fn race_list_all_tiers_with_keyword() {
+        let db = cards::test_db();
+        let none = Subsets::new();
+        let lobby = s(&["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"]);
+        let beasts = race_list(&db, "BEAST", Some(&lobby), &none, false, None);
+        assert!(beasts.len() >= 6, "{beasts:?}");
+        assert_eq!(beasts[0].0, "TIER 1");
+        let all: Vec<&Arc<Card>> = beasts.iter().flat_map(|(_, c)| c).collect();
+        assert!(all.iter().all(|c| c.has_race("BEAST") || c.has_race("ALL")));
+        assert!(all.iter().any(|c| c.name == "Goldrinn, the Great Wolf"));
+        let dr = race_list(&db, "BEAST", Some(&lobby), &none, false, Some("Deathrattle"));
+        let dr: Vec<&Arc<Card>> = dr.iter().flat_map(|(_, c)| c).collect();
+        assert!(!dr.is_empty() && dr.len() < all.len());
+        assert!(dr.iter().all(|c| c.has_keyword("DEATHRATTLE")));
+        // A tribe out of this lobby: nothing.
+        assert!(race_list(&db, "PIRATE", Some(&lobby), &none, false, None).is_empty());
     }
 
     #[test]
     fn tier7_reachable_only_with_a_way_in() {
         let db = cards::test_db();
         let none = Subsets::new();
-        let lobby = s(&["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"]);
+        // Season 15: Loti, Devilsaur Form (Beast) is the minion that gets a Tier 7.
+        let lobby = s(&["ABERRATION", "UNDEAD", "DRAGON", "MECHANICAL", "MURLOC"]);
         assert!(!tier7_reachable(&db, Some(&lobby), &none, false, false));
-        let pirates = s(&["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "PIRATE"]);
-        assert!(tier7_reachable(&db, Some(&pirates), &none, false, false));
+        let beasts = s(&["ABERRATION", "BEAST", "DRAGON", "MECHANICAL", "MURLOC"]);
+        assert!(tier7_reachable(&db, Some(&beasts), &none, false, false));
         assert!(tier7_reachable(&db, Some(&lobby), &none, false, true));
         assert!(tier7_reachable(&db, None, &none, false, false));
     }

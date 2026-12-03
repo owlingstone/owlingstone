@@ -19,6 +19,7 @@ fn m(card_id: &str, attack: i64, health: i64) -> MinionSnap {
         reborn: false,
         stealth: false,
         cleave: false,
+        resilient: false,
         windfury: 0,
         data: (0, 0),
     }
@@ -129,6 +130,7 @@ fn with_fight(mine: Vec<MinionSnap>, theirs: Vec<MinionSnap>, f: impl FnOnce(&mu
         lobster: [(0, 0); 2],
         deathrattle_pool: vec![],
         deity_id: None,
+        deity_need: 4,
         deity_stats: [(0, 0); 2],
         knights: [0; 2],
         undead: [0; 2],
@@ -190,4 +192,58 @@ fn patch_37_0_2_cards() {
         f.rally(Rally::Refiner, 0, me, target);
         assert_eq!(f.gem[0], (2, 2));
     });
+}
+
+#[test]
+fn patch_37_2_resilient_and_nzoth() {
+    // Resilient: half damage when attacked (rounded up), full damage when it attacks.
+    with_fight(
+        vec![MinionSnap {
+            resilient: true,
+            ..plain(2, 10)
+        }],
+        vec![plain(7, 10)],
+        |f| {
+            let (me, them) = (f.sides[0][0], f.sides[1][0]);
+            f.attack(1, them, Some(me), false);
+            assert_eq!(f.ms[me].hp, 6);
+            f.attack(0, me, Some(them), false);
+            assert_eq!(f.ms[me].hp, -1);
+        },
+    );
+    with_fight(vec![plain(2, 10)], vec![plain(7, 10)], |f| {
+        let (me, them) = (f.sides[0][0], f.sides[1][0]);
+        f.attack(1, them, Some(me), false);
+        assert_eq!(f.ms[me].hp, 3);
+    });
+    // N'Zoth wakes after 3 friendly Aberrations died (C'Thun / Y'Shaarj: 4).
+    let ab = MinionSnap {
+        races: vec!["ABERRATION".into()],
+        ..plain(1, 1)
+    };
+    let mine = vec![ab.clone(), ab.clone(), ab];
+    let theirs = vec![plain(1, 60)];
+    let deity = |id: &'static str, need: Option<i64>| {
+        move |i: &mut SimInput| {
+            i.deity = Some(id.into());
+            i.deity_stats = [(30, 30), (30, 30)];
+            i.deity_need = need;
+            i.first = Some(0);
+        }
+    };
+    assert_eq!(deity_need(Some("BGFYM_009")), 3);
+    assert_eq!(deity_need(Some("BGFYM_000")), 4);
+    assert_eq!(
+        odds_with(mine.clone(), theirs.clone(), deity("BGFYM_009", None)).win,
+        100.0
+    );
+    assert_eq!(
+        odds_with(mine.clone(), theirs.clone(), deity("BGFYM_000", None)).loss,
+        100.0
+    );
+    // The game's own number (BACON_GLOBAL_OLD_GOD_SUMMON_REQ) wins over the default.
+    assert_eq!(
+        odds_with(mine, theirs, deity("BGFYM_009", Some(4))).loss,
+        100.0
+    );
 }

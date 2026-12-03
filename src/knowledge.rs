@@ -34,6 +34,23 @@ pub struct CompStats {
     pub avg: Option<f64>,
     #[serde(default)]
     pub games: Option<f64>,
+    /// Theory-crafted tier ("S".."D") while there are no numbers yet (start of a season).
+    #[serde(default)]
+    pub guess: Option<String>,
+}
+
+impl CompStats {
+    /// Average place standing for the guessed tier (the middle of the tier in comps::TIERS).
+    pub fn guess_avg(&self) -> Option<f64> {
+        match self.guess.as_deref()? {
+            "S" => Some(3.20),
+            "A" => Some(3.40),
+            "B" => Some(3.60),
+            "C" => Some(3.80),
+            "D" => Some(4.00),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -46,6 +63,8 @@ pub struct Comp {
     pub difficulty: String,
     pub when_to_commit: String,
     pub how_to_play: String,
+    /// How the comp grows stronger over the game (what to stack, the late-game ceiling).
+    pub scaling: String,
     pub stats: CompStats,
 }
 
@@ -74,6 +93,8 @@ struct RawComp {
     when_to_commit: String,
     #[serde(default)]
     how_to_play: String,
+    #[serde(default)]
+    scaling: String,
     #[serde(default)]
     stats: Option<CompStats>,
 }
@@ -220,6 +241,24 @@ pub struct TrinketStat {
     pub gives: Option<String>,
 }
 
+/// One card of data/timewarped.yaml (Timewarped Tavern, turns 6 and 9).
+#[derive(Debug, Clone, Deserialize, PartialEq)]
+pub struct TimewarpStat {
+    pub id: String,
+    pub name: String,
+    /// "minor" (turn 6) or "major" (turn 9).
+    #[serde(default)]
+    pub kind: String,
+    /// Price in Chronum.
+    #[serde(default)]
+    pub cost: i64,
+    /// Average place of the players who bought it (None = no numbers yet).
+    #[serde(default)]
+    pub avg: Option<f64>,
+    #[serde(default)]
+    pub games: f64,
+}
+
 // --------------------------------------------------------------------------------------- the lot
 #[derive(Debug, Default)]
 pub struct Knowledge {
@@ -237,6 +276,8 @@ pub struct Knowledge {
     pub trinkets: HashMap<String, TrinketStat>,
     /// The same, in the file's order.
     pub trinket_list: Vec<TrinketStat>,
+    /// Card id -> Timewarped Tavern card stats.
+    pub timewarped: HashMap<String, TimewarpStat>,
     /// Pool minions (Solo and Duos) by name.
     pub minion_by_name: HashMap<String, Arc<Card>>,
     /// Problems found in the files (shown to the user, the rest still works).
@@ -251,6 +292,7 @@ const FILES: &[&str] = &[
     "hero_comps.yaml",
     "economy.yaml",
     "trinkets.yaml",
+    "timewarped.yaml",
     "season.yaml",
 ];
 static KNOWLEDGE: Watched<Knowledge> = Watched::new(FILES);
@@ -311,6 +353,11 @@ impl Knowledge {
             };
             let core = find(&r.core);
             let addons = find(&r.addons);
+            if let Some(g) = r.stats.as_ref().and_then(|s| s.guess.as_deref()) {
+                if !["S", "A", "B", "C", "D"].contains(&g) {
+                    errors.push(format!("comps.yaml {}: guess '{g}' is not S, A, B, C or D", r.id));
+                }
+            }
             k.comps.push(Comp {
                 id: r.id.clone(),
                 name: r.name,
@@ -320,6 +367,7 @@ impl Knowledge {
                 difficulty: r.difficulty,
                 when_to_commit: r.when_to_commit,
                 how_to_play: r.how_to_play,
+                scaling: r.scaling,
                 stats: r.stats.unwrap_or_default(),
             });
         }
@@ -418,6 +466,16 @@ impl Knowledge {
                 Err(e) => errors.push(format!("trinkets.yaml: {e}")),
             }
         }
+        let timewarped: Vec<serde_yaml_ng::Value> =
+            parse("timewarped.yaml", &read("timewarped.yaml"), &mut errors);
+        for v in timewarped {
+            match serde_yaml_ng::from_value::<TimewarpStat>(v) {
+                Ok(t) => {
+                    k.timewarped.insert(t.id.clone(), t);
+                }
+                Err(e) => errors.push(format!("timewarped.yaml: {e}")),
+            }
+        }
         k.errors = errors;
         k
     }
@@ -438,8 +496,13 @@ mod tests {
         assert!(k.errors.is_empty(), "{:?}", k.errors);
         assert!(k.comps.len() >= 20);
         assert!(k.comps.iter().all(|c| !c.core.is_empty()));
-        assert!(!k.rules.is_empty() && !k.heroes.is_empty() && !k.trinkets.is_empty());
-        assert!(!k.economy.is_empty() && !k.hero_curves.is_empty() && !k.hero_comps.is_empty());
+        assert!(
+            !k.rules.is_empty()
+                && !k.heroes.is_empty()
+                && !k.trinkets.is_empty()
+                && k.timewarped.len() > 100
+        );
+        assert!(!k.economy.is_empty() && !k.hero_curves.is_empty());
         assert_eq!(k.hero_curves["Forest Warden Omu"].level_bias, 1.5);
     }
 

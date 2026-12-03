@@ -30,6 +30,7 @@ pub enum Action {
     Stats,
     Odds,
     Boards,
+    Badges,
     Choices,
     Narrower,
     Wider,
@@ -94,6 +95,12 @@ fn entries(app: &App) -> Vec<Entry> {
             checked: Some(app.settings.board_on_hover()),
         },
         Entry::Item {
+            action: Action::Badges,
+            label: "Tier and tribe badges by the portraits".into(),
+            enabled: true,
+            checked: Some(app.settings.leaderboard_badges()),
+        },
+        Entry::Item {
             action: Action::Choices,
             label: "Odds on choices (heroes, Trinkets, Discover)".into(),
             enabled: true,
@@ -143,6 +150,11 @@ pub fn apply(app: &mut App, action: Action) {
         Action::Boards => {
             let on = !app.settings.board_on_hover();
             app.settings.set_flag("board_on_hover", on);
+            app.save_settings();
+        }
+        Action::Badges => {
+            let on = !app.settings.leaderboard_badges();
+            app.settings.set_flag("leaderboard_badges", on);
             app.save_settings();
         }
         Action::Choices => {

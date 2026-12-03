@@ -117,6 +117,8 @@ pub struct App {
     /// A tier 7 card appeared in this game.
     pub seen_tier7: bool,
     pub keyword: Option<&'static str>,
+    /// Left panel: one tribe, all tiers (None = the tier list).
+    pub race_filter: Option<String>,
     /// Comp opened on the right: None = the one I play, Some(None) = none, Some(Some(id)) = that one.
     pub open_comp: Option<Option<String>>,
     /// PLAYER_ID clicked in the Lobby tab (None = my next opponent).
@@ -371,6 +373,7 @@ impl App {
             manual_tier: None,
             seen_tier7: false,
             keyword: None,
+            race_filter: None,
             open_comp: None,
             selected_player: None,
             folded: settings.folded(),
@@ -799,6 +802,7 @@ impl App {
         );
         self.show_preview(ctx, hover);
         self.show_board(ctx, game);
+        self.show_badges(ctx, game);
         self.show_choice(ctx, game, left_geo);
         self.recheck = false;
     }
@@ -855,8 +859,10 @@ impl App {
 
     /// The last board of the player whose portrait is under the mouse (left of the game's board).
     fn show_board(&mut self, ctx: &Context, game: Option<(f32, f32, f32, f32)>) {
-        let active = self.visible && self.snap.in_game && !self.snap.over && !self.snap.duos && !self.replay && self.settings.board_on_hover();
-        self.board_watch.active.store(active, Ordering::Relaxed);
+        let in_game = self.visible && self.snap.in_game && !self.snap.over && !self.snap.duos && !self.replay;
+        // The cursor watch also serves the badges (shown while the mouse is over the leaderboard).
+        self.board_watch.active.store(in_game && (self.settings.board_on_hover() || self.settings.leaderboard_badges()), Ordering::Relaxed);
+        let active = in_game && self.settings.board_on_hover();
         let snap = self.snap.clone();
         let shown = match (active, game, self.board_watch.place()) {
             (true, Some(g), Some(place)) => board::player_at(&snap, place).map(|p| (p, board::board_geometry(g, place, board::card_count(p)))),
@@ -887,6 +893,49 @@ impl App {
                     None => {
                         egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |_| {});
                     }
+                }
+            },
+        );
+    }
+
+    /// Tier and main tribe of each player, right of their leaderboard portrait.
+    fn show_badges(&mut self, ctx: &Context, game: Option<(f32, f32, f32, f32)>) {
+        let snap = self.snap.clone();
+        // Only while the mouse is over the leaderboard (portraits or the badges themselves).
+        let hovering = self.board_watch.place().is_some();
+        let active = self.visible
+            && snap.in_game
+            && !snap.over
+            && !snap.duos
+            && !self.replay
+            && snap.advice.heroes.is_empty()
+            && self.settings.leaderboard_badges()
+            && hovering;
+        let shown = if active { game.and_then(board::badges_geometry) } else { None };
+        let ((x, y, w, h), slot_h) = shown.unwrap_or(((0.0, 0.0, 10.0, 10.0), 1.0));
+        let id = ViewportId::from_hash_of("badges");
+        let pos = self.at(ctx, id, (x, y));
+        ctx.show_viewport_immediate(
+            id,
+            ViewportBuilder::default()
+                .with_title("Owlingstone – badges")
+                .with_position(pos)
+                .with_inner_size([w, h])
+                .with_decorations(false)
+                .with_always_on_top()
+                .with_taskbar(false)
+                .with_resizable(false)
+                .with_transparent(true)
+                .with_visible(shown.is_some())
+                .with_active(false),
+            |ui, class| {
+                if class == ViewportClass::EmbeddedWindow {
+                    return;
+                }
+                if shown.is_some() {
+                    board::show_badges(ui, &snap, slot_h);
+                } else {
+                    egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |_| {});
                 }
             },
         );

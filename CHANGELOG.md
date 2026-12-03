@@ -2,6 +2,16 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.3.0
+- Up to date with Season 15 "Warped Empire" (patch 37.2, December 1): new cards and texts, about 110 minions out of the pool, Naga still out. The tier list, roll odds and tooltips use the new pool.
+- Timewarped Tavern (turns 6 and 9): the choice strip now shows each Timewarped card's chance to be the best buy, its price in Chronum and how the players who bought it placed (community data, first days of the season). Trinket offers are gone this season, so the "Trinkets next turn" hint is off (Marin and Buttons still show their Trinkets).
+- Comps: 31 new comps for Season 15 (Catacomb Crasher Undead, Eclectic Musician, Bonus Keyword Elementals, Dragonstorm, Freedom Fighter Pirates and more), each with when to commit, how to play and a new "How it scales" part. There are no community numbers for the new comps yet: tick "Theory tiers" in the Comps tab to see a theory-crafted tier for each (marked "guess"). Real numbers will replace the guesses as soon as they exist.
+- Left panel: a new tribe menu next to the keyword menu. Pick a tribe of your lobby to see all its minions from Tier 1 to 7, and combine it with a keyword (for example Undead + Deathrattle). Click a tier button to go back to the tier list.
+- Win chance: knows Resilient (half damage when attacked), the new N'Zoth (wakes after 3 Aberrations, goes back to sleep and wakes again), the Deity waking where the last Aberration died, and the new Season 15 minions (Catacomb Crasher, Saronite Colossus, Thundering Abomination, Hammer Hero, Defense Mechanism, Erupting Eyestalk, Tainted Tormentor, Shackled Shade and more). Checked on a real Season 15 game: 13 of 14 fights called right.
+- New heroes Eternus and Vanessa the Ringleader have their numbers and turn plan tips.
+- Leaderboard badges: while your mouse is over the game's leaderboard, each player gets a shield with their tavern tier and a badge with the tribe most of their last board was (with how many). Turn them off in the tray menu ("Tier and tribe badges by the portraits").
+- The board shown when you hover a portrait now starts with that player's tavern tier over the last 6 turns, with a green arrow on the turns they levelled up. It shows even for players you haven't fought yet.
+
 ## 2.2.7
 - Follows the 37.0.3 hotfix (November 17). Snarky Shark is now shown in tier 5 (was 4) in the tier list and the roll odds. Trinket prices are the new ones (for example Training Certificate 5, Weighted Gauntlet 5, Cursed Crystal and Sky Golem Portrait free), so the "pivot" hint compares with the right price. Emergency Gearblade, removed from the pool, is no longer advised.
 - Felboar (now 4 spells) and Sanguine Champion (now +1/+1, golden +2/+2) show their new text in the app's tooltips. Card pictures saved before the hotfix are downloaded again once, so the big card preview shows the new tier and text too.

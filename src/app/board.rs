@@ -37,6 +37,11 @@ const GEM_R: f32 = 0.095;
 
 const HEADER_H: f32 = 40.0;
 const PAD: f32 = 8.0;
+/// Tier history under the header: one row of tiles, the last 6 turns.
+const TILE: f32 = 42.0;
+const TILE_GAP: f32 = 4.0;
+const TILES: usize = 6;
+const STRIP_H: f32 = TILE + TILE_GAP;
 
 /// The leaderboard place (1-8) of the portrait at `cursor`, both in the same unit as `game` (x, y, w, h).
 pub fn leaderboard_slot(game: (f32, f32, f32, f32), cursor: (f32, f32)) -> Option<i64> {
@@ -48,7 +53,8 @@ pub fn leaderboard_slot(game: (f32, f32, f32, f32), cursor: (f32, f32)) -> Optio
     let left = x + (w - h * AREA_RATIO) / 2.0 + h * COLUMN_LEFT;
     let top = y + h * TOP;
     let (cx, cy) = cursor;
-    if cx < left || cx > left + slot_h * SLOT_W || cy < top || cy >= top + slot_h * SLOTS as f32 {
+    // The badges column right of the portraits counts too (the mouse moving onto it keeps them shown).
+    if cx < left || cx > left + slot_h * (SLOT_W + BADGE_W) || cy < top || cy >= top + slot_h * SLOTS as f32 {
         return None;
     }
     Some(((cy - top) / slot_h) as i64 + 1)
@@ -71,8 +77,9 @@ pub fn board_geometry(game: (f32, f32, f32, f32), place: i64, n: usize) -> ((f32
     let rows = n.div_ceil(PER_ROW) as f32;
     let zone = (x1 - x0).max(120.0);
     let card_w = (h * 0.095).min((zone - 2.0 * PAD) / cols).max(30.0);
-    let width = (card_w * cols + 2.0 * PAD).max(zone.min(260.0));
-    let height = HEADER_H + card_w * CARD_ASPECT * rows + 2.0 * PAD;
+    let strip_w = TILES as f32 * (TILE + TILE_GAP) + 2.0 * PAD;
+    let width = (card_w * cols + 2.0 * PAD).max(zone.min(260.0)).max(strip_w);
+    let height = HEADER_H + STRIP_H + card_w * CARD_ASPECT * rows + 2.0 * PAD;
     let slot_h = h * COLUMN_H / SLOTS as f32;
     let centre = y + h * TOP + slot_h * (place as f32 - 0.5);
     let top = (centre - height / 2.0).clamp(y + h * 0.02, (y + h - height).max(y));
@@ -116,6 +123,110 @@ impl Watch {
     }
 }
 
+// ------------------------------------------------------------------------------- leaderboard badges
+/// Badges column, right of the portraits: width in slot heights.
+const BADGE_W: f32 = 0.46;
+
+/// Where the badges column goes (x, y, w, h): just right of the portraits, as tall as the 8 slots.
+pub fn badges_geometry(game: (f32, f32, f32, f32)) -> Option<((f32, f32, f32, f32), f32)> {
+    let (x, y, w, h) = game;
+    if w <= 0.0 || h <= 0.0 {
+        return None;
+    }
+    let slot_h = h * COLUMN_H / SLOTS as f32;
+    let left = x + (w - h * AREA_RATIO) / 2.0 + h * COLUMN_LEFT + slot_h * SLOT_W;
+    let top = y + h * TOP;
+    Some(((left.round(), top.round(), (slot_h * BADGE_W).round(), (slot_h * SLOTS as f32).round()), slot_h))
+}
+
+/// The tribe most of these minions have (Amalgams don't count), with how many: shown only from 2.
+pub fn main_tribe<'a>(races: impl Iterator<Item = &'a [String]>) -> Option<(String, usize)> {
+    let mut counts: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
+    for rs in races {
+        if rs.iter().any(|r| r == "ALL") {
+            continue;
+        }
+        for r in rs {
+            *counts.entry(r.as_str()).or_insert(0) += 1;
+        }
+    }
+    let best = counts.into_iter().max_by_key(|(_, n)| *n)?;
+    (best.1 >= 2).then(|| (best.0.to_string(), best.1))
+}
+
+/// Main tribe of a player: their last board seen (mine: my board now).
+pub fn player_tribe(s: &Snapshot, p: &PlayerLine) -> Option<(String, usize)> {
+    if p.me {
+        let db = cards::db();
+        let races: Vec<Vec<String>> = s.board.iter().filter_map(|id| db.base(id)).map(|c| c.races.clone()).collect();
+        return main_tribe(races.iter().map(Vec::as_slice));
+    }
+    let board = &p.fight.as_ref()?.board;
+    main_tribe(board.iter().map(|m| m.races.as_slice()))
+}
+
+/// Short tribe label and colour for the badge.
+pub fn tribe_badge(race: &str) -> (&'static str, Color32) {
+    match race {
+        "BEAST" => ("BST", Color32::from_rgb(0x8a, 0x5a, 0x2b)),
+        "DEMON" => ("DEM", Color32::from_rgb(0x7b, 0x2d, 0x8e)),
+        "DRAGON" => ("DRG", Color32::from_rgb(0xb2, 0x3a, 0x2a)),
+        "ELEMENTAL" => ("ELE", Color32::from_rgb(0x2f, 0x7f, 0xb5)),
+        "MECHANICAL" => ("MCH", Color32::from_rgb(0x6b, 0x77, 0x82)),
+        "MURLOC" => ("MUR", Color32::from_rgb(0x2a, 0x8f, 0x6a)),
+        "NAGA" => ("NAG", Color32::from_rgb(0x25, 0x8a, 0x9a)),
+        "PIRATE" => ("PIR", Color32::from_rgb(0xa8, 0x7d, 0x22)),
+        "QUILBOAR" => ("QUI", Color32::from_rgb(0xb5, 0x4f, 0x7a)),
+        "UNDEAD" => ("UND", Color32::from_rgb(0x55, 0x6b, 0x3a)),
+        "ABERRATION" => ("ABR", Color32::from_rgb(0x5b, 0x3a, 0x7a)),
+        _ => ("?", draw::BORDER),
+    }
+}
+
+/// Draws, level with each portrait: a shield with the player's tavern tier, and under it their main
+/// tribe (from the last board seen) with its count.
+pub fn show_badges(ui: &mut egui::Ui, s: &Snapshot, slot_h: f32) {
+    egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
+        let painter = ui.painter().clone();
+        let rect = ui.max_rect();
+        let w = rect.width();
+        let r = (slot_h * 0.17).clamp(7.0, 18.0);
+        let size = (r * 1.05).max(9.0);
+        for p in &s.players {
+            let Some(place) = p.place.filter(|n| (1..=SLOTS as i64).contains(n)) else { continue };
+            if p.dead {
+                continue;
+            }
+            let top = rect.top() + slot_h * (place - 1) as f32;
+            let cx = rect.left() + w / 2.0;
+            if let Some(t) = p.tier.filter(|t| *t > 0) {
+                // Shield: a rounded square with a point at the bottom.
+                let c = pos2(cx, top + slot_h * 0.28);
+                let pts = vec![
+                    pos2(c.x - r, c.y - r),
+                    pos2(c.x + r, c.y - r),
+                    pos2(c.x + r, c.y + r * 0.35),
+                    pos2(c.x, c.y + r * 1.15),
+                    pos2(c.x - r, c.y + r * 0.35),
+                ];
+                painter.add(egui::Shape::convex_polygon(pts, Color32::from_rgb(0x4a, 0x2a, 0x6a), Stroke::new(1.5, draw::LIGHT_GOLD)));
+                painter.text(c, Align2::CENTER_CENTER, t.to_string(), draw::bold(size), Color32::WHITE);
+            }
+            if let Some((race, n)) = player_tribe(s, p) {
+                let (label, fill) = tribe_badge(&race);
+                let c = pos2(cx, top + slot_h * 0.72);
+                painter.circle(c, r * 1.05, fill, Stroke::new(1.5, Color32::from_black_alpha(200)));
+                painter.text(c, Align2::CENTER_CENTER, label, draw::bold((size * 0.62).max(8.0)), Color32::WHITE);
+                if n >= 3 {
+                    let at = pos2(c.x + r * 0.9, c.y + r * 0.8);
+                    painter.circle(at, r * 0.5, Color32::from_black_alpha(220), Stroke::NONE);
+                    painter.text(at, Align2::CENTER_CENTER, n.to_string(), draw::bold((size * 0.6).max(8.0)), Color32::WHITE);
+                }
+            }
+        }
+    });
+}
+
 /// The player at a leaderboard place, unless it's me (the game shows my own board).
 pub fn player_at(s: &Snapshot, place: i64) -> Option<&PlayerLine> {
     s.players.iter().find(|p| p.place == Some(place) && !p.me)
@@ -135,6 +246,39 @@ fn gem(painter: &egui::Painter, c: egui::Pos2, r: f32, text: &str, fill: Color32
     painter.text(c, Align2::CENTER_CENTER, text, draw::bold(size), Color32::WHITE);
 }
 
+/// The player's tavern tier over the last turns (one row), an arrow on the turns they levelled, empty
+/// tiles for the turns to come.
+fn tier_strip(painter: &egui::Painter, at: egui::Pos2, tiers: &[i64]) {
+    let first = tiers.len().saturating_sub(TILES);
+    for i in 0..TILES {
+        let rect = Rect::from_min_size(pos2(at.x + i as f32 * (TILE + TILE_GAP), at.y), vec2(TILE, TILE));
+        let idx = first + i;
+        let Some(&tier) = tiers.get(idx) else {
+            painter.rect(rect, CornerRadius::same(4), Color32::from_white_alpha(8), Stroke::new(1.0, draw::BORDER), StrokeKind::Inside);
+            continue;
+        };
+        let up = idx > 0 && tiers[idx - 1] < tier;
+        let stroke = if up { Stroke::new(1.5, draw::LIGHT_GOLD) } else { Stroke::new(1.0, draw::BORDER) };
+        painter.rect(rect, CornerRadius::same(4), Color32::from_white_alpha(18), stroke, StrokeKind::Inside);
+        let c = pos2(rect.center().x, rect.top() + TILE * 0.36);
+        let r = TILE * 0.2;
+        let pts = vec![
+            pos2(c.x - r, c.y - r),
+            pos2(c.x + r, c.y - r),
+            pos2(c.x + r, c.y + r * 0.35),
+            pos2(c.x, c.y + r * 1.15),
+            pos2(c.x - r, c.y + r * 0.35),
+        ];
+        painter.add(egui::Shape::convex_polygon(pts, Color32::from_rgb(0x4a, 0x2a, 0x6a), Stroke::new(1.0, draw::LIGHT_GOLD)));
+        painter.text(c, Align2::CENTER_CENTER, tier.to_string(), draw::bold(11.0), Color32::WHITE);
+        if up {
+            let (ax, ay) = (rect.right() - 8.0, rect.top() + 6.0);
+            painter.add(egui::Shape::convex_polygon(vec![pos2(ax, ay), pos2(ax + 5.0, ay + 7.0), pos2(ax - 5.0, ay + 7.0)], draw::GREEN, Stroke::NONE));
+        }
+        painter.text(pos2(rect.center().x, rect.bottom() - 8.0), Align2::CENTER_CENTER, format!("Turn {}", idx + 1), draw::font(9.5), draw::TEXT);
+    }
+}
+
 /// Draws the window's content: who, when, the result, then the cards.
 pub fn show(ui: &mut egui::Ui, p: &PlayerLine, card_w: f32, images: &mut super::images::Images, art: bool) {
     let frame = egui::Frame::NONE
@@ -143,6 +287,8 @@ pub fn show(ui: &mut egui::Ui, p: &PlayerLine, card_w: f32, images: &mut super::
         .corner_radius(CornerRadius::same(6))
         .inner_margin(egui::Margin::same(PAD as i8));
     egui::CentralPanel::default().frame(frame).show(ui, |ui| {
+        let full = ui.max_rect();
+        tier_strip(ui.painter(), pos2(full.left(), full.top() + HEADER_H), &p.tiers);
         let mut head = Rich::new().bc(&p.hero, draw::GOLD);
         if let Some(t) = p.tier.filter(|t| *t > 0) {
             head = head.gray(format!("  ·  tier {t}"));
@@ -164,7 +310,7 @@ pub fn show(ui: &mut egui::Ui, p: &PlayerLine, card_w: f32, images: &mut super::
             return;
         }
         let db = cards::db();
-        let top = ui.max_rect().top() + HEADER_H;
+        let top = ui.max_rect().top() + HEADER_H + STRIP_H;
         let left = ui.max_rect().left();
         let painter = ui.painter().clone();
         let card_h = card_w * CARD_ASPECT;
@@ -206,6 +352,20 @@ mod tests {
 
     // 1920 x 1080: play area 1512 wide from x = 204; portraits from y = 162, 94.3 high, x 236..344.
     const FHD: (f32, f32, f32, f32) = (0.0, 0.0, 1920.0, 1080.0);
+
+    #[test]
+    fn badges_sit_right_of_the_portraits_and_tribe_needs_two() {
+        let ((x, y, w, h), slot_h) = badges_geometry(FHD).unwrap();
+        assert!(leaderboard_slot(FHD, (x - 2.0, y + slot_h / 2.0)).is_some(), "touching the portrait column");
+        assert!(leaderboard_slot(FHD, (x + 2.0, y + slot_h / 2.0)).is_some(), "the badges keep the hover");
+        assert!(leaderboard_slot(FHD, (x + w + 2.0, y + slot_h / 2.0)).is_none());
+        assert!(w > 10.0 && (h - slot_h * 8.0).abs() < 1.0);
+        let v = |r: &[&str]| r.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let boards = [v(&["UNDEAD"]), v(&["UNDEAD"]), v(&["BEAST"]), v(&["ALL"]), v(&["UNDEAD", "BEAST"])];
+        assert_eq!(main_tribe(boards.iter().map(Vec::as_slice)), Some(("UNDEAD".into(), 3)));
+        assert_eq!(main_tribe([v(&["BEAST"])].iter().map(Vec::as_slice)), None);
+        assert!(badges_geometry((0.0, 0.0, 0.0, 0.0)).is_none());
+    }
 
     #[test]
     fn slots_of_a_full_hd_game() {

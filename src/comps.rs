@@ -116,8 +116,8 @@ pub fn match_comps<'k>(
     results.into_iter().filter(|m| !m.have.is_empty() && m.confidence >= min_confidence).take(top).collect()
 }
 
-/// Average place of the comp: my hero's if it is one of the comp's best heroes, else the comp's
-/// (9 without stats).
+/// Average place of the comp: my hero's if it is one of the comp's best heroes, else the comp's;
+/// 9 without stats (a guessed tier doesn't count: it only shows in the tier list, see `comp_tier`).
 pub fn comp_avg(k: &Knowledge, comp: &Comp, hero: Option<&str>) -> f64 {
     hero.and_then(|h| k.hero_comps.get(&comp.id).and_then(|t| t.get(h)))
         .map(|(avg, _)| *avg)
@@ -125,14 +125,25 @@ pub fn comp_avg(k: &Knowledge, comp: &Comp, hero: Option<&str>) -> f64 {
         .unwrap_or(9.0)
 }
 
+/// Is the comp's place only a guess (no numbers for it, nor for my hero with it)?
+pub fn comp_guessed(k: &Knowledge, comp: &Comp, hero: Option<&str>) -> bool {
+    let hero_number = hero.is_some_and(|h| k.hero_comps.get(&comp.id).is_some_and(|t| t.contains_key(h)));
+    !hero_number && comp.stats.avg.is_none() && comp.stats.guess_avg().is_some()
+}
+
 /// Tier list: adjusted average place (my hero, my rules) -> letter. A 3-point prefer_if rule (= one
 /// core card) gains 0.15 place; avoid_if loses as much.
 pub const TIERS: [(&str, f64); 5] = [("S", 3.30), ("A", 3.50), ("B", 3.70), ("C", 3.90), ("D", 99.0)];
 pub const RULE_PLACE: f64 = 0.05;
 
-/// (letter, adjusted place) of the comp in this lobby; ("?", 9) without stats.
+/// (letter, adjusted place) of the comp in this lobby; without numbers its guessed tier (see
+/// `comp_guessed`), else ("?", 9).
 pub fn comp_tier(k: &Knowledge, comp: &Comp, hero: Option<&str>, bonus: f64) -> (&'static str, f64) {
-    let avg = ((comp_avg(k, comp, hero) - RULE_PLACE * bonus) * 1e6).round() / 1e6; // 3.45 - 0.15 = 3.3
+    let mut avg = comp_avg(k, comp, hero);
+    if avg >= 9.0 {
+        avg = comp.stats.guess_avg().unwrap_or(9.0);
+    }
+    let avg = ((avg - RULE_PLACE * bonus) * 1e6).round() / 1e6; // 3.45 - 0.15 = 3.3
     if avg >= 9.0 {
         return ("?", avg);
     }

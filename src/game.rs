@@ -248,6 +248,8 @@ pub struct Game {
     fight: Option<Fight>,
     /// PLAYER_ID -> (attack, health) of their Deity the last time it was seen.
     pub deity_seen: HashMap<i64, (i64, i64)>,
+    /// PLAYER_ID -> [(turn, tavern tier)], one entry per change of the hero's PLAYER_TECH_LEVEL.
+    pub tier_history: HashMap<i64, Vec<(i64, i64)>>,
     bonus_tags: HashMap<&'static str, i64>,
     /// Turn -> number of actions (buy, sell, play, roll, level, hero power...).
     pub actions_by_turn: HashMap<i64, i64>,
@@ -334,6 +336,7 @@ impl Game {
     fn on_tag(&mut self, eid: i64, tag: &str) {
         let Some(ent) = self.entity(eid) else { return };
         let controller = ent.opt_int("CONTROLLER");
+        let player_id = ent.opt_int("PLAYER_ID");
         let int_value = ent.int(tag);
         let conceded = ent.is(tag, "CONCEDED");
         if tag.starts_with("BACON_SUBSET_") {
@@ -344,6 +347,15 @@ impl Game {
                 let mine = controller == Some(me) || self.player(me).is_some_and(|p| p.entity_id == eid);
                 if mine {
                     self.bonus_tags.insert(bonus, int_value);
+                }
+            }
+        }
+        if tag == "PLAYER_TECH_LEVEL" && int_value > 0 {
+            if let Some(pid) = player_id {
+                let turn = self.turn().max(1);
+                let h = self.tier_history.entry(pid).or_default();
+                if h.last().is_none_or(|(_, t)| *t != int_value) {
+                    h.push((turn, int_value));
                 }
             }
         }
@@ -649,6 +661,18 @@ impl Game {
     pub fn in_combat(&self) -> bool {
         let t = self.game_entity().map(|g| g.int("TURN")).unwrap_or(0);
         t > 0 && t % 2 == 0
+    }
+
+    /// Chronum left while I am in the Timewarped Tavern (turns 6 and 9; it then shows as my resources).
+    pub fn my_chronum(&self) -> Option<i64> {
+        if !self
+            .game_entity()
+            .is_some_and(|g| g.truthy("BACON_ALT_TAVERN_IN_PROGRESS"))
+        {
+            return None;
+        }
+        let me = self.player_entity(self.local_player_id())?;
+        Some((me.int("RESOURCES") - me.int("RESOURCES_USED")).max(0))
     }
 
     pub fn my_hero(&self) -> Option<&Entity> {

@@ -1,0 +1,212 @@
+# Cards of the Timewarped Tavern this season (names as in HearthstoneJSON's cards.json), from the patch
+# notes. Season 15, patch 37.2 (2026-12-01). Edit after a patch that changes the Timewarped pool, then run
+# tools/make_timewarped.py.
+
+[minor]
+Power of Al'Akir
+Power of Buttons
+Power of Clocksworth
+Power of Elise
+Power of George
+Power of Guff
+Power of Murozond
+Power of Shudderwock
+Power of Snake Eyes
+Power of Sylvanas
+Power of Teron
+Power of Zephrys
+Power of Zerek
+Power of the Lich King
+Timewarped Acolyte
+Timewarped Alleycat
+Timewarped Amalgam of the Deep
+Timewarped Annoy-o-Tron
+Timewarped Assistant
+Timewarped Avalanche Caller
+Timewarped Bassgill
+Timewarped Beanstalk
+Timewarped Big Winner!
+Timewarped Boar
+Timewarped Botani
+Timewarped Breakout
+Timewarped Busker
+Timewarped Chimera
+Timewarped Clan Trainer
+Timewarped Contortionist
+Timewarped Copter
+Timewarped Cub
+Timewarped Cutlassier
+Timewarped Deathswarmer
+Timewarped Devourer
+Timewarped Duke
+Timewarped Elise
+Timewarped Evolving Tavern
+Timewarped Festergut
+Timewarped Fruit Vendor
+Timewarped Geomancer
+Timewarped Graverobber
+Timewarped Greenskeeper
+Timewarped Henchman
+Timewarped Holmes
+Timewarped Hyena
+Timewarped Investment
+Timewarped Jazzer
+Timewarped Kil'rek
+Timewarped Lasso
+Timewarped Lei
+Timewarped Lubber
+Timewarped Morchie
+Timewarped Mothership
+Timewarped Muscle-o-Tron
+Timewarped Mycologist
+Timewarped Necromancer
+Timewarped Nellie's Ship
+Timewarped New Recruit
+Timewarped Outpourer
+Timewarped Pagle
+Timewarped Picky Eater
+Timewarped Piggy Bank
+Timewarped Pillager
+Timewarped Piper
+Timewarped Prophet of the Boar
+Timewarped Ragnaros
+Timewarped Recyclebot
+Timewarped Recycler
+Timewarped Reflector
+Timewarped Reverber Drake
+Timewarped Rewinder
+Timewarped Rot
+Timewarped Rylak
+Timewarped Sailor
+Timewarped Saurolisk
+Timewarped Scourfin
+Timewarped Scrapsmith
+Timewarped Scroll
+Timewarped Sellemental
+Timewarped Sensei
+Timewarped Shadowdancer
+Timewarped Skipper
+Timewarped Snow Elemental
+Timewarped Soldier
+Timewarped Sr. Scout
+Timewarped Telescope
+Timewarped Tipper
+Timewarped Trainee
+Timewarped Traveler
+Timewarped Traverser
+Timewarped Tumor
+Timewarped Vaelastrasz
+Timewarped Whelp Smuggler
+Timewarped Willbreaker
+Timewarped Winner
+Timewarped Zerus
+
+[major]
+Timewarped Amalgadon
+Timewarped Anub'arak
+Timewarped Archimonde
+Timewarped Armor Stash
+Timewarped Astrogill
+Timewarped B.A.N.A.N.A.S.
+Timewarped Ball of Minions
+Timewarped Bandit
+Timewarped Behemoth
+Timewarped Bloodbinder
+Timewarped Bonker
+Timewarped Bronze Gatekeeper
+Timewarped Bubblebot
+Timewarped Cage Gnawer
+Timewarped Caretaker
+Timewarped Centurion
+Timewarped Chameleon
+Timewarped Chef's Choice
+Timewarped Clunker
+Timewarped Collector
+Timewarped Concierge
+Timewarped Converter
+Timewarped Corpse
+Timewarped Deliverer
+Timewarped Endurer
+Timewarped Engineer
+Timewarped Evolution
+Timewarped Eye of Go'rath
+Timewarped Flat Tusk
+Timewarped Fuel
+Timewarped Future Fighter
+Timewarped Gem Smuggler
+Timewarped Gemsplitter
+Timewarped Ghoul-acabra
+Timewarped Glowscale
+Timewarped Goldenizer
+Timewarped Goldrinn
+Timewarped Hag
+Timewarped Hardlight
+Timewarped Hawkstrider
+Timewarped Huhuran
+Timewarped Immortal
+Timewarped Imp-filtrator
+Timewarped Interpreter
+Timewarped Jungle King
+Timewarped K'Thir
+Timewarped Kil'jaeden
+Timewarped Lil' Quilboar
+Timewarped Looter
+Timewarped Master Thief
+Timewarped Mecherel
+Timewarped Mirror Mage
+Timewarped Molten Rock
+Timewarped Mosher
+Timewarped Mount
+Timewarped Mrrrglr
+Timewarped Murk-Eye
+Timewarped Murky
+Timewarped Murozond
+Timewarped Mystic
+Timewarped Mythrax
+Timewarped Nalaa
+Timewarped Nether Construct
+Timewarped Nightmare
+Timewarped Nomi
+Timewarped On the House
+Timewarped Overfiend
+Timewarped Painter
+Timewarped Peggy
+Timewarped Phalanx
+Timewarped Plunderer
+Timewarped Poet
+Timewarped Prismscale
+Timewarped Raider
+Timewarped Rat in a Cage
+Timewarped Replicator
+Timewarped Revelation
+Timewarped Rite of Atrocity
+Timewarped Ritual
+Timewarped Sabercat
+Timewarped Sanctifier
+Timewarped Scout
+Timewarped Sea Glass
+Timewarped Secrecy
+Timewarped Sergeant
+Timewarped Shivarra
+Timewarped Slinger
+Timewarped Spawn of N'Zoth
+Timewarped Squallfin
+Timewarped Stormcloud
+Timewarped Story
+Timewarped Strike Oil
+Timewarped Substrate
+Timewarped Summoner
+Timewarped Sweet Tooth
+Timewarped Tamuzo
+Timewarped Terrorguard
+Timewarped Thief
+Timewarped Thunder Knight
+Timewarped Tickatus
+Timewarped Tide Razor
+Timewarped Tour Group
+Timewarped Trumpeter
+Timewarped Voidpriest
+Timewarped Wallow
+Timewarped Wargear
+Timewarped Warghoul
+Timewarped Wisdomball

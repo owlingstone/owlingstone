@@ -32,12 +32,21 @@ const UNKNOWN_HERO_AVG: f64 = 4.5;
 const UNAFFORDABLE: f64 = 1.0;
 /// Points per tier for a Tavern spell without other data.
 const SPELL_TIER_POINTS: f64 = 0.4;
+/// Timewarped Tavern: points for each place better than an average Timewarped buy (Firestone stats).
+const TIMEWARP_POINTS_PER_PLACE: f64 = 4.0;
+/// Average place of the players who buy a Timewarped card, and how many games small samples lean on it.
+const TIMEWARP_PRIOR_AVG: f64 = 3.6;
+const TIMEWARP_PRIOR_GAMES: f64 = 300.0;
+/// Card id of the Timewarped Tavern (the source of its choices).
+pub const TIMEWARP_SOURCE: &str = "BG34_BlackMarket";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
     Hero,
     Trinket,
     Discover,
+    /// Timewarped Tavern (turns 6 and 9, paid with Chronum).
+    Timewarp,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -264,6 +273,76 @@ pub fn for_discover(
         None => "Discover".into(),
     };
     finish(Kind::Discover, title, opts, sure)
+}
+
+/// The Timewarped Tavern (turns 6 and 9): the cards on offer, ranked like a Discover (comp, stats, next
+/// fight) plus how the players who bought each card placed (data/timewarped.yaml, Firestone).
+#[allow(clippy::too_many_arguments)]
+pub fn for_timewarp(
+    k: &Knowledge,
+    options: &[Arc<Card>],
+    board: &[Arc<Card>],
+    hand: &[Arc<Card>],
+    owned: &[Arc<Card>],
+    targets: &[(&Comp, f64)],
+    fights: Option<&OptionFights>,
+    turn: i64,
+    tier: i64,
+    chronum: Option<i64>,
+) -> Option<ChoiceAdvice> {
+    let comp_picks = advice::shop_advice(options, owned, targets);
+    let team: Vec<Arc<Card>> = board.iter().chain(hand).cloned().collect();
+    let mut sure = false;
+    let mut scored: Vec<(f64, OptionAdvice)> = Vec::new();
+    for (i, card) in options.iter().enumerate() {
+        let (mut v, mut why, known) = option_points(
+            k,
+            card,
+            i,
+            comp_picks.iter().find(|p| p.card.id == card.id),
+            &team,
+            fights,
+            turn,
+            tier,
+        );
+        sure |= known;
+        let stat = k.timewarped.get(&card.id);
+        if let Some((avg, games)) = stat.and_then(|t| t.avg.map(|a| (a, t.games))) {
+            sure = true;
+            let shrunk = (avg * games + TIMEWARP_PRIOR_AVG * TIMEWARP_PRIOR_GAMES)
+                / (games + TIMEWARP_PRIOR_GAMES);
+            v += TIMEWARP_POINTS_PER_PLACE * (TIMEWARP_PRIOR_AVG - shrunk);
+            why.retain(|w| w != "no data");
+            why.insert(0, format!("buyers avg {avg:.2} ({games:.0} games)"));
+        }
+        let score = match stat.map(|t| t.cost).filter(|c| *c > 0) {
+            Some(cost) => format!("{cost} Chronum · {v:.1} pts"),
+            None => format!("{v:.1} pts"),
+        };
+        let o = OptionAdvice {
+            card_id: card.id.clone(),
+            name: card.name.clone(),
+            chance: 0.0,
+            score,
+            reasons: why.into_iter().take(3).collect(),
+            best: false,
+        };
+        scored.push((v, o));
+    }
+    let odds = chances(
+        &scored.iter().map(|(v, _)| *v).collect::<Vec<_>>(),
+        POINTS_SPREAD,
+    );
+    let opts: Vec<OptionAdvice> = scored
+        .into_iter()
+        .zip(odds)
+        .map(|((_, o), chance)| OptionAdvice { chance, ..o })
+        .collect();
+    let title = match chronum {
+        Some(n) if n > 0 => format!("Timewarped Tavern · {n} Chronum"),
+        _ => "Timewarped Tavern".into(),
+    };
+    finish(Kind::Timewarp, title, opts, sure)
 }
 
 /// Used by tests and the console: the option names, best first, with their chance.
