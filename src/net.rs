@@ -12,6 +12,7 @@ const ALLOWED: &[&str] = &[
     "https://art.hearthstonejson.com/",
     "https://api.github.com/repos/owlingstone/owlingstone/",
     "https://github.com/owlingstone/owlingstone/releases/download/",
+    "https://github.com/owlingstone/owlingstone/releases/latest/download/",
     "https://owlingstone-api.mimizuku-dawn.workers.dev/",
 ];
 

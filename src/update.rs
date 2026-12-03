@@ -24,6 +24,9 @@ use crate::{net, paths};
 pub const REPO: &str = "owlingstone/owlingstone";
 pub const API_LATEST: &str = "https://api.github.com/repos/owlingstone/owlingstone/releases/latest";
 pub const DOWNLOAD_PREFIX: &str = "https://github.com/owlingstone/owlingstone/releases/download/";
+/// The latest release's signature through the website, when the API refuses (it allows only 60 questions
+/// an hour per internet address, shared by everyone behind the same school or office network).
+pub const WEB_LATEST_SIG: &str = "https://github.com/owlingstone/owlingstone/releases/latest/download/Owlingstone.exe.sig";
 /// The file players download; its version = the tag (v1.2.3).
 pub const ASSET_EXE: &str = "Owlingstone.exe";
 /// Its signature (tools/release_key.py), added to the release after the build.
@@ -77,6 +80,24 @@ pub fn pick_release(release: &Value) -> Option<ReleaseInfo> {
     let digest = exe.get("digest").and_then(Value::as_str).unwrap_or("");
     let digest = digest.strip_prefix("sha256:").map(str::to_lowercase).unwrap_or_default();
     Some(ReleaseInfo { version, url, sig_url, digest, size: exe.get("size").and_then(Value::as_u64).unwrap_or(0) })
+}
+
+/// The version a signature file is for ("version 2.3.0" line), before checking it.
+pub fn sig_version(sig_text: &str) -> Option<String> {
+    let line = sig_text.lines().find_map(|l| l.trim().strip_prefix("version "))?;
+    TAG.captures(&format!("v{line}")).map(|c| c[1].to_string())
+}
+
+/// The latest signed release from the website (no API quota). Ok(None) while it is not signed yet.
+pub fn latest_from_web(get: Get) -> Result<Option<ReleaseInfo>, String> {
+    let sig = match get(WEB_LATEST_SIG, 4096, 20) {
+        Ok(sig) => sig,
+        Err(e) if e.contains("HTTP 404") => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    let version = sig_version(&String::from_utf8_lossy(&sig)).ok_or("malformed signature file")?;
+    let url = |name: &str| format!("{DOWNLOAD_PREFIX}v{version}/{name}");
+    Ok(Some(ReleaseInfo { url: url(ASSET_EXE), sig_url: url(ASSET_SIG), version, digest: String::new(), size: 0 }))
 }
 
 fn is_hex(s: &str, len: usize) -> bool {
@@ -195,8 +216,13 @@ impl Updater {
             std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
         }
         std::fs::write(&self.state_path, serde_json::json!({"checked": now}).to_string()).map_err(|e| e.to_string())?;
-        let latest: Value = serde_json::from_slice(&get(API_LATEST, 1_000_000, 20)?).map_err(|e| e.to_string())?;
-        let Some(info) = pick_release(&latest) else { return Ok(None) };
+        let from_api = get(API_LATEST, 1_000_000, 20).and_then(|b| serde_json::from_slice::<Value>(&b).map_err(|e| e.to_string()));
+        let found = match from_api {
+            Ok(latest) => pick_release(&latest),
+            // API quota used up (HTTP 403/429) or API down: ask the website instead.
+            Err(api) => latest_from_web(get).map_err(|web| format!("{api}; {web}"))?,
+        };
+        let Some(info) = found else { return Ok(None) };
         if !is_newer(&info.version, &self.current) {
             return Ok(None);
         }
@@ -400,6 +426,37 @@ mod tests {
         let get = |url: &str, _: u64, _: u64| f.get(url).cloned().ok_or_else(|| "404".to_string());
         assert!(up.check_once(&get, 1e9).is_err());
         assert!(!up.new_exe().exists());
+    }
+
+    #[test]
+    fn api_quota_used_up_falls_back_to_the_website() {
+        // HTTP 403 from the API (60 questions an hour per address): the website's latest signature still works.
+        let mut up = updater();
+        let new = b"new exe";
+        let mut f = files(release(new, true), sig_file(new, "9.9.9", SEED), new);
+        f.remove(API_LATEST);
+        f.insert(WEB_LATEST_SIG.to_string(), sig_file(new, "9.9.9", SEED).into_bytes());
+        let get = |url: &str, _: u64, _: u64| f.get(url).cloned().ok_or_else(|| format!("{url}: HTTP 403"));
+        let info = up.check_now(&get, 1e9).unwrap().unwrap();
+        assert_eq!((info.version.as_str(), info.url.as_str()), ("9.9.9", EXE_URL));
+        assert_eq!(std::fs::read(up.new_exe()).unwrap(), new);
+    }
+
+    #[test]
+    fn website_fallback_still_needs_our_signature() {
+        let mut up = updater();
+        let f = HashMap::from([
+            (WEB_LATEST_SIG.to_string(), sig_file(b"evil", "9.9.9", [0; 32]).into_bytes()),
+            (SIG_URL.to_string(), sig_file(b"evil", "9.9.9", [0; 32]).into_bytes()),
+            (EXE_URL.to_string(), b"evil".to_vec()),
+        ]);
+        let get = |url: &str, _: u64, _: u64| f.get(url).cloned().ok_or_else(|| format!("{url}: HTTP 403"));
+        assert!(up.check_now(&get, 1e9).is_err());
+        assert!(!up.new_exe().exists());
+        // Not signed yet (404 on the website): no update, no error.
+        let none = |url: &str, _: u64, _: u64| Err(format!("{url}: HTTP {}", if url == API_LATEST { 403 } else { 404 }));
+        assert!(up.check_now(&none, 1e9).unwrap().is_none());
+        assert_eq!(sig_version("owlingstone-release 1\r\nversion 2.3.0\r\n").as_deref(), Some("2.3.0"));
     }
 
     #[test]
