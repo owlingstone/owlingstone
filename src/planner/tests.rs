@@ -228,9 +228,15 @@ fn sell_used_battlecry_and_keep_gold_engines() {
 
 #[test]
 fn hero_curves_file_names_are_real_heroes() {
+    // Real hero cards (or hero powers, see hero_curves.yaml); not only heroes of the current pool, which
+    // heroes.yaml lists: heroes leave and come back between seasons.
     let k = know();
+    let db = cards::test_db();
     for name in k.hero_curves.keys() {
-        assert!(k.heroes.contains_key(name), "{name}");
+        assert!(
+            k.heroes.contains_key(name) || db.by_id.values().any(|c| c.name == *name),
+            "{name}"
+        );
     }
 }
 

@@ -73,7 +73,7 @@ fn board_detection_core_cards_win() {
 #[test]
 fn hand_counts_less_than_board() {
     let k = know();
-    let board = cards_named(&["Hammer Hero", "Defense Mechanism"]);
+    let board = cards_named(&["Surging Sanctifier", "Defense Mechanism"]);
     let hand = cards_named(&[
         "Junk Jouster",
         "Clunker Junker",

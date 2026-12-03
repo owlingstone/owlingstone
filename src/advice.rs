@@ -172,7 +172,7 @@ mod tests {
         let k = know();
         let shield = k.comp("mech-shield").unwrap();
         let shop = cards_named(&[
-            "Hammer Hero",
+            "Surging Sanctifier",
             "Deflect-o-Bot",
             "Annoy-o-Module",
             "Tad",
@@ -186,7 +186,7 @@ mod tests {
             names,
             [
                 "Annoy-o-Module",
-                "Hammer Hero",
+                "Surging Sanctifier",
                 "Deflect-o-Bot",
                 "Wrath Weaver"
             ]
@@ -219,7 +219,11 @@ mod tests {
             ..Default::default()
         };
         // Season start, no comp stats: all the same weight.
-        let early = target_comps(&k, &[], &[], &ctx);
+        let mut k0 = know();
+        for c in k0.comps.iter_mut() {
+            c.stats = Default::default();
+        }
+        let early = target_comps(&k0, &[], &[], &ctx);
         assert!(early.iter().all(|(_, w)| *w == 0.25));
         let mut k2 = know();
         for c in k2.comps.iter_mut() {

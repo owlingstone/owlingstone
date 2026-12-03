@@ -2,6 +2,12 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.3.2
+- Real Season 15 numbers. Comps: 16 of the new comps now have their average place from two days of community games (Firestone), so the tier list and the buy advice use them, no guess needed. Best so far: Aberration Growing Ooze (2.87), Elemental Bonus Keywords (2.90), Undead Catacomb Crasher (2.97) and Dragon End of Turn (3.05). Goldrinn's Blessing Beasts are the weakest (4.48). The other comps keep their theory tier ("Theory tiers" setting) until the community data covers them.
+- Comp cards follow the community's Season 15 comp guides: for example Mech Divine Shield is now built around Surging Sanctifier and Light Generator, Demon shop buffs around Batty Terrorguard and Devilish Distractor. Two new comps: Beast Deathrattles (Goldrinn) and Dragon Evoker with Pirate Bounties. The Nether Drake comp is merged into Dragon End of Turn.
+- Heroes: averages from Season 15 games only (113 heroes, Eternus and Vanessa the Ringleader included). Heroes that left the pool no longer show old numbers.
+- Timewarped Tavern: each card's numbers now come from about 7 times more games (all Season 15 games so far), so the chance of being the best buy is steadier.
+
 ## 2.3.0
 - Up to date with Season 15 "Warped Empire" (patch 37.2, December 1): new cards and texts, about 110 minions out of the pool, Naga still out. The tier list, roll odds and tooltips use the new pool.
 - Timewarped Tavern (turns 6 and 9): the choice strip now shows each Timewarped card's chance to be the best buy, its price in Chronum and how the players who bought it placed (community data, first days of the season). Trinket offers are gone this season, so the "Trinkets next turn" hint is off (Marin and Buttons still show their Trinkets).
