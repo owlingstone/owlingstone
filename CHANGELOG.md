@@ -8,6 +8,9 @@ The app shows the lines of its version after an update. Newest version first.
 - Heroes: averages from Season 15 games only (113 heroes, Eternus and Vanessa the Ringleader included). Heroes that left the pool no longer show old numbers.
 - Timewarped Tavern: each card's numbers now come from about 7 times more games (all Season 15 games so far), so the chance of being the best buy is steadier.
 
+## 2.3.1
+- Update checks work again on busy networks (school, office, shared Wi-Fi): when GitHub refuses with "HTTP 403" because too many people on the same connection asked, the app gets the update from the GitHub website instead. Updates are still only installed with a valid signature.
+
 ## 2.3.0
 - Up to date with Season 15 "Warped Empire" (patch 37.2, December 1): new cards and texts, about 110 minions out of the pool, Naga still out. The tier list, roll odds and tooltips use the new pool.
 - Timewarped Tavern (turns 6 and 9): the choice strip now shows each Timewarped card's chance to be the best buy, its price in Chronum and how the players who bought it placed (community data, first days of the season). Trinket offers are gone this season, so the "Trinkets next turn" hint is off (Marin and Buttons still show their Trinkets).
