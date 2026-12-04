@@ -124,7 +124,13 @@ fn comps_tab(app: &mut App, ui: &mut egui::Ui, s: &Snapshot, hover: &mut Option<
         return;
     }
     // Tier list of the comps of this lobby.
-    let title = if s.sure_races().is_some() { "COMPS IN THIS LOBBY" } else { "COMPS (RACES NOT KNOWN YET: ALL)" };
+    let title = if s.sure_races().is_some() {
+        "COMPS IN THIS LOBBY"
+    } else if s.comp_races().is_some() {
+        "COMPS OF THE TRIBES SEEN SO FAR"
+    } else {
+        "COMPS (RACES NOT KNOWN YET: ALL)"
+    };
     if !draw::section(ui, &format!("{title}  ({})", s.advice.ranked.len()), "comps", &mut app.folded) {
         return;
     }
@@ -734,7 +740,7 @@ fn opponent(app: &mut App, ui: &mut egui::Ui, s: &Snapshot, hover: &mut Option<H
     }
     // The comp of my data this board looks most like (without my rules: it's theirs).
     let k = knowledge::get();
-    let ctx = Ctx { races: s.sure_races().map(<[String]>::to_vec), ..Default::default() };
+    let ctx = Ctx { races: s.comp_races(), ..Default::default() };
     if let Some(m) = comps::match_comps(&k.comps, &board, &[], &[], &ctx, 1, owlingstone::advice::PLAYING_MIN_CONFIDENCE).first() {
         r = r.br().gray("Plays: ").b(&m.comp.name).gray(format!(" ({}%)", m.confidence));
     }

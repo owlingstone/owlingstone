@@ -2,6 +2,9 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.3.5
+- Comps: in a game, only comps of the tribes in your lobby are proposed. Until all 5 tribes have shown up in the shop, the Comps tab now keeps the comps of the tribes seen so far (plus the likely ones of dual-tribe minions) instead of listing every comp. Neutral comps (Eclectic Musician, Menagerie spells) stay available. During the hero pick, when no tribe is known yet, every comp is still listed.
+
 ## 2.3.4
 - Comps now also show the "pro tier" from HSReplay's Season 15 comp tier list (made by top player JeefHS) next to the community average, for example Undead Catacomb Crasher: 2.99 and pro S. The pro tier is shown, not used to rank: the ranking still comes from real games.
 - Comps that HSReplay rates but that have no community numbers yet (Murloc Painter with Gorloc Gardener, Menagerie spells, Eclectic Musician, Dragon Nether Drake) take its tier as their guess. The Nether Drake comp is back. Cards HSReplay lists for a comp are added to its add-ons.
