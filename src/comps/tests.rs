@@ -170,7 +170,7 @@ fn lobby_comps_sorted_by_preference_then_placement() {
 #[test]
 fn race_fit_alone_is_not_a_comp() {
     let k = know();
-    assert!(best(&k, &cards_named(&["Rescue Bot"]), &[], &[], &Ctx::default()).is_empty());
+    assert!(best(&k, &cards_named(&["Cord Puller"]), &[], &[], &Ctx::default()).is_empty());
 }
 
 #[test]

@@ -2,6 +2,11 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.3.4
+- Comps now also show the "pro tier" from HSReplay's Season 15 comp tier list (made by top player JeefHS) next to the community average, for example Undead Catacomb Crasher: 2.99 and pro S. The pro tier is shown, not used to rank: the ranking still comes from real games.
+- Comps that HSReplay rates but that have no community numbers yet (Murloc Painter with Gorloc Gardener, Menagerie spells, Eclectic Musician, Dragon Nether Drake) take its tier as their guess. The Nether Drake comp is back. Cards HSReplay lists for a comp are added to its add-ons.
+- Fresher numbers: comps, heroes and Timewarped cards now count about 3 days of Season 15 games (comps up to 12,000 games each).
+
 ## 2.3.3
 - Board on hover: the hero's Buddy now shows too, last in the window with a teal "Buddy" tag, even before you have fought that player. Heroes added after Buddies left the game have none, so nothing shows for them.
 

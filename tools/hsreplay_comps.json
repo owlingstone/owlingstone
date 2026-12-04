@@ -1,0 +1,228 @@
+{
+ "source": "https://hsreplay.net/battlegrounds/comps/ (tier list by JeefHS), read 2026-12-04; tier 1=S 2=A 3=B 4=C, difficulty 3=easy 2=medium 1=hard; cards are dbfIds",
+ "comps": [
+  {
+   "id": 6,
+   "name": "Undead - Overflow",
+   "tier": 1,
+   "diff": 3,
+   "core": [
+    97408,
+    114379,
+    135238
+   ],
+   "addon": [
+    113156,
+    62230,
+    126955,
+    130298
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Demons - APM Shop Buff",
+   "tier": 1,
+   "diff": 1,
+   "core": [
+    116697,
+    121687,
+    120664,
+    122516,
+    122520
+   ],
+   "addon": [
+    130662,
+    134523,
+    96786,
+    99228
+   ]
+  },
+  {
+   "id": 110,
+   "name": "Murlocs - APM",
+   "tier": 1,
+   "diff": 1,
+   "core": [
+    122281,
+    134555,
+    96786
+   ],
+   "addon": [
+    108922,
+    126641,
+    116178,
+    133026,
+    98948,
+    135473
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Beasts - Goldrinn",
+   "tier": 2,
+   "diff": 2,
+   "core": [
+    97408,
+    98824,
+    130996,
+    59955,
+    62230
+   ],
+   "addon": [
+    132800,
+    70790,
+    98831
+   ]
+  },
+  {
+   "id": 106,
+   "name": "Quilboar - Keyword/End of Turn",
+   "tier": 2,
+   "diff": 3,
+   "core": [
+    101314,
+    116025,
+    122566,
+    130149,
+    136053
+   ],
+   "addon": [
+    134579,
+    98946,
+    130153,
+    80755
+   ]
+  },
+  {
+   "id": 107,
+   "name": "Dragons - Nether Drake",
+   "tier": 2,
+   "diff": 3,
+   "core": [
+    92397,
+    101314,
+    116025
+   ],
+   "addon": [
+    134535,
+    105852
+   ]
+  },
+  {
+   "id": 109,
+   "name": "Aberrations - Ooze",
+   "tier": 2,
+   "diff": 2,
+   "core": [
+    97408,
+    134613,
+    134615,
+    135981,
+    135985
+   ],
+   "addon": [
+    135977,
+    134609,
+    136344
+   ]
+  },
+  {
+   "id": 98,
+   "name": "Menagerie",
+   "tier": 2,
+   "diff": 2,
+   "core": [
+    130298,
+    133329,
+    96786
+   ],
+   "addon": [
+    120299,
+    136110,
+    136125
+   ]
+  },
+  {
+   "id": 108,
+   "name": "Dragons - Dragonstorm",
+   "tier": 3,
+   "diff": 2,
+   "core": [
+    101314,
+    116025,
+    120299,
+    134533,
+    134535
+   ],
+   "addon": [
+    105852
+   ]
+  },
+  {
+   "id": 89,
+   "name": "Pirates - APM Bounties",
+   "tier": 3,
+   "diff": 1,
+   "core": [
+    122516,
+    122520,
+    122921,
+    96786
+   ],
+   "addon": [
+    98889,
+    134577,
+    103676
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Dragons - APM Evoker",
+   "tier": 3,
+   "diff": 1,
+   "core": [
+    108463,
+    120301,
+    122516,
+    122520
+   ],
+   "addon": [
+    96786,
+    95006
+   ]
+  },
+  {
+   "id": 111,
+   "name": "Eclectic Lightfang",
+   "tier": 3,
+   "diff": 3,
+   "core": [
+    101314,
+    116025,
+    136346
+   ],
+   "addon": [
+    99035,
+    135916
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Mechs - Divine Shield",
+   "tier": 3,
+   "diff": 2,
+   "core": [
+    130298,
+    135013,
+    135023,
+    135916,
+    61930
+   ],
+   "addon": [
+    134549,
+    123644,
+    132895
+   ]
+  }
+ ]
+}

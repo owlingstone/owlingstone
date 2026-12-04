@@ -37,6 +37,10 @@ pub struct CompStats {
     /// Theory-crafted tier ("S".."D") while there are no numbers yet (start of a season).
     #[serde(default)]
     pub guess: Option<String>,
+    /// Tier ("S".."D") given by a top player's tier list (HSReplay comps page, by JeefHS). Shown next
+    /// to the numbers; never used for ranking.
+    #[serde(default)]
+    pub expert: Option<String>,
 }
 
 impl CompStats {
@@ -353,9 +357,14 @@ impl Knowledge {
             };
             let core = find(&r.core);
             let addons = find(&r.addons);
-            if let Some(g) = r.stats.as_ref().and_then(|s| s.guess.as_deref()) {
-                if !["S", "A", "B", "C", "D"].contains(&g) {
-                    errors.push(format!("comps.yaml {}: guess '{g}' is not S, A, B, C or D", r.id));
+            for (what, g) in [
+                ("guess", r.stats.as_ref().and_then(|s| s.guess.as_deref())),
+                ("expert", r.stats.as_ref().and_then(|s| s.expert.as_deref())),
+            ] {
+                if let Some(g) = g {
+                    if !["S", "A", "B", "C", "D"].contains(&g) {
+                        errors.push(format!("comps.yaml {}: {what} '{g}' is not S, A, B, C or D", r.id));
+                    }
                 }
             }
             k.comps.push(Comp {
