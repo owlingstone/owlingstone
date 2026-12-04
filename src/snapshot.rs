@@ -190,6 +190,22 @@ impl Snapshot {
         if self.races_complete { self.races.as_deref() } else { None }
     }
 
+    /// Tribes for choosing comps: the lobby's tribes once all are known; before that, the tribes seen
+    /// so far (plus the likely ones of dual-tribe minions), so comps of a tribe that hasn't shown up
+    /// in the shop are not proposed. None before the first shop (hero pick): every comp.
+    pub fn comp_races(&self) -> Option<Vec<String>> {
+        if self.races_complete {
+            return self.races.clone();
+        }
+        let mut races = self.races.clone()?;
+        for r in &self.possible_races {
+            if !races.contains(r) {
+                races.push(r.clone());
+            }
+        }
+        Some(races)
+    }
+
     /// What the header says out of a game: waiting, or what is missing to read the game.
     pub fn waiting_text(&self) -> String {
         match self.log_status {
@@ -432,7 +448,7 @@ fn choice_advice(k: &Knowledge, game: &Game, s: &Snapshot, state: &mut State) ->
 
 fn ctx_of(snap: &Snapshot) -> Ctx {
     Ctx {
-        races: snap.sure_races().map(<[String]>::to_vec),
+        races: snap.comp_races(),
         deity: snap.deity.clone(),
         hero: snap.hero.clone(),
         hero_power: if snap.hero_powers.is_empty() {
@@ -519,7 +535,7 @@ fn make_advice(k: &Knowledge, s: &Snapshot, plan: Option<Arc<Plan>>, state: &mut
             let hero_best = s
                 .hero
                 .as_deref()
-                .map(|h| comps::hero_best_comps(k, h, races, 2).into_iter().map(|(c, a, g)| (c.id.clone(), a, g)).collect())
+                .map(|h| comps::hero_best_comps(k, h, ctx.races.as_deref(), 2).into_iter().map(|(c, a, g)| (c.id.clone(), a, g)).collect())
                 .unwrap_or_default();
             adv.plan = Some(PlanAdvice { advice, fight: plan, hero_best });
         }
@@ -693,7 +709,21 @@ pub fn run_live(sink: Sink, stop: Arc<AtomicBool>) {
 
 #[cfg(test)]
 mod tests {
-    use super::tiers_by_turn;
+    use super::{tiers_by_turn, Snapshot};
+
+    #[test]
+    fn comps_follow_the_tribes_seen_so_far() {
+        let v = |l: &[&str]| l.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let mut s = Snapshot::default();
+        assert_eq!(s.comp_races(), None); // hero pick: every comp
+        s.races = Some(v(&["BEAST", "UNDEAD"]));
+        s.possible_races = v(&["DEMON", "DRAGON"]);
+        assert_eq!(s.comp_races(), Some(v(&["BEAST", "UNDEAD", "DEMON", "DRAGON"])));
+        s.races = Some(v(&["BEAST", "UNDEAD", "MURLOC", "PIRATE", "MECHANICAL"]));
+        s.races_complete = true;
+        s.possible_races = vec![];
+        assert_eq!(s.comp_races(), s.races);
+    }
 
     #[test]
     fn tier_each_turn_from_the_changes() {
