@@ -25,7 +25,9 @@
 # does (or a few days later) for cleaner, bigger samples.
 # Comps without a Firestone definition keep a theory-crafted tier (`guess`, shown as a guess in the app,
 # only with the "Theory tiers" setting), from the first Season 15 guides (https://bg-lab.jp/en/tier-list?season=15)
-# and the card texts. dragon-nether is gone: Firestone files those boards under Dragon End of Turn.
+# and the card texts. Firestone files Nether Drake boards under Dragon End of Turn, so dragon-nether has no numbers of its own.
+# Pro tiers (`expert`): HSReplay's comp tier list by the top player JeefHS (tools/apply_hsreplay.py), shown
+# next to the numbers, never used to rank; a comp without numbers takes it as its guess.
 # A test checks that each card name exists in the current Solo pool (no Duos, no rotated-out tribe).
 
 # ---------------------------------------------------------------- Aberrations
@@ -38,7 +40,7 @@
   when_to_commit: Ominous Ooze with a way to trigger its Deathrattle (Monstrous Macaw, Titus Rivendare).
   how_to_play: Collect Growing Oozes (Sickly Ooze early, Ominous Ooze later) and discard them to grow your minions and Deity. Keep Ominous Ooze your left-most Deathrattle so Macaw's Rally hits it; Shadowfiend turns discards into gold.
   scaling: "Each Growing Ooze discarded makes the next ones bigger, so the comp gets stronger every turn you keep feeding it; golden Ominous Ooze and Titus push it into late game."
-  stats: {avg: 2.87, games: 5520}
+  stats: {avg: 2.87, games: 8680, expert: A}
 
 - id: aberration-discard
   name: Aberration Discard
@@ -72,7 +74,7 @@
   when_to_commit: Great Direwolf or Ribbiting Magician with Goldrinn's Blessings coming (Great Wolf Cub, Sewer Lord).
   how_to_play: Goldrinn's Blessing buffs your Beasts for the whole game, wherever they are; Ribbiting Magician and Great Direwolf keep giving Blessings, Sewer Lord and Banana Slamma add bodies to buff. Shoalfin Mystic and Intrepid Botanist help find the spells.
   scaling: "Goldrinn's Blessing stacks for the whole game, so each copy makes every later Beast stronger. Slow start, very high late-game ceiling."
-  stats: {avg: 4.48, games: 3750}
+  stats: {avg: 4.50, games: 5770}
 
 - id: beast-goldrinn-deathrattle
   name: Beast Deathrattles (Goldrinn)
@@ -83,7 +85,7 @@
   when_to_commit: Goldrinn with Titus Rivendare or Monstrous Macaw to fire its Deathrattle more than once.
   how_to_play: "Goldrinn's Deathrattle buffs all your Beasts; Titus and Macaw repeat it, Sewer Lord and Banana Slamma fill the board with Beasts to buff. Keep Goldrinn on the left so Macaw hits it."
   scaling: "Big swings inside each fight rather than permanent stats: strong once golden Goldrinn or Titus is in, weaker against comps that keep growing every turn."
-  stats: {avg: 3.58, games: 2970}
+  stats: {avg: 3.58, games: 4420, expert: A}
 
 - id: beast-leviathan
   name: Beast Summons (Leviathan)
@@ -117,18 +119,18 @@
   when_to_commit: Tichondrius, ideally found early, with Wrath Weaver and Soul Rewinder.
   how_to_play: Every hit to your hero gives your Demons +2/+2 and Tichondrius improves each turn. Imposing Percussionist with Brann deals damage twice; Soul Rewinder gives the Health back. Triple Tichondrius when you can.
   scaling: "Grows every time your hero takes damage, and Tichondrius improves each turn: the longer the game, the bigger it gets, but it costs a lot of Health."
-  stats: {avg: 3.50, games: 3380, est: true}
+  stats: {avg: 3.64, games: 6120, est: true}
 
 - id: demon-batty
   name: Demon Shop Buffs (Batty Terrorguard)
   races: [DEMON]
   core: [Batty Terrorguard, Devilish Distractor, Imp-lusionist]
-  addons: [Balinda Stonehearth, Brann Bronzebeard, Shadowdancer, Twisted Wrathguard, Ashen Corruptor, Monstrous Macaw, Titus Rivendare, "Malchezaar, Prince of Dance", Imposing Percussionist, Void Pup Trainer, Methodical Madness, Dream Inquisitor]
+  addons: [Balinda Stonehearth, Brann Bronzebeard, Shadowdancer, Twisted Wrathguard, Ashen Corruptor, Monstrous Macaw, Titus Rivendare, "Malchezaar, Prince of Dance", Imposing Percussionist, Void Pup Trainer, Methodical Madness, Dream Inquisitor, Sky Admiral Rogers, Proud Privateer, Nonchalant Napper, Tichondrius]
   difficulty: hard
   when_to_commit: Batty Terrorguard with a way to buff the Tavern (Devilish Distractor, Imp-lusionist, Ashen Corruptor).
   how_to_play: Buff the minions in the Tavern (Devilish Distractor, Ashen Corruptor, Void Pup Trainer), then let Batty Terrorguard and the other Demons eat them. Balinda and Brann double the buffs.
   scaling: "Every spell cast buffs the Tavern and Batty eats the buffed minions, so stats snowball with your spell count. Very strong late with Pirate Bounties for spells."
-  stats: {avg: 3.40, games: 3780}
+  stats: {avg: 3.40, games: 5860, expert: S}
 
 - id: demon-consume
   name: Demon Consume (shop buffs)
@@ -151,7 +153,7 @@
   when_to_commit: Twilight Traverser + Efficient Engineer first; commit fully when Scaled Sovereign shows up.
   how_to_play: Activate Scaled Sovereign to cast Dragonstorm, play a Chromadrake from your hand to refresh it, and cast again. Efficient Engineer triggers Traverser for more Chromadrakes; sell them for gold.
   scaling: "Each Dragonstorm cast buffs your Dragons; refreshing it with Chromadrakes lets you cast it several times a turn. Grows fast once Scaled Sovereign is golden."
-  stats: {avg: 3.05, games: 7920}
+  stats: {avg: 3.08, games: 12170, expert: B}
 
 - id: dragon-murkeye
   name: Dragon Reverber Drake (Murk-Eye)
@@ -164,6 +166,17 @@
   scaling: "Battlecries are repeated every turn, so the board grows a bit each turn for free; Brann and Drakkari double it. Needs Murlocs in the lobby."
   stats: {guess: A}
 
+- id: dragon-nether
+  name: Dragon Nether Drake
+  races: [DRAGON]
+  core: [Nether Drake, Efficient Engineer]
+  addons: [Drakkari Enchanter, Twilight Traverser, Ignition Specialist, Brann Bronzebeard, Draconic Warden, Amber Guardian]
+  difficulty: easy
+  when_to_commit: Nether Drake with Efficient Engineer or Drakkari Enchanter to repeat its End of Turn.
+  how_to_play: Nether Drake gives your Dragons stats every End of Turn; Efficient Engineer and Drakkari Enchanter repeat it. Fill the board with Dragons, Twilight Traverser adds more.
+  scaling: "Permanent stats every turn, doubled by each End of Turn repeat: grows steadily for the whole game."
+  stats: {guess: A, expert: A}
+
 - id: dragon-evoker
   name: Dragon Evoker (Pirate Bounties)
   races: [DRAGON, PIRATE]
@@ -173,7 +186,7 @@
   when_to_commit: Fire-forged Evoker with Sky Admiral Rogers or Proud Privateer feeding it Tavern spells.
   how_to_play: "Every Tavern spell improves Fire-forged Evoker's Start of Combat buff; Pirate Bounties (Rogers, Privateer) give a steady flow of spells. Persistent Poet and Brann make each buff bigger."
   scaling: "Grows with the number of spells cast over the game: slow until the Bounties flow, then strong late."
-  stats: {avg: 3.45, games: 3060}
+  stats: {avg: 3.47, games: 4630, expert: B}
 
 # ---------------------------------------------------------------- Elementals
 - id: elemental-keywords
@@ -185,7 +198,7 @@
   when_to_commit: Desert Duelist with Temple Keeper or Elemental Invocations coming in (Effusive Dancer, Thunder Knight, Command the Elements).
   how_to_play: Every Elemental Invocation cast on an Elemental gives a Bonus Keyword, and each keyword gained gives your minions +6/+6 with Desert Duelist. Keep several different keywords on board for Wave Watcher.
   scaling: "Each keyword gained is +6/+6 to all with Desert Duelist, so it explodes once you can cast several Invocations a turn. Very high ceiling at Tier 6."
-  stats: {avg: 2.90, games: 3980}
+  stats: {avg: 2.99, games: 5510}
 
 - id: elemental-cycle
   name: Elemental Deathrattle (Land Upheaver)
@@ -196,19 +209,19 @@
   when_to_commit: Land Upheaver with Elemental generators (Gentle Djinni, Tavern Tempest) and a Deathrattle doubler (Titus, Monstrous Macaw).
   how_to_play: "Play as many Elementals as you can: Land Upheaver's Deathrattle grows with each one. Titus Rivendare and Monstrous Macaw trigger it more often; Gentle Djinni keeps the Elementals coming."
   scaling: "Scales with the number of Elementals played: Land Upheaver's Deathrattle and Tempest copies get bigger every turn. Needs a lot of gold to play many cards."
-  stats: {avg: 3.12, games: 560}
+  stats: {avg: 3.21, games: 1840}
 
 # ---------------------------------------------------------------- Mechs
 - id: mech-shield
   name: Mech Divine Shield (Surging Sanctifier)
   races: [MECHANICAL]
   core: [Surging Sanctifier, Light Generator, Defense Mechanism]
-  addons: [Deflect-o-Bot, Divine Sparkbot, Kangor's Apprentice, Scrap Scraper, Sin'dorei Straight Shot, Annoy-o-Module, Prosthetic Hand, Bot Launcher, Prototype Builder, Clunker Junker, Sanctify, Hammer Hero]
+  addons: [Deflect-o-Bot, Divine Sparkbot, Kangor's Apprentice, Scrap Scraper, Sin'dorei Straight Shot, Annoy-o-Module, Prosthetic Hand, Bot Launcher, Prototype Builder, Clunker Junker, Sanctify, Hammer Hero, Balinda Stonehearth, Rescue Bot]
   difficulty: medium
   when_to_commit: Surging Sanctifier or Light Generator with a few Divine Shield Mechs.
   how_to_play: Every Divine Shield lost or gained grows the board (Surging Sanctifier, Light Generator, Deflect-o-Bot). Give shields back with Divine Sparkbot and Sanctify; Magnetic cards stack on one big shielded Mech.
   scaling: "Grows inside each fight with every shield lost, and between fights with Magnetize. Good mid-game; late game depends on how many shields you can regain."
-  stats: {avg: 3.63, games: 2740}
+  stats: {avg: 3.65, games: 4000, expert: B}
 
 - id: mech-magnetic
   name: Mech Magnetic (Junk Jouster)
@@ -230,7 +243,7 @@
   when_to_commit: Early Ancestral Automatons with Prototype Builder or Auto Assembler.
   how_to_play: Each Automaton summoned makes every later one bigger, in or out of combat. Prototype Builder summons one each fight with its keywords; Auto Assembler and Titus add more.
   scaling: "Every Automaton summoned makes all later ones bigger, for the whole game. Slow at first, then each fight adds more."
-  stats: {avg: 3.56, games: 1000}
+  stats: {avg: 3.59, games: 1490}
 
 # ---------------------------------------------------------------- Murlocs
 - id: murloc-spells
@@ -242,7 +255,7 @@
   when_to_commit: Bloodfin Scholar with a Tavern spell in hand, or Shamanic Tidecaller.
   how_to_play: "Keep a stat spell left-most in your hand: Bloodfin casts a copy on itself every turn and Squirky makes it bigger. Spells on Murlocs also buff your Murlocs in hand and on board with Tidecaller."
   scaling: "Bloodfin casts a stat spell every turn and the spell keeps getting bigger (Squirky, spell bonuses): steady permanent growth."
-  stats: {avg: 3.41, games: 1600}
+  stats: {avg: 3.42, games: 2660}
 
 - id: murloc-hand
   name: Murloc Hand Buffs
@@ -256,27 +269,27 @@
   stats: {guess: B}
 
 - id: murloc-painter
-  name: Murloc Low-Tier Cards (Painter)
+  name: Murloc Cheap Cards (Painter, Gorloc Gardener)
   races: [MURLOC]
-  core: [Primitive Painter, Hackerfin]
-  addons: [Primalfin Lookout, Tad, Bubble Gunner, Shoalfin Mystic, Gorloc Gardener, Brann Bronzebeard, Young Murk-Eye, Squirky, Gormling Gourmet]
+  core: [Primitive Painter, Gorloc Gardener]
+  addons: [Primalfin Lookout, Tad, Bubble Gunner, Shoalfin Mystic, Gorloc Gardener, Brann Bronzebeard, Young Murk-Eye, Squirky, Gormling Gourmet, Diremuck Forager, Costume Enthusiast, Shamanic Tidecaller, Choral Mrrrglr, Greymist Infiltrator]
   difficulty: medium
-  when_to_commit: Primitive Painter on Tier 6 with cheap cards to play (Tavern spells and Tier 1-3 minions count).
+  when_to_commit: Primitive Painter with Gorloc Gardener and Brann Bronzebeard for a steady flow of gold and cheap cards.
   how_to_play: Each card from Tier 3 or below you play gives your Murlocs +4/+4, so play many small spells and minions each turn. Hackerfin and Bubble Gunner add Bonus Keywords.
   scaling: "+4/+4 to all Murlocs per cheap card played: scales with how many cards you play each turn, so economy is key."
-  stats: {guess: B}
+  stats: {guess: S, expert: S}
 
 # ---------------------------------------------------------------- Pirates
 - id: pirate-bounty
   name: Pirate Bounty
   races: [PIRATE]
   core: [Sky Admiral Rogers, Proud Privateer, Wizened Captain]
-  addons: [Felfire Conjurer, Brann Bronzebeard, Blade Collector, Shipwrecked Rascal, Freedom Fighter, Shoalfin Mystic, Ruthless Pursuer, Intrepid Botanist]
+  addons: [Felfire Conjurer, Brann Bronzebeard, Blade Collector, Shipwrecked Rascal, Freedom Fighter, Shoalfin Mystic, Ruthless Pursuer, Intrepid Botanist, Gunpowder Courier, Timecap'n Hooktail]
   difficulty: hard
   when_to_commit: Sky Admiral Rogers + Proud Privateer.
   how_to_play: Spend gold to get Bounties and cast them twice with Privateer; Wizened Captain gives your Pirates +3/+2 for each one. Put Selfish Bounty on a strong left-most minion.
   scaling: "Every gold spent turns into Bounties and Pirate buffs, so stats grow with your gold: the more gold, the bigger the board."
-  stats: {avg: 3.23, games: 4910, est: true}
+  stats: {avg: 3.16, games: 6940, est: true, expert: B}
 
 - id: pirate-cheap
   name: Pirate Cheap Buys (Freedom Fighter)
@@ -305,12 +318,12 @@
   name: Quilboar Bonus Keywords
   races: [QUILBOAR]
   core: [Voidtouched Geopriestess, Temple Keeper, Earthsong Shaman, Sanguine Refiner]
-  addons: [Redtusk Thornraiser, Brutal Bristlethorn, Drakkari Enchanter, Sanguine Champion, Prickly Piper, Hog Watcher, Dauntless Adventurer, Fearless Foodie, Moon-Bacon Jazzer]
+  addons: [Redtusk Thornraiser, Brutal Bristlethorn, Drakkari Enchanter, Sanguine Champion, Prickly Piper, Hog Watcher, Dauntless Adventurer, Fearless Foodie, Moon-Bacon Jazzer, Efficient Engineer]
   difficulty: medium
   when_to_commit: Temple Keeper (Tier 4) + Voidtouched Geopriestess (Tier 5).
   how_to_play: Each Bonus Keyword gained plays 2 Blood Gems on all your minions (Geopriestess). Temple Keeper gives 2 keywords for free each turn; put them on Earthsong Shaman for more gems at the end of turn.
   scaling: "Each keyword gained = Blood Gems on all minions, and Blood Gems get bigger over the game: grows every turn with Temple Keeper."
-  stats: {avg: 3.07, games: 3580}
+  stats: {avg: 3.12, games: 5380, expert: A}
 
 - id: quilboar-gems
   name: Quilboar Blood Gems
@@ -344,7 +357,7 @@
   when_to_commit: Monstrous Macaw + Wintergrasp Ghoul; fully in once Catacomb Crasher shows up.
   how_to_play: "Keep the board full: every minion that would be summoned with no room gives all your minions +2/+2 for good (Crasher). Scaretaker puts Unholy Ritual on your Undead, Macaw and Titus trigger the Deathrattles again."
   scaling: "Every excess summon is +2/+2 to all for good: the fuller the board and the more Deathrattles, the faster it grows. Highest ceiling of the season so far."
-  stats: {avg: 2.97, games: 7290}
+  stats: {avg: 2.99, games: 11070, expert: S}
 
 - id: undead-attack
   name: Undead Attack (Forsaken Weaver)
@@ -355,7 +368,7 @@
   when_to_commit: Forsaken Weaver with a source of Tavern spells, or Shackled Shade with Deathrattle Undead.
   how_to_play: Forsaken Weaver and Deathly Striker turn Attack buffs into a huge board. With Pirates in the lobby, Pirate Bounties (Sky Admiral Rogers, Proud Privateer) are the best source of buffs.
   scaling: "Undead Attack bonuses last the whole game and apply everywhere (shop, hand), so every spell and death adds up: steady growth to the end."
-  stats: {avg: 3.61, games: 922}
+  stats: {avg: 3.67, games: 1440}
 
 - id: undead-summon
   name: Undead Skeletons (Thundering Abomination)
@@ -370,7 +383,7 @@
 
 # ---------------------------------------------------------------- Any lobby
 - id: neutral-musician
-  name: Eclectic Musician (mixed types)
+  name: Eclectic Musician (End of Turn, mixed types)
   races: []
   core: [Eclectic Musician, Efficient Engineer]
   addons: [Drakkari Enchanter, Wildfire Elemental, Blade Collector, Defense Mechanism, Underrot Infestor, Mantid Queen, Jailbird Juggernaut, Reef Explorer]
@@ -378,15 +391,15 @@
   when_to_commit: Eclectic Musician found early while your first plan looks shaky.
   how_to_play: At the end of each turn Musician gives one minion of each type +3/+3 and improves. Keep many different types on board; Efficient Engineer and Drakkari trigger it again.
   scaling: "Each end of turn gives +3/+3 to one minion of each type and improves: grows every turn, more with many different types. Fits any lobby."
-  stats: {guess: S}
+  stats: {guess: B, expert: B}
 
 - id: neutral-tea-set
-  name: Neutral Tea Set
+  name: Menagerie Spells (Gatekeeper Amalgam)
   races: []
   core: [Gatekeeper Amalgam, Balinda Stonehearth]
-  addons: [Brann Bronzebeard, Felfire Conjurer, Intrepid Botanist, Enchanted Sentinel, Rodeo Performer, Misplaced Tea Set]
+  addons: [Brann Bronzebeard, Felfire Conjurer, Intrepid Botanist, Enchanted Sentinel, Rodeo Performer, Misplaced Tea Set, Ribbiting Magician, Flying Monkey]
   difficulty: medium
   when_to_commit: Gatekeeper Amalgam + Balinda with spell power.
   how_to_play: "Boost Tavern spells (Felfire Conjurer, Botanist, Sentinel) and cast them on Gatekeeper Amalgam: each one also casts Misplaced Tea Set, twice with Balinda."
   scaling: "Each spell on Gatekeeper Amalgam also casts Tea Set, and spell bonuses stack for the game: grows with your spell count."
-  stats: {guess: B}
+  stats: {guess: A, expert: A}

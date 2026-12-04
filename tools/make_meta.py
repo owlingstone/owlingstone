@@ -158,8 +158,11 @@ def main():
             continue
         n, avg, _, pure = comps[arch]
         flag = ", est: true" if est and not pure else ""
-        line = f"stats: {{avg: {avg:.2f}, games: {round_games(n)}{flag}}}"
-        block = re.compile(rf"(- id: {re.escape(cid)}\n(?:  .*\n)*?  )stats: .*")
+        block = re.compile(rf"(- id: {re.escape(cid)}\n(?:  .*\n)*?  )stats: (.*)")
+        found = block.search(text)
+        expert = re.search(r"expert: \w", found.group(2)) if found else None  # kept (tools/apply_hsreplay.py)
+        keep = f", {expert.group(0)}" if expert else ""
+        line = f"stats: {{avg: {avg:.2f}, games: {round_games(n)}{flag}{keep}}}"
         text, k = block.subn(lambda m: m.group(1) + line, text, count=1)
         print(f"  {cid:28} {arch:28} {line}" + ("" if k else "   (comp not found!)"))
     if not DRY:

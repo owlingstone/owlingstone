@@ -470,6 +470,10 @@ fn comp_card(app: &mut App, ui: &mut egui::Ui, comp: &Comp, r: &RankedComp, owne
                 } else if r.guessed {
                     draw::pill(ui, "guess", draw::BORDER, Color32::WHITE);
                 }
+                if let Some(t) = &comp.stats.expert {
+                    draw::pill(ui, &format!("pro {t}"), draw::BORDER, Color32::WHITE)
+                        .on_hover_text("Tier given by a top player (HSReplay comps page, by JeefHS)");
+                }
                 if !comp.difficulty.is_empty() {
                     draw::pill(ui, &comp.difficulty, draw::BORDER, Color32::WHITE);
                 }
@@ -532,6 +536,9 @@ fn comp_texts(ui: &mut egui::Ui, comp: &Comp, verdict: &Verdict, guessed: bool) 
         if games > 0.0 {
             r = sep(r).gray(format!("Avg place {avg:.2} over {} games (community data)", thousands(games as i64)));
         }
+    }
+    if let Some(t) = &comp.stats.expert {
+        r = sep(r).gray(format!("Pro tier {t}: the tier a top player gives it (HSReplay comps page, by JeefHS)."));
     }
     if guessed {
         if let Some(g) = &comp.stats.guess {

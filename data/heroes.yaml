@@ -1,120 +1,121 @@
 # Average place of each hero (lower = better).
 #
-# Source: Firestone hero stats (all ranks), Season 15 (patch 37.2) games, read on 2026-12-03 by
+# Source: Firestone hero stats (all ranks), Season 15 (patch 37.2) games, read on 2026-12-04 by
 # tools/make_meta.py; estimated: Firestone doesn't list patch 37.2 yet, so last season's games were taken out of its
 # 3-day numbers (see tools/make_meta.py). Names are those of cards.json (a test checks it).
 # Heroes under 100 games are left out (shown without a number).
 
-King Mukla: {avg: 2.75, games: 133}
-"Drest'agath": {avg: 3.25, games: 696}
-Cariel Roame: {avg: 3.33, games: 972}
-"C'Thun": {avg: 3.38, games: 478}
-"Thorim, Stormlord": {avg: 3.43, games: 1720}
-Jandice Barov: {avg: 3.49, games: 212}
-Infinite Toki: {avg: 3.60, games: 663}
-Rokara: {avg: 3.61, games: 276}
-"Yogg-Saron, Hope's End": {avg: 3.61, games: 975}
-A. F. Kay: {avg: 3.63, games: 1710}
-"Dancin' Deryl": {avg: 3.64, games: 705}
-Artanis: {avg: 3.67, games: 171}
-Patchwerk: {avg: 3.67, games: 1120}
-Nozdormu: {avg: 3.68, games: 461}
-Overlord Saurfang: {avg: 3.69, games: 337}
-Tickatus: {avg: 3.71, games: 965}
-Nightmare Lord Xavius: {avg: 3.71, games: 1630}
-"Loh, the Living Legend": {avg: 3.72, games: 1020}
-Mutanus the Devourer: {avg: 3.72, games: 805}
-"Kith'ix": {avg: 3.73, games: 341}
-"Murozond, Unbounded": {avg: 3.74, games: 2040}
-Shudderwock: {avg: 3.75, games: 986}
-Millificent Manastorm: {avg: 3.75, games: 383}
-Scabbs Cutterbutter: {avg: 3.75, games: 796}
-Sir Finley Mrrgglton: {avg: 3.76, games: 1250}
-"E.T.C., Band Manager": {avg: 3.76, games: 824}
-"Al'Akir": {avg: 3.77, games: 923}
-"Lich Baz'hial": {avg: 3.77, games: 229}
-"Inge, the Iron Hymn": {avg: 3.77, games: 610}
-Queen Wagtoggle: {avg: 3.78, games: 449}
-Jim Raynor: {avg: 3.79, games: 148}
-"Tras'tath, Soul Parasite": {avg: 3.79, games: 1840}
-Captain Hooktusk: {avg: 3.80, games: 603}
-Eternus: {avg: 3.81, games: 9510}
-Farseer Nobundo: {avg: 3.82, games: 559}
-Master Nguyen: {avg: 3.82, games: 1500}
-Captain Eudora: {avg: 3.83, games: 952}
-Mister Clocksworth: {avg: 3.84, games: 1120}
-Maiev Shadowsong: {avg: 3.84, games: 294}
-Trade Prince Gallywix: {avg: 3.84, games: 417}
-Vanessa the Ringleader: {avg: 3.85, games: 7340}
-Exarch Othaar: {avg: 3.85, games: 555}
-The Rat King: {avg: 3.86, games: 542}
-Galakrond: {avg: 3.86, games: 1040}
-Morchie: {avg: 3.87, games: 2120}
-Sylvanas Windrunner: {avg: 3.87, games: 731}
-Deathwing: {avg: 3.88, games: 439}
-Silas Darkmoon: {avg: 3.88, games: 728}
-Fungalmancer Flurgl: {avg: 3.88, games: 164}
-Enhance-o Mechano: {avg: 3.91, games: 632}
-Sire Denathrius: {avg: 3.92, games: 1450}
-Tavish Stormpike: {avg: 3.92, games: 631}
-The Lich King: {avg: 3.92, games: 899}
-Ysera: {avg: 3.92, games: 577}
-The Curator: {avg: 3.93, games: 550}
-Death Speaker Blackthorn: {avg: 3.93, games: 233}
-Rakanishu: {avg: 3.93, games: 626}
-Illidan Stormrage: {avg: 3.94, games: 513}
-Tess Greymane: {avg: 3.94, games: 887}
-Time Twister Chromie: {avg: 3.95, games: 466}
-Cookie the Cook: {avg: 3.95, games: 548}
-Marin the Manager: {avg: 3.96, games: 1690}
-Chenvaala: {avg: 3.96, games: 370}
-Snake Eyes: {avg: 3.96, games: 988}
-"Vol'jin": {avg: 3.96, games: 594}
-Varden Dawngrasp: {avg: 3.97, games: 557}
-"Doctor Holli'dae": {avg: 3.97, games: 459}
-Arch-Villain Rafaam: {avg: 3.98, games: 261}
-Buttons: {avg: 3.99, games: 1800}
-Ambassador Faelin: {avg: 4.00, games: 1180}
-"Cap'n Hoggarr": {avg: 4.00, games: 389}
-Elise Starseeker: {avg: 4.01, games: 429}
-Patches the Pirate: {avg: 4.02, games: 439}
-Ini Stormcoil: {avg: 4.02, games: 247}
-George the Fallen: {avg: 4.02, games: 725}
-"Tae'thelan Bloodwatcher": {avg: 4.03, games: 373}
-Dinotamer Brann: {avg: 4.03, games: 1010}
-"Genn, Worgen King": {avg: 4.03, games: 1300}
-Sneed: {avg: 4.04, games: 319}
-Mr. Bigglesworth: {avg: 4.05, games: 608}
-"Zerek, Master Cloner": {avg: 4.05, games: 1110}
-Teron Gorefiend: {avg: 4.06, games: 780}
-The Great Akazamzarak: {avg: 4.07, games: 811}
-Xyrella: {avg: 4.07, games: 483}
-"N'Zoth": {avg: 4.08, games: 463}
-Alexstrasza: {avg: 4.08, games: 647}
-"Bru'kan": {avg: 4.09, games: 438}
-Malygos: {avg: 4.09, games: 443}
-"Y'Shaarj": {avg: 4.10, games: 637}
-"Zephrys, the Great": {avg: 4.10, games: 334}
-Murloc Holmes: {avg: 4.11, games: 623}
-"Kael'thas Sunstrider": {avg: 4.11, games: 497}
-The Jailer: {avg: 4.14, games: 462}
-Guff Runetotem: {avg: 4.14, games: 528}
-Vanndar Stormpike: {avg: 4.15, games: 865}
-Lord Barov: {avg: 4.15, games: 410}
-Greybough: {avg: 4.15, games: 243}
-Professor Putricide: {avg: 4.16, games: 202}
-Pyramad: {avg: 4.16, games: 214}
-Aranna Starseeker: {avg: 4.19, games: 502}
-Rock Master Voone: {avg: 4.20, games: 865}
-Lord Jaraxxus: {avg: 4.23, games: 786}
-Galewing: {avg: 4.24, games: 616}
-Ozumat: {avg: 4.25, games: 201}
-"Drek'Thar": {avg: 4.25, games: 870}
-Forest Warden Omu: {avg: 4.26, games: 694}
-Heistbaron Togwaggle: {avg: 4.29, games: 349}
-Ragnaros the Firelord: {avg: 4.35, games: 188}
-Kurtrus Ashfallen: {avg: 4.46, games: 316}
-Onyxia: {avg: 4.50, games: 296}
-"Skycap'n Kragg": {avg: 4.51, games: 524}
-Reno Jackson: {avg: 4.56, games: 1240}
-Forest Lord Cenarius: {avg: 4.70, games: 1080}
+"Drest'agath": {avg: 3.32, games: 1460}
+"C'Thun": {avg: 3.48, games: 851}
+Cariel Roame: {avg: 3.51, games: 1990}
+"Thorim, Stormlord": {avg: 3.56, games: 3570}
+King Mukla: {avg: 3.58, games: 549}
+Patchwerk: {avg: 3.70, games: 2410}
+Nightmare Lord Xavius: {avg: 3.71, games: 3590}
+"Dancin' Deryl": {avg: 3.73, games: 1480}
+A. F. Kay: {avg: 3.73, games: 3550}
+"Yogg-Saron, Hope's End": {avg: 3.73, games: 2080}
+"Al'Akir": {avg: 3.77, games: 2020}
+Queen Wagtoggle: {avg: 3.78, games: 935}
+Sindragosa: {avg: 3.79, games: 450}
+"Murozond, Unbounded": {avg: 3.79, games: 3360}
+Mutanus the Devourer: {avg: 3.79, games: 1730}
+"Tras'tath, Soul Parasite": {avg: 3.79, games: 3880}
+"Loh, the Living Legend": {avg: 3.80, games: 2190}
+"Kith'ix": {avg: 3.80, games: 759}
+Captain Hooktusk: {avg: 3.80, games: 1210}
+Millificent Manastorm: {avg: 3.81, games: 751}
+"Inge, the Iron Hymn": {avg: 3.82, games: 1290}
+Eternus: {avg: 3.82, games: 13380}
+Rokara: {avg: 3.83, games: 691}
+Infinite Toki: {avg: 3.83, games: 1420}
+Illidan Stormrage: {avg: 3.83, games: 1120}
+Captain Eudora: {avg: 3.83, games: 2090}
+Jandice Barov: {avg: 3.83, games: 476}
+Morchie: {avg: 3.84, games: 3480}
+Vanessa the Ringleader: {avg: 3.84, games: 10170}
+Sir Finley Mrrgglton: {avg: 3.86, games: 2710}
+Tickatus: {avg: 3.86, games: 2030}
+Overlord Saurfang: {avg: 3.86, games: 752}
+Ysera: {avg: 3.86, games: 1110}
+"E.T.C., Band Manager": {avg: 3.87, games: 1580}
+Marin the Manager: {avg: 3.88, games: 3640}
+"Vol'jin": {avg: 3.89, games: 1230}
+Sylvanas Windrunner: {avg: 3.89, games: 1480}
+Rakanishu: {avg: 3.89, games: 1240}
+Shudderwock: {avg: 3.89, games: 2050}
+Nozdormu: {avg: 3.89, games: 891}
+Scabbs Cutterbutter: {avg: 3.89, games: 1600}
+Tavish Stormpike: {avg: 3.89, games: 1470}
+Galakrond: {avg: 3.89, games: 2310}
+Buttons: {avg: 3.90, games: 3810}
+The Lich King: {avg: 3.90, games: 1720}
+Master Nguyen: {avg: 3.90, games: 3050}
+Exarch Othaar: {avg: 3.90, games: 1200}
+Silas Darkmoon: {avg: 3.90, games: 1590}
+Farseer Nobundo: {avg: 3.91, games: 1180}
+"Cap'n Hoggarr": {avg: 3.91, games: 800}
+Mister Clocksworth: {avg: 3.92, games: 2470}
+The Curator: {avg: 3.92, games: 990}
+Enhance-o Mechano: {avg: 3.93, games: 1510}
+"Bru'kan": {avg: 3.95, games: 938}
+Ini Stormcoil: {avg: 3.96, games: 581}
+Deathwing: {avg: 3.96, games: 904}
+Teron Gorefiend: {avg: 3.96, games: 1440}
+The Rat King: {avg: 3.97, games: 1040}
+George the Fallen: {avg: 3.97, games: 1650}
+"Lich Baz'hial": {avg: 3.98, games: 486}
+Maiev Shadowsong: {avg: 3.99, games: 665}
+Ambassador Faelin: {avg: 3.99, games: 2590}
+Snake Eyes: {avg: 3.99, games: 2080}
+Varden Dawngrasp: {avg: 4.00, games: 1170}
+Arch-Villain Rafaam: {avg: 4.00, games: 498}
+"Doctor Holli'dae": {avg: 4.00, games: 972}
+Trade Prince Gallywix: {avg: 4.00, games: 888}
+Artanis: {avg: 4.00, games: 378}
+The Great Akazamzarak: {avg: 4.00, games: 1660}
+"Tae'thelan Bloodwatcher": {avg: 4.00, games: 774}
+Mr. Bigglesworth: {avg: 4.01, games: 1250}
+Malygos: {avg: 4.01, games: 1020}
+Sire Denathrius: {avg: 4.01, games: 3240}
+Patches the Pirate: {avg: 4.02, games: 921}
+Chenvaala: {avg: 4.02, games: 842}
+Murloc Holmes: {avg: 4.03, games: 1380}
+Elise Starseeker: {avg: 4.03, games: 914}
+Time Twister Chromie: {avg: 4.03, games: 1010}
+Alexstrasza: {avg: 4.04, games: 1280}
+Death Speaker Blackthorn: {avg: 4.04, games: 622}
+Dinotamer Brann: {avg: 4.04, games: 2170}
+Cookie the Cook: {avg: 4.04, games: 1130}
+"Y'Shaarj": {avg: 4.05, games: 1320}
+Lord Jaraxxus: {avg: 4.05, games: 1610}
+Jim Raynor: {avg: 4.05, games: 330}
+"Zephrys, the Great": {avg: 4.06, games: 776}
+Sneed: {avg: 4.06, games: 685}
+"Kael'thas Sunstrider": {avg: 4.07, games: 1050}
+"Drek'Thar": {avg: 4.08, games: 1870}
+Rock Master Voone: {avg: 4.08, games: 1770}
+"N'Zoth": {avg: 4.08, games: 845}
+"Genn, Worgen King": {avg: 4.08, games: 2720}
+The Jailer: {avg: 4.09, games: 985}
+Tess Greymane: {avg: 4.09, games: 1750}
+Vanndar Stormpike: {avg: 4.09, games: 1890}
+Xyrella: {avg: 4.10, games: 1010}
+Fungalmancer Flurgl: {avg: 4.10, games: 353}
+"Zerek, Master Cloner": {avg: 4.14, games: 2200}
+Ragnaros the Firelord: {avg: 4.14, games: 416}
+Professor Putricide: {avg: 4.15, games: 369}
+Galewing: {avg: 4.16, games: 1230}
+Guff Runetotem: {avg: 4.17, games: 1150}
+Ozumat: {avg: 4.17, games: 465}
+Forest Warden Omu: {avg: 4.18, games: 1480}
+Heistbaron Togwaggle: {avg: 4.19, games: 687}
+Lord Barov: {avg: 4.19, games: 945}
+Greybough: {avg: 4.20, games: 573}
+Pyramad: {avg: 4.20, games: 446}
+Kurtrus Ashfallen: {avg: 4.22, games: 646}
+Aranna Starseeker: {avg: 4.23, games: 1010}
+"Skycap'n Kragg": {avg: 4.26, games: 1180}
+Onyxia: {avg: 4.35, games: 550}
+Reno Jackson: {avg: 4.36, games: 2730}
+Forest Lord Cenarius: {avg: 4.49, games: 2350}
