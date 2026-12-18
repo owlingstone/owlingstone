@@ -171,14 +171,14 @@ fn patch_37_0_2_cards() {
         let i = f.summon(0, t, None, true).unwrap();
         assert_eq!((f.ms[i].atk, f.ms[i].hp), (7, 31));
     });
-    // The Last One Standing: +10/+10, improving after each Rally.
+    // The Last One Standing: +8/+8 since 37.2.2 (was +10/+10), improving after each Rally.
     let beast = MinionSnap { races: vec!["BEAST".into()], ..plain(1, 1) };
-    with_fight(vec![m("BG34_320", 10, 10), beast.clone()], vec![plain(0, 99)], |f| {
+    with_fight(vec![m("BG34_320", 8, 8), beast.clone()], vec![plain(0, 99)], |f| {
         let (me, b, target) = (f.sides[0][0], f.sides[0][1], f.sides[1][0]);
         f.rally(Rally::LastOne, 0, me, target);
-        assert_eq!(f.ms[b].atk, 11);
+        assert_eq!(f.ms[b].atk, 9);
         f.rally(Rally::LastOne, 0, me, target);
-        assert_eq!(f.ms[b].atk, 31);
+        assert_eq!(f.ms[b].atk, 25);
     });
     // ... starting from the amount the game shows.
     with_fight(vec![MinionSnap { data: (30, 0), ..m("BG34_320", 10, 10) }, beast], vec![plain(0, 99)], |f| {
@@ -246,4 +246,24 @@ fn patch_37_2_resilient_and_nzoth() {
         odds_with(mine, theirs, deity("BGFYM_009", Some(4))).loss,
         100.0
     );
+}
+
+#[test]
+fn patch_37_2_2_cards() {
+    // Sin'dorei Straight Shot: removes only Taunt, Reborn and Resilient now.
+    with_fight(vec![m("BG25_016", 3, 3)], vec![plain(1, 9)], |f| {
+        let (me, target) = (f.sides[0][0], f.sides[1][0]);
+        {
+            let t = &mut f.ms[target];
+            t.taunt = true;
+            t.reborn = true;
+            t.resilient = true;
+            t.ds = true;
+            t.venom = true;
+        }
+        f.rally(Rally::Sindorei, 0, me, target);
+        let t = &f.ms[target];
+        assert!(!t.taunt && !t.reborn && !t.resilient);
+        assert!(t.ds && t.venom);
+    });
 }

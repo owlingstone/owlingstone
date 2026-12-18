@@ -37,8 +37,8 @@ const BEETLE: &str = "BG28_603t";
 const NZOTH: &str = "BGFYM_009";
 /// 1/1 Tentacle (Underrot Spawn, Underrot Infestor).
 const TENTACLE: &str = "BGFYM_002t";
-/// The Last One Standing: +10/+10 per Rally, improving by as much each time (patch 37.0.2).
-const LAST_ONE_STEP: i64 = 10;
+/// The Last One Standing: +8/+8 per Rally, improving by as much each time (patch 37.2.2; was 10).
+const LAST_ONE_STEP: i64 = 8; // 37.2.2: +8/+8 (was +10/+10)
 /// Fights are split into chunks run in parallel; each chunk has its own random stream.
 const CHUNK: u32 = 250;
 
@@ -646,15 +646,15 @@ impl<'a, 'r> Fight<'a, 'r> {
         for o in self.alive(side) {
             let g = self.ms[o].g();
             match self.ms[o].base.as_str() {
-                "BG30_129" => self.buff_all(side, 2 * g, 2 * g, None), // Catacomb Crasher
+                "BG30_129" => self.buff_all(side, 3 * g, 2 * g, None), // Catacomb Crasher (37.2.2: +3/+2)
                 "BG37_039" => {
                     // Saronite Colossus: the highest-Health minion
                     let top = self.alive(side).into_iter().max_by_key(|&x| self.ms[x].hp);
                     if let Some(t) = top {
-                        self.buff(t, 10 * g, 10 * g);
+                        self.buff(t, 12 * g, 12 * g); // 37.2.2: +12/+12
                     }
                 }
-                "BG30_124" if undead => self.buff(o, 6 * g, 6 * g), // Thundering Abomination
+                "BG30_124" if undead => self.buff(o, 9 * g, 9 * g), // Thundering Abomination
                 _ => {}
             }
         }
@@ -672,8 +672,8 @@ impl<'a, 'r> Fight<'a, 'r> {
                     self.ms[m].atk *= if golden { 3 } else { 2 };
                 }
                 "BG35_602" if self.ms[m].has_race("BEAST") => {
-                    // Lurking Leviathan
-                    self.ms[m].atk += 2 * og;
+                    // Lurking Leviathan (37.2.2: +3 Attack)
+                    self.ms[m].atk += 3 * og;
                 }
                 "BG37_050"
                     if self.ms[m].has_race("ABERRATION")
@@ -688,7 +688,7 @@ impl<'a, 'r> Fight<'a, 'r> {
                     let a = self.ms[o].counter.max(3) * og;
                     self.ms[m].atk += a;
                 }
-                "BG30_124" if self.ms[m].has_race("UNDEAD") => self.buff(o, 2 * og, 2 * og), // Thundering Abomination
+                "BG30_124" if self.ms[m].has_race("UNDEAD") => self.buff(o, 3 * og, 3 * og), // Thundering Abomination
                 "BGS_071" if self.ms[m].has_race("MECHANICAL") => {
                     // Deflect-o-Bot
                     self.buff(o, 2 * og, 0);
@@ -844,8 +844,9 @@ impl<'a, 'r> Fight<'a, 'r> {
                 self.buff(o, g, 0);
             }
             if self.ms[o].base == "BG37_876" && had_deathrattle {
-                self.undead[side] += 2 * g;
-                self.buff_all(side, 2 * g, 0, Some("UNDEAD"));
+                // Shackled Shade (37.2.2: +3 Attack)
+                self.undead[side] += 3 * g;
+                self.buff_all(side, 3 * g, 0, Some("UNDEAD"));
             }
             if base == "BG25_008" && self.ms[o].base == "BG25_008" {
                 self.buff(o, 4 * g, 2 * g);
@@ -1033,10 +1034,10 @@ impl<'a, 'r> Fight<'a, 'r> {
                 self.summon(side, t, Some(pos), true);
             }
             Dr::Upheaver => {
-                // Land Upheaver: Elementals +2/+2 (improved: the game's counter), golden twice
-                let n = self.ms[m].counter.max(2);
+                // Land Upheaver: Elementals +3/+2 (37.2.2; improved: the game's counter), golden twice
+                let n = self.ms[m].counter.max(3);
                 for _ in 0..g {
-                    self.buff_all(side, n, n, Some("ELEMENTAL"));
+                    self.buff_all(side, n, n - 1, Some("ELEMENTAL"));
                 }
             }
             Dr::Sergeant => {
@@ -1101,8 +1102,9 @@ impl<'a, 'r> Fight<'a, 'r> {
                 }
             }
             Dr::Plaguerunner => {
-                self.undead[side] += 2 * g;
-                self.buff_all(side, 2 * g, 0, Some("UNDEAD"));
+                // 37.2.2: +3 Attack
+                self.undead[side] += 3 * g;
+                self.buff_all(side, 3 * g, 0, Some("UNDEAD"));
             }
             Dr::DeityBuff(a, h) => self.buff_deity(side, a * g, h * g),
             Dr::Knight => {
@@ -1171,14 +1173,10 @@ impl<'a, 'r> Fight<'a, 'r> {
                 self.buff(m, a, 0);
             }
             Rally::Sindorei => {
-                // Removes all Bonus Keywords (Season 15)
+                // Removes Taunt, Reborn and Resilient (37.2.2; was all Bonus Keywords)
                 let t = &mut self.ms[target];
                 t.reborn = false;
                 t.taunt = false;
-                t.ds = false;
-                t.windfury = 0;
-                t.venom = false;
-                t.stealth = false;
                 t.resilient = false;
             }
             Rally::Bile => {
@@ -1324,7 +1322,7 @@ fn deathrattle_of(base: &str) -> Option<Dr> {
         "BG36_202" => Dr::Lobster,   // Tasty Lobster
         "BG28_309" => Dr::Mummifier, // Mummifier
         "BGS_008" => Dr::Ghastcoiler, // Ghastcoiler
-        "BGS_018" => Dr::BuffAll(5, 5, Some("BEAST")), // Goldrinn (37.2: +5/+5)
+        "BGS_018" => Dr::BuffAll(6, 6, Some("BEAST")), // Goldrinn (37.2.2: +6/+6)
         "BG34_Giant_362" => Dr::BuffAll(2, 2, Some("BEAST")), // Timewarped Goldrinn
         "BG26_800" => Dr::Summon("BG26_800t", 2, None), // Manasaber
         "BG37_051" => Dr::Infestor,  // Underrot Infestor
