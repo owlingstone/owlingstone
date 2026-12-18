@@ -2,6 +2,11 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.3.6
+- Up to date with patch 37.2.2 (December 10, Battlegrounds balance changes). The win chance knows the new numbers: Goldrinn +6/+6, Catacomb Crasher +3/+2, Saronite Colossus +12/+12, Thundering Abomination +3/+3 (+9/+9 when it doesn't fit), Plaguerunner and Shackled Shade +3 Attack, Lurking Leviathan +3 Attack, Land Upheaver +3/+2, The Last One Standing +8/+8, and Sin'dorei Straight Shot now only removes Taunt, Reborn and Resilient. Comp tips use the new numbers too (Elder Moonbeast, Freedom Fighter, Eclectic Musician). Card pictures are downloaded again once to show the new stats.
+- Fresher meta: comp, hero and Timewarped numbers now count only games played since patch 37.2.2 (about a week, up to 42,000 games per comp). The balance patch reshuffled the comps: Murloc Spells (2.99), Elemental Deathrattle with Land Upheaver (3.05), Beast Deathrattles with Goldrinn (3.19) and Aberration Growing Ooze (3.24) lead now; Catacomb Crasher Undead fell from 2.99 to 3.51 after its nerf. Best heroes: Millificent Manastorm, Drest'agath and C'Thun.
+- Timewarped Tavern: the new Chronum prices of 37.2.2 (for example Timewarped Goldrinn and Necromancer now 2, Amalgadon and Substrate now 1).
+
 ## 2.3.5
 - Comps: in a game, only comps of the tribes in your lobby are proposed. Until all 5 tribes have shown up in the shop, the Comps tab now keeps the comps of the tribes seen so far (plus the likely ones of dual-tribe minions) instead of listing every comp. Neutral comps (Eclectic Musician, Menagerie spells) stay available. During the hero pick, when no tribe is known yet, every comp is still listed.
 

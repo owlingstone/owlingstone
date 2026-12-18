@@ -9,12 +9,12 @@
 #   tier_fixes    card id -> real tier, for tier changes made by a server-side hotfix (the card file the app
 #                 downloads keeps the old tier until the next client patch). Remove them after that patch.
 #   text_fixes    exact card id (golden "_G" listed apart) -> real text, same reason.
-#   art_since     card pictures saved before this day are downloaded again once (new renders for patch 37.2).
-#   since         when these facts were last checked (Season 15, patch 37.2)
+#   art_since     card pictures saved before this day are downloaded again once (new renders for patch 37.2.2).
+#   since         when these facts were last checked (Season 15, patch 37.2.2)
 lobby_tribes: 5
 rotated_out: [NAGA]
 trinkets: false
 tier_fixes: {}
 text_fixes: {}
-art_since: 2026-12-01
-since: 2026-12-02
+art_since: 2026-12-10
+since: 2026-12-18
