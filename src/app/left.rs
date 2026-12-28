@@ -283,28 +283,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hover: &mut Option<Hover>) {
 
 fn bottom(app: &mut App, ui: &mut egui::Ui) {
     ui.add_space(4.0);
-    let mut hide = app.settings.hide_when_unfocused();
-    if ui.checkbox(&mut hide, "Auto-hide when Hearthstone is not focused").changed() {
-        app.settings.set_flag("hide_when_unfocused", hide);
-        app.save_settings();
-    }
-    ui.horizontal(|ui| {
-        let mut art = app.settings.card_art();
-        if ui.checkbox(&mut art, "Card art").changed() {
-            app.settings.set_flag("card_art", art);
-            app.save_settings();
-        }
-        let mut lobby = app.settings.lobby_panel();
-        if ui
-            .checkbox(&mut lobby, "Right panel")
-            .on_hover_text("Panel on the right of the game. Comps tab: what I play, what to buy, every comp of this lobby. Lobby tab: next opponent's last board, the 8 players.")
-            .changed()
-        {
-            app.settings.set_flag("lobby_panel", lobby);
-            app.save_settings();
-        }
-    });
-    // On the version's line: the line above has no room left in a narrow panel.
+    // The options (auto-hide, card art, right panel...) are in the tray menu, near the clock.
     ui.horizontal(|ui| {
         ui.label(RichText::new(format!("v{}", owlingstone::VERSION)).color(draw::GRAY));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {

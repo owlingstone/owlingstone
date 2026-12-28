@@ -48,7 +48,11 @@ pub const PANEL_MIN_WIDTH: f32 = 170.0;
 pub const PANEL_STEP: i64 = 20;
 pub const ODDS_W: f32 = 300.0;
 pub const ODDS_H: f32 = 44.0 + draw::ODDS_LABEL_H;
-const PREVIEW_H: f32 = 330.0;
+/// Big card picture on hover: its width (the 512 px render, about 1.5 times as high), and the size of
+/// the effect text written under it.
+const PREVIEW_W: f32 = 300.0;
+const PREVIEW_TEXT: f32 = 15.0;
+const PREVIEW_PAD: f32 = 10.0;
 /// Panels are slightly see-through, like the Python version's 0.93 opacity.
 const ALPHA: u8 = 238;
 
@@ -941,19 +945,28 @@ impl App {
         );
     }
 
-    /// Full picture of the card under the mouse, beside its window, on the side of the screen's centre.
+    /// The card under the mouse, big, beside its window (on the side of the screen's centre): its picture,
+    /// and under it its effect in plain large text (the picture's own text is small), plus the reasons
+    /// for a buy or the last fight of a player. Without the picture yet: the text alone.
     fn show_preview(&mut self, ctx: &Context, hover: Option<(Hover, egui::Rect)>) {
         let wanted = hover.filter(|_| self.visible);
         let tex = wanted.as_ref().and_then(|(h, _)| self.images.card(&h.card_id));
-        let (pos, size, on) = match (&wanted, &tex) {
-            (Some((h, win)), Some(t)) => {
-                let [w, hh] = t.size();
-                let scale = PREVIEW_H / hh as f32;
-                let size = (w as f32 * scale, PREVIEW_H);
-                let screen_w = ctx.input(|i| i.viewport().monitor_size).map(|s| s.x).unwrap_or(1920.0);
-                let x = if win.center().x > screen_w / 2.0 { win.left() - size.0 - 6.0 } else { win.right() + 6.0 };
-                let y = (h.y + win.top() - size.1 / 2.0).max(0.0);
-                ((x, y), size, true)
+        let galley = wanted.as_ref().and_then(|(h, _)| {
+            let job = preview_text(h, tex.is_some())?;
+            Some(ctx.fonts_mut(|f| f.layout_job(job)))
+        });
+        let pic_h = tex.as_ref().map(|t| {
+            let [w, h] = t.size();
+            PREVIEW_W * h as f32 / w.max(1) as f32
+        });
+        let text_h = galley.as_ref().map(|g| g.size().y + 2.0 * PREVIEW_PAD);
+        let total_h = pic_h.unwrap_or(0.0) + text_h.unwrap_or(0.0);
+        let (pos, size, on) = match &wanted {
+            Some((h, win)) if total_h > 0.0 => {
+                let screen = ctx.input(|i| i.viewport().monitor_size).unwrap_or(egui::vec2(1920.0, 1080.0));
+                let x = if win.center().x > screen.x / 2.0 { win.left() - PREVIEW_W - 6.0 } else { win.right() + 6.0 };
+                let y = (h.y + win.top() - total_h / 2.0).min(screen.y - total_h).max(0.0);
+                ((x, y), (PREVIEW_W, total_h), true)
             }
             _ => ((0.0, 0.0), (10.0, 10.0), false),
         };
@@ -977,13 +990,56 @@ impl App {
                     return;
                 }
                 egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
-                    if let Some(t) = &tex {
-                        ui.add(egui::Image::new(t).fit_to_exact_size(ui.available_size()));
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    if let (Some(t), Some(h)) = (&tex, pic_h) {
+                        ui.add(egui::Image::new(t).fit_to_exact_size(egui::vec2(PREVIEW_W, h)));
+                    }
+                    if let Some(g) = &galley {
+                        let (rect, _) = ui.allocate_exact_size(egui::vec2(PREVIEW_W, g.size().y + 2.0 * PREVIEW_PAD), egui::Sense::hover());
+                        let p = ui.painter();
+                        p.rect(rect, egui::CornerRadius::same(6), draw::BG, egui::Stroke::new(1.5, draw::GOLD), egui::StrokeKind::Inside);
+                        p.galley(rect.min + egui::vec2(PREVIEW_PAD, PREVIEW_PAD), g.clone(), draw::TEXT);
                     }
                 });
             },
         );
     }
+}
+
+/// The text under the big picture: the card's name and stats when there is no picture (yet), then the
+/// tile's text (the card's effect, with the reasons for a buy first; for a player, the last fight).
+fn preview_text(h: &Hover, has_picture: bool) -> Option<egui::text::LayoutJob> {
+    let mut job = egui::text::LayoutJob::default();
+    job.wrap.max_width = PREVIEW_W - 2.0 * PREVIEW_PAD;
+    let fmt = |size: f32, strong: bool, color| egui::TextFormat {
+        font_id: if strong { draw::bold(size) } else { draw::font(size) },
+        color,
+        line_height: Some(size * 1.3),
+        ..Default::default()
+    };
+    if !has_picture {
+        if let Some(c) = cards::db().get(&h.card_id) {
+            job.append(&c.name, 0.0, fmt(PREVIEW_TEXT + 2.0, true, draw::GOLD));
+            let mut sub = Vec::new();
+            if let Some(t) = c.tier {
+                sub.push(format!("Tier {t}"));
+            }
+            if c.tier.is_some() && !c.is_pool_spell && !c.is_hero {
+                sub.push(format!("{}/{}", c.attack, c.health));
+            }
+            if !sub.is_empty() {
+                job.append(&format!("  {}", sub.join(" · ")), 0.0, fmt(PREVIEW_TEXT - 1.0, false, draw::GRAY));
+            }
+            if !h.tooltip.trim().is_empty() {
+                job.append("\n", 0.0, fmt(PREVIEW_TEXT, false, draw::TEXT));
+            }
+        }
+    }
+    let text = h.tooltip.trim();
+    if !text.is_empty() {
+        job.append(text, 0.0, fmt(PREVIEW_TEXT, false, draw::TEXT));
+    }
+    (!job.text.is_empty()).then_some(job)
 }
 
 impl eframe::App for App {

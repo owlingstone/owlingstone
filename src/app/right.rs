@@ -77,26 +77,32 @@ pub fn show(app: &mut App, ui: &mut egui::Ui, hover: &mut Option<Hover>) {
     }
 }
 
-/// Counters like HDT's: turn, tier, bonus of my Tavern spells, value of my Blood Gems.
+/// Counters like HDT's, only when they say something: bonus of my Tavern spells, value of my Blood Gems,
+/// the Deity. (Turn and tier are in the left panel's header.)
 fn counters(ui: &mut egui::Ui, s: &Snapshot) {
     if !s.in_game {
         return;
     }
+    let b = s.bonuses.unwrap_or(owlingstone::game::Bonuses { spell: (0, 0), gem: (1, 1) });
+    let spell_on = b.spell != (0, 0);
+    let gem_on = b.gem != (1, 1);
+    if !spell_on && !gem_on && s.deity.is_none() {
+        return;
+    }
     let resp = ui
         .horizontal_wrapped(|ui| {
-            draw::pill(ui, &format!("Turn {}", s.turn), draw::hex("b8962a"), Color32::from_rgb(0x11, 0x11, 0x11));
-            if let Some(t) = s.tier {
-                draw::pill(ui, &format!("Tier {t}"), draw::tier_color(Some(t)), Color32::WHITE);
+            if spell_on {
+                draw::pill(ui, &format!("✨ Spells +{}/+{}", b.spell.0, b.spell.1), draw::hex("2d4f7a"), Color32::WHITE);
             }
-            let b = s.bonuses.unwrap_or(owlingstone::game::Bonuses { spell: (0, 0), gem: (1, 1) });
-            let spell_on = b.spell != (0, 0);
-            draw::pill(ui, &format!("✨ Tavern spells +{}/+{}", b.spell.0, b.spell.1), draw::hex(if spell_on { "2d4f7a" } else { "3a3e4a" }), Color32::WHITE);
-            if s.races.as_ref().is_some_and(|r| r.iter().any(|x| x == "QUILBOAR")) || b.gem != (1, 1) {
-                draw::pill(ui, &format!("🩸 Blood Gem +{}/+{}", b.gem.0, b.gem.1), draw::hex("7a2e3a"), Color32::WHITE);
+            if gem_on {
+                draw::pill(ui, &format!("🩸 Gem +{}/+{}", b.gem.0, b.gem.1), draw::hex("7a2e3a"), Color32::WHITE);
+            }
+            if let Some(d) = &s.deity {
+                draw::pill(ui, d, draw::hex("5b3a7a"), Color32::WHITE);
             }
         })
         .response;
-    resp.on_hover_text("Tavern spells: extra attack/health my Tavern spells give.\nBlood Gem: what one Blood Gem gives right now (+1/+1 at the start).");
+    resp.on_hover_text("Spells: extra attack/health my Tavern spells give.\nGem: what one Blood Gem gives right now (+1/+1 at the start).\nPurple: this game's Deity.");
 }
 
 // ------------------------------------------------------------------------------------- Comps tab
@@ -201,31 +207,7 @@ fn advice(app: &mut App, ui: &mut egui::Ui, s: &Snapshot, owned: &HashSet<&str>,
     let k = knowledge::get();
     let adv = &s.advice;
     let art_on = app.settings.card_art();
-    if let Some(d) = &s.deity {
-        ui.horizontal(|ui| {
-            ui.label(RichText::new("Deity:").color(draw::GRAY));
-            draw::pill(ui, d, draw::hex("5b3a7a"), Color32::WHITE);
-        });
-    }
-    if !s.hero_powers.is_empty() && adv.heroes.is_empty() {
-        let title = if s.hero_powers.len() > 1 { "My hero powers" } else { "My hero power" };
-        if draw::section(ui, title, "my hero power", &mut app.folded) {
-            let db = cards::db();
-            for (name, id) in &s.hero_powers {
-                let card = db.get(id).cloned();
-                Tile {
-                    name: name.clone(),
-                    art: if art_on { app.images.tile(id) } else { None },
-                    gem: Some(card.as_ref().map(|c| c.cost.to_string()).unwrap_or_else(|| "?".into())),
-                    gem_color: Some(draw::hex("2d4f7a")),
-                    card_id: Some(id.clone()),
-                    tooltip: card.map(|c| cards::plain_text(&c.text)).unwrap_or_default(),
-                    ..Default::default()
-                }
-                .show(ui, hover);
-            }
-        }
-    }
+    // (My hero power is on the game's screen: not repeated here.)
     if !adv.heroes.is_empty() {
         if draw::section(ui, "Pick a hero (chance best · avg place)", "pick a hero", &mut app.folded) {
             for (i, h) in adv.heroes.iter().enumerate() {
@@ -306,11 +288,8 @@ fn advice(app: &mut App, ui: &mut egui::Ui, s: &Snapshot, owned: &HashSet<&str>,
             let mut t = card_tile(app, &pick.card, if spare { State::None } else { State::Buy }, if spare { "" } else { "▶" });
             t.dim = spare;
             t.tooltip = format!("{}\n{}", pick.reasons.join(", "), cards::plain_text(&pick.card.text));
-            let resp = t.show(ui, hover);
-            if resp.hovered() && !pick.reasons.is_empty() {
-                // The picture shows the card; the reasons stay readable under it.
-                resp.on_hover_text(pick.reasons.join(", "));
-            }
+            // The big picture on hover writes the reasons, then the card's effect.
+            t.show(ui, hover);
         }
     }
 }
@@ -366,7 +345,8 @@ fn strength_word(pct: f64) -> String {
     }
 }
 
-/// Turn plan: danger for my health, next opponent expected, level or not, sell, roll, freeze.
+/// Turn plan, short: the next fight in one line, then only what to do (level, sell, roll, freeze, hero
+/// power). The details (danger, their board, tie / loss, my hero's notes) are in the tooltip.
 fn plan(app: &mut App, ui: &mut egui::Ui, p: &PlanAdvice) {
     let f = &p.fight;
     let a = &p.advice;
@@ -379,68 +359,69 @@ fn plan(app: &mut App, ui: &mut egui::Ui, p: &PlanAdvice) {
         .vertical(|ui| {
             ui.horizontal_wrapped(|ui| {
                 draw::pill(ui, &format!("Danger {}", a.danger.level), draw::hex(a.danger.color), Color32::from_rgb(0x11, 0x11, 0x11));
-                ui.label(RichText::new(&a.danger.text).color(draw::GRAY));
+                let mut r = Rich::new().gray("vs ").t(f.opponent.clone().unwrap_or_else(|| "?".into())).t(": ");
+                r = r.bc(format!("{:.0}% win", s.win), draw::WIN).gray(" · ").bc(format!("-{:.1}", s.avg_taken), draw::LOSS);
+                if s.lethal_me >= 0.5 {
+                    r = r.bc(format!(" · ☠ {:.0}%", s.lethal_me), draw::LOSS);
+                }
+                r.show(ui);
             });
-            let mut r = Rich::new().gray("Next fight vs ").t(f.opponent.clone().unwrap_or_else(|| "?".into()));
-            r = r.gray(format!(" T{}", f.opp_tier));
-            if let Some(h) = f.opp_health {
-                r = r.gray(format!(", {h} hp"));
-            }
-            r = r.t(": ").b(format!("{:.0}%", s.win)).t(" win · ").b(format!("{:.0}%", s.tie)).t(" tie · ").b(format!("{:.0}%", s.loss)).t(" loss · expected ");
-            r = r.bc(format!("-{:.1}", s.avg_taken), draw::LOSS);
-            if let Some(cap) = f.cap {
-                r = r.t(format!(" (cap {cap})"));
-            }
-            if s.lethal_me >= 0.5 {
-                r = r.t(format!(" · ☠ {:.0}%", s.lethal_me));
-            }
-            r.show(ui);
-            Rich::new().gray(format!("Their board: {} · my board {} for turn {} (with hand)", f.basis, strength_word(f.strength), f.turn)).show(ui);
             let mut r = Rich::new();
             match a.level {
                 Some(true) => r = r.bc("⬆ LEVEL ", draw::GREEN).t(&a.level_why),
                 Some(false) => r = r.bc("✋ DON'T LEVEL ", draw::ORANGE).gray(&a.level_why),
-                None if f.upgrade_cost.is_some() => r = r.gray(format!("Level: {}", a.level_why)),
                 None => {}
             }
+            let line = |r: Rich| if r.is_empty() { r } else { r.br() };
             if let Some(sell) = &a.sell {
-                r = r.br().bc("$ SELL ", draw::ORANGE).t(sell).gray(" to make room");
+                r = line(r).bc("$ SELL ", draw::ORANGE).t(sell);
             }
             if let Some(roll) = &a.roll {
-                r = r.br().bc("⟳ ROLL ", draw::BLUE).t(roll);
-                if !a.roll_pro.is_empty() {
-                    r = r.gray(format!(" · {}", a.roll_pro));
-                }
-            } else if !a.roll_pro.is_empty() {
-                r = r.br().gray(format!("Roll: {}", a.roll_pro));
+                r = line(r).bc("⟳ ROLL ", draw::BLUE).t(roll);
             }
             if let Some(freeze) = &a.freeze {
-                r = r.br().bc("❄ FREEZE ", draw::ICE).t(freeze);
+                r = line(r).bc("❄ FREEZE ", draw::ICE).t(freeze);
             }
             if let Some(power) = &a.power {
-                r = r.br().bc("⚡ HERO POWER ", draw::GOLD).t(power);
-            }
-            let mut bits = Vec::new();
-            if !a.hero_note.is_empty() {
-                bits.push(a.hero_note.clone());
-            }
-            if !p.hero_best.is_empty() {
-                let list: Vec<String> = p
-                    .hero_best
-                    .iter()
-                    .map(|(id, avg, _)| format!("{} {avg:.2}", k.comp(id).map(|c| c.name.as_str()).unwrap_or(id)))
-                    .collect();
-                bits.push(format!("best comps with your hero here: {}", list.join(", ")));
-            }
-            if !bits.is_empty() {
-                r = r.br().gray(format!("{}: {}", f.profile.hero.clone().unwrap_or_else(|| "Hero".into()), bits.join(" · ")));
+                r = line(r).bc("⚡ HERO POWER ", draw::GOLD).t(power);
             }
             if !r.is_empty() {
                 r.show(ui);
             }
         })
         .response;
-    resp.on_hover_text("Win chance and damage are simulated against the board your next opponent should have now: their last board seen, grown with the turn (learned from past games), or a typical board if you never fought them. Damage is capped like in the game. Your hand minions count as played.");
+    let mut tip = vec![
+        format!("Danger {}: {}", a.danger.level, a.danger.text),
+        format!(
+            "Next fight vs {} (tier {}{}): {:.0}% win · {:.0}% tie · {:.0}% loss · expected -{:.1}{}",
+            f.opponent.clone().unwrap_or_else(|| "?".into()),
+            f.opp_tier,
+            f.opp_health.map(|h| format!(", {h} hp")).unwrap_or_default(),
+            s.win,
+            s.tie,
+            s.loss,
+            s.avg_taken,
+            f.cap.map(|c| format!(" (cap {c})")).unwrap_or_default()
+        ),
+        format!("Their board: {} · my board {} for turn {} (with hand)", f.basis, strength_word(f.strength), f.turn),
+    ];
+    if a.level.is_none() && f.upgrade_cost.is_some() && !a.level_why.is_empty() {
+        tip.push(format!("Level: {}", a.level_why));
+    }
+    if !a.roll_pro.is_empty() {
+        tip.push(format!("Roll: {}", a.roll_pro));
+    }
+    if !a.hero_note.is_empty() {
+        tip.push(a.hero_note.clone());
+    }
+    if !p.hero_best.is_empty() {
+        let list: Vec<String> =
+            p.hero_best.iter().map(|(id, avg, _)| format!("{} {avg:.2}", k.comp(id).map(|c| c.name.as_str()).unwrap_or(id))).collect();
+        tip.push(format!("Best comps with your hero here: {}", list.join(", ")));
+    }
+    tip.push(String::new());
+    tip.push("Win chance and damage are simulated against the board your next opponent should have now: their last board seen, grown with the turn (learned from past games), or a typical board if you never fought them. Your hand minions count as played.".into());
+    resp.on_hover_text(tip.join("\n"));
 }
 
 /// One comp like HDT's guides: name, badges, card thumbnails; open: all its cards, when to commit,
@@ -461,35 +442,35 @@ fn comp_card(app: &mut App, ui: &mut egui::Ui, comp: &Comp, r: &RankedComp, owne
     let resp = frame
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new(&comp.name).font(draw::bold(13.0)).color(if playing { draw::LIGHT_GOLD } else { Color32::WHITE }));
+            // One line: name (👍 / 👎 = my rules), average place, cards I have. The rest when opened.
             ui.horizontal_wrapped(|ui| {
-                if playing {
-                    draw::pill(ui, "PLAYING", draw::hex("b8962a"), Color32::from_rgb(0x11, 0x11, 0x11));
-                }
-                if r.verdict.bonus > 0.0 {
-                    draw::pill(ui, "👍 my rule", draw::hex("2f6b3c"), Color32::WHITE);
+                let mark = if r.verdict.bonus > 0.0 {
+                    "👍 "
                 } else if r.verdict.bonus < 0.0 {
-                    draw::pill(ui, "👎 my rule", draw::hex("7a2e2e"), Color32::WHITE);
-                }
+                    "👎 "
+                } else {
+                    ""
+                };
+                let color = if playing { draw::LIGHT_GOLD } else { Color32::WHITE };
+                ui.label(RichText::new(format!("{mark}{}", comp.name)).font(draw::bold(13.0)).color(color));
                 if let Some(avg) = comp.stats.avg {
                     draw::pill(ui, &format!("{avg:.2}"), draw::place_color(Some(avg)), Color32::WHITE);
                 } else if r.guessed {
                     draw::pill(ui, "guess", draw::BORDER, Color32::WHITE);
-                }
-                if let Some(t) = &comp.stats.expert {
-                    draw::pill(ui, &format!("pro {t}"), draw::BORDER, Color32::WHITE)
-                        .on_hover_text("Tier given by a top player (HSReplay comps page, by JeefHS)");
-                }
-                if !comp.difficulty.is_empty() {
-                    draw::pill(ui, &comp.difficulty, draw::BORDER, Color32::WHITE);
                 }
                 if have > 0 {
                     draw::pill(ui, &format!("{have}/{} ✓", cards.len()), draw::hex("2f6b3c"), Color32::WHITE);
                 }
             });
             if !is_open {
-                thumbs(app, ui, &cards, owned, shop);
+                // The comp I play keeps its card pictures; the others are one line.
+                if playing {
+                    thumbs(app, ui, &cards, owned, shop);
+                }
                 return;
+            }
+            if !comp.difficulty.is_empty() {
+                ui.label(RichText::new(format!("Difficulty: {}", comp.difficulty)).color(draw::GRAY));
             }
             draw::label_section(ui, "Core cards");
             for c in &comp.core {
@@ -505,7 +486,12 @@ fn comp_card(app: &mut App, ui: &mut egui::Ui, comp: &Comp, r: &RankedComp, owne
         })
         .response;
     let resp = ui.interact(resp.rect, ui.scope_id().with(("comp", &comp.id)), Sense::click());
-    resp.on_hover_text("Click to open / close. The open comp's cards get ★ in the tier list.").clicked()
+    let tip = if is_open {
+        "Click to close.".to_string()
+    } else {
+        format!("{}\n\nClick to open: its cards, when to commit, how to play. The open comp's cards get ★ in the tier list.", cards.iter().map(|c| c.name.as_str()).collect::<Vec<_>>().join(", "))
+    };
+    resp.on_hover_text(tip).clicked()
 }
 
 fn own_state(c: &Card, owned: &HashSet<&str>, shop: &HashSet<&str>) -> State {
@@ -858,12 +844,10 @@ fn session_line(app: &mut App, ui: &mut egui::Ui) {
     let places: Vec<i64> = games.iter().map(|g| g.placement).collect();
     let avg = places.iter().sum::<i64>() as f64 / places.len() as f64;
     let top4 = places.iter().filter(|p| **p <= 4).count();
-    let listed: Vec<String> = places[places.len().saturating_sub(8)..].iter().map(|p| draw::ordinal(*p)).collect();
+    let listed: Vec<String> = places.iter().map(|p| draw::ordinal(*p)).collect();
     let n = games.len();
-    ui.label(
-        RichText::new(format!("Today: {n} game{} · avg {avg:.1} · top 4: {top4}/{n}\n{}", if n > 1 { "s" } else { "" }, listed.join(", ")))
-            .color(draw::GRAY),
-    );
+    ui.label(RichText::new(format!("Today: {n} game{} · avg {avg:.1} · top 4: {top4}/{n}", if n > 1 { "s" } else { "" })).color(draw::GRAY))
+        .on_hover_text(listed.join(", "));
 }
 
 /// Small banner at the top of the game, above the opponent's portrait (like BobsBuddy in HDT).

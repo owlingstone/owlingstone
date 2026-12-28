@@ -1,5 +1,5 @@
 //! Tray icon near the clock (like HDT): the panels have no frame nor taskbar button, so the menu is
-//! here: show the window, my stats, win chance at the top, panel width, what's new, Hearthstone folder,
+//! here: my stats, auto-hide, right panel, card art, win chance at the top, panel width, what's new, Hearthstone folder,
 //! data folder, update, feedback, sharing, quit.
 //!
 //! The menu is drawn by the app itself (`show_menu`), in the gold-on-dark look of the panels, instead of
@@ -26,7 +26,9 @@ pub const REOPEN_GUARD: Duration = Duration::from_millis(500);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
-    Show,
+    AutoHide,
+    CardArt,
+    RightPanel,
     Stats,
     Odds,
     Boards,
@@ -85,8 +87,15 @@ fn entries(app: &App) -> Vec<Entry> {
         None => Entry::Item { action: Action::CheckNow, label: "Check for updates now".into(), enabled: true, checked: None },
     };
     vec![
-        item(Action::Show, "Show window (turns off auto-hide)"),
         item(Action::Stats, "My stats"),
+        Entry::Item {
+            action: Action::AutoHide,
+            label: "Hide when Hearthstone is not focused".into(),
+            enabled: true,
+            checked: Some(app.settings.hide_when_unfocused()),
+        },
+        Entry::Item { action: Action::RightPanel, label: "Right panel (comps, lobby)".into(), enabled: true, checked: Some(app.settings.lobby_panel()) },
+        Entry::Item { action: Action::CardArt, label: "Card art in the lists".into(), enabled: true, checked: Some(app.settings.card_art()) },
         Entry::Item { action: Action::Odds, label: "Win chance at the top".into(), enabled: true, checked: Some(app.top_odds()) },
         Entry::Item {
             action: Action::Boards,
@@ -137,8 +146,19 @@ pub fn menu_origin(at: Pos2, size: egui::Vec2, screen: egui::Vec2) -> Pos2 {
 
 pub fn apply(app: &mut App, action: Action) {
     match action {
-        Action::Show => {
-            app.settings.set_flag("hide_when_unfocused", false);
+        Action::AutoHide => {
+            let on = !app.settings.hide_when_unfocused();
+            app.settings.set_flag("hide_when_unfocused", on);
+            app.save_settings();
+        }
+        Action::CardArt => {
+            let on = !app.settings.card_art();
+            app.settings.set_flag("card_art", on);
+            app.save_settings();
+        }
+        Action::RightPanel => {
+            let on = !app.settings.lobby_panel();
+            app.settings.set_flag("lobby_panel", on);
             app.save_settings();
         }
         Action::Stats => app.dialogs.stats = Some(String::new()),

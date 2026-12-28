@@ -2,6 +2,11 @@
 
 The app shows the lines of its version after an update. Newest version first.
 
+## 2.4.0
+- Card pictures on hover are bigger and sharper (twice the resolution), and the card's effect is now written under the picture in large text, so you can read what a card does at a glance. For a card to buy, the reasons come first; for a player, their last fight. While the picture is still downloading, the name and the text show alone.
+- Calmer right panel. Comps are one line each (name, average place, cards you have); open one to see its cards, difficulty and tips. The comp you play keeps its card pictures. The turn plan shows just the next fight and what to do (level, sell, roll, freeze, hero power); the details are in its tooltip. Turn and tier are no longer repeated at the top (they are in the left panel), the Tavern spell and Blood Gem counters show only once they are above the start, and your hero power is no longer listed (the game shows it).
+- The Auto-hide, Card art and Right panel options moved from the bottom of the left panel to the tray menu (the owl icon near the clock).
+
 ## 2.3.6
 - Up to date with patch 37.2.2 (December 10, Battlegrounds balance changes). The win chance knows the new numbers: Goldrinn +6/+6, Catacomb Crasher +3/+2, Saronite Colossus +12/+12, Thundering Abomination +3/+3 (+9/+9 when it doesn't fit), Plaguerunner and Shackled Shade +3 Attack, Lurking Leviathan +3 Attack, Land Upheaver +3/+2, The Last One Standing +8/+8, and Sin'dorei Straight Shot now only removes Taunt, Reborn and Resilient. Comp tips use the new numbers too (Elder Moonbeast, Freedom Fighter, Eclectic Musician). Card pictures are downloaded again once to show the new stats.
 - Fresher meta: comp, hero and Timewarped numbers now count only games played since patch 37.2.2 (about a week, up to 42,000 games per comp). The balance patch reshuffled the comps: Murloc Spells (2.99), Elemental Deathrattle with Land Upheaver (3.05), Beast Deathrattles with Goldrinn (3.19) and Aberration Growing Ooze (3.24) lead now; Catacomb Crasher Undead fell from 2.99 to 3.51 after its nerf. Best heroes: Millificent Manastorm, Drest'agath and C'Thun.
