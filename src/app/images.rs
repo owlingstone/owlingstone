@@ -3,7 +3,7 @@
 //! - HearthstoneJSON publishes a small banner (tile) per card, and the full card picture (shown when the
 //!   mouse is over a tile). `Images::tile(id)` / `Images::card(id)` return the texture if it is ready,
 //!   else None and the picture is fetched in the background (saved in the user folder `tiles/` and
-//!   `cards/`). Offline: no picture, nothing breaks.
+//!   `cards512/`). Offline: no picture, nothing breaks.
 //! - Downloads run on a few worker threads; the window is asked to repaint when one arrives.
 
 use std::collections::{HashMap, HashSet};
@@ -14,12 +14,15 @@ use std::sync::{Arc, Mutex};
 use eframe::egui::{self, ColorImage, TextureHandle, TextureOptions};
 
 pub const TILE_URL: &str = "https://art.hearthstonejson.com/v1/tiles/{}.png";
-/// Full picture: the Battlegrounds one (with the tier), else the normal card (heroes, spells...).
+/// Full picture: the Battlegrounds one (with the tier), else the normal card (heroes, spells...). The
+/// 512 px ones: the big picture on hover must keep the card text sharp.
 pub const CARD_URLS: [&str; 2] = [
-    "https://art.hearthstonejson.com/v1/bgs/latest/enUS/256x/{}.png",
-    "https://art.hearthstonejson.com/v1/render/latest/enUS/256x/{}.png",
+    "https://art.hearthstonejson.com/v1/bgs/latest/enUS/512x/{}.png",
+    "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/{}.png",
 ];
 const WORKERS: usize = 4;
+/// Big pictures kept in memory (1.6 MB each); older ones are read again from disk when hovered.
+const CARDS_KEPT: usize = 40;
 const MAX_BYTES: u64 = 2_000_000;
 /// Pictures that arrive within this time are drawn by the same repaint.
 const REPAINT_BATCH: std::time::Duration = std::time::Duration::from_millis(60);
@@ -34,7 +37,8 @@ impl Kind {
     fn folder(self) -> PathBuf {
         owlingstone::paths::user_dir().join(match self {
             Kind::Tile => "tiles",
-            Kind::Card => "cards",
+            // "cards" held the 256 px pictures (before 2.4.0).
+            Kind::Card => "cards512",
         })
     }
     fn urls(self) -> Vec<&'static str> {
@@ -52,6 +56,8 @@ pub struct Images {
     textures: HashMap<(Kind, String), TextureHandle>,
     pending: HashSet<(Kind, String)>,
     failed: HashSet<(Kind, String)>,
+    /// Big pictures in memory, oldest first.
+    cards_order: std::collections::VecDeque<String>,
     jobs: Sender<(Kind, String)>,
     done: Receiver<Done>,
 }
@@ -114,7 +120,18 @@ impl Images {
                 }
             });
         }
-        Images { textures: HashMap::new(), pending: HashSet::new(), failed: HashSet::new(), jobs, done }
+        // The 256 px pictures of the versions before 2.4.0 are not used any more.
+        let _ = std::thread::Builder::new().name("old pictures".into()).spawn(|| {
+            let _ = std::fs::remove_dir_all(owlingstone::paths::user_dir().join("cards"));
+        });
+        Images {
+            textures: HashMap::new(),
+            pending: HashSet::new(),
+            failed: HashSet::new(),
+            cards_order: Default::default(),
+            jobs,
+            done,
+        }
     }
 
     /// Takes the pictures that arrived (once per frame).
@@ -124,6 +141,14 @@ impl Images {
             match img {
                 Some(img) => {
                     let tex = ctx.load_texture(format!("{kind:?}/{id}"), img, TextureOptions::LINEAR);
+                    if kind == Kind::Card {
+                        self.cards_order.push_back(id.clone());
+                        while self.cards_order.len() > CARDS_KEPT {
+                            if let Some(old) = self.cards_order.pop_front() {
+                                self.textures.remove(&(Kind::Card, old));
+                            }
+                        }
+                    }
                     self.textures.insert((kind, id), tex);
                 }
                 None => {
